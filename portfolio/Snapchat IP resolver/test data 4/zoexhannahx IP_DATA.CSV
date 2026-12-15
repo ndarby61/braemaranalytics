@@ -1,0 +1,924 @@
+"Target username ""zoexhannahx"" is associated with User ID ""f6c9e441-9239-4d43-902a-255b10c602e8"""
+Date range searched: Dec 08 2025 00:00:01 UTC - Jan 06 2026 23:59:59 UTC
+---------------------------
+IP addresses associated with app authentication events that are within the date range searched.
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  asn: An autonomous system number (ASN) is a unique number assigned to an organization's network"
+"  timestamp: Timestamp in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  device_id: an identifier Snapchat generates to identify devices"
+"  source: The endpoint from which the IP was collected"
+"  auth_session_id: An ID that is created upon login that is cleared upon logout"
+"  cloud_account_id: A Snap generated internal identifier that is saved to Apple KeyChain or Google BlockStore. Multiple devices may have the same cloud_account_id if they are logged in with the same Apple or Google account ID."
+"  client_source_port: The Snapchat user's Source Port or 0 if unable to detect"
+===========================
+ip,asn,timestamp,user_agent,device_id,source,auth_session_id,cloud_account_id,client_source_port
+82.132.218.5,35228,2025-12-10 17:10:33 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.5,35228,2025-12-10 16:38:27 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.5,35228,2025-12-10 16:38:24 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.5,35228,2025-12-10 16:35:14 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.13,35228,2025-12-10 13:26:37 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,30522
+82.132.216.13,35228,2025-12-10 13:26:31 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,30522
+86.158.67.48,2856,2025-12-10 22:19:17 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-10 06:10:11 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52171
+86.158.67.48,2856,2025-12-10 06:10:14 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,61581
+86.158.67.48,2856,2025-12-10 21:32:41 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-10 20:26:39 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53701
+86.158.67.48,2856,2025-12-10 20:26:40 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,57180
+82.132.217.65,35228,2025-12-08 20:10:26 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,35434
+82.132.217.65,35228,2025-12-08 20:10:42 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,35434
+82.132.216.241,35228,2025-12-08 17:55:34 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.241,35228,2025-12-08 17:52:27 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.161,35228,2025-12-08 19:26:23 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.161,35228,2025-12-08 19:26:23 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.161,35228,2025-12-08 19:16:35 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.161,35228,2025-12-08 19:17:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.161,35228,2025-12-08 19:20:13 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.33,35228,2025-12-08 13:10:16 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,47149
+82.132.217.33,35228,2025-12-08 13:10:17 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,47149
+86.158.67.48,2856,2025-12-08 05:25:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52684
+86.158.67.48,2856,2025-12-08 07:41:49 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:22 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:33 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:25 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:19 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:12 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:04 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:53 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:25:15 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:03:22 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:08:15 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 23:20:17 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 18:26:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 22:36:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-12 22:33:39 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.151,35228,2025-12-12 13:30:37 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29697
+82.132.218.151,35228,2025-12-12 13:30:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29657
+82.132.218.151,35228,2025-12-12 13:30:20 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29670
+86.158.67.48,2856,2025-12-12 22:28:03 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:10 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:07 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:12 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:05 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:04 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 22:28:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 20:33:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63201
+86.158.67.48,2856,2025-12-12 20:30:51 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54927
+86.158.67.48,2856,2025-12-12 19:52:14 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-12 05:55:12 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,56564
+86.158.67.48,2856,2025-12-12 03:40:36 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,65304
+86.158.67.48,2856,2025-12-12 00:27:17 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.73,35228,2025-12-09 15:40:43 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,32605
+86.158.67.48,2856,2025-12-09 23:49:34 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-09 22:49:16 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,49637
+86.158.67.48,2856,2025-12-09 22:49:15 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,49637
+86.158.67.48,2856,2025-12-09 19:52:32 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-09 19:36:31 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-09 19:52:57 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-09 03:23:49 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51056
+86.158.67.48,2856,2025-12-11 17:09:56 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-11 08:25:51 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-11 04:47:06 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63025
+82.132.216.6,35228,2025-12-11 13:26:12 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27360
+82.132.216.6,35228,2025-12-11 13:26:18 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27360
+82.132.216.6,35228,2025-12-11 20:30:13 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27370
+82.132.216.6,35228,2025-12-11 20:30:09 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27370
+82.132.216.6,35228,2025-12-11 20:34:18 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27354
+82.132.216.6,35228,2025-12-11 20:37:24 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27370
+82.132.216.6,35228,2025-12-11 20:30:11 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27370
+82.132.217.183,35228,2025-12-14 10:00:07 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50719
+82.132.217.183,35228,2025-12-14 09:32:37 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50720
+82.132.217.183,35228,2025-12-14 09:32:37 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50720
+82.132.217.183,35228,2025-12-14 10:00:25 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.183,35228,2025-12-14 10:00:17 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:UNBLOCK,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-14 02:32:24 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59725
+86.158.67.48,2856,2025-12-14 01:45:08 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50505
+86.158.67.48,2856,2025-12-14 19:50:05 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-14 19:50:06 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-14 19:58:10 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-14 19:15:53 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-14 18:14:00 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-14 18:07:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-14 18:02:29 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-14 17:00:08 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,10908
+82.132.217.45,35228,2025-12-16 20:16:13 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,3585
+82.132.217.45,35228,2025-12-16 20:26:11 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,3580
+82.132.217.36,35228,2025-12-16 13:08:14 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,45893
+82.132.217.45,35228,2025-12-16 16:43:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 16:43:12 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 16:42:42 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 16:42:48 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 16:43:22 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 16:39:59 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.45,35228,2025-12-16 15:41:52 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-16 05:40:52 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63840
+95.147.187.91,12576,2025-12-16 05:11:22 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54249
+95.147.187.91,12576,2025-12-16 18:58:07 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-16 22:20:28 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-16 22:20:26 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.183,35228,2025-12-13 18:39:47 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50719
+82.132.217.183,35228,2025-12-13 18:39:49 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50719
+82.132.217.183,35228,2025-12-13 18:24:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.183,35228,2025-12-13 17:57:21 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.183,35228,2025-12-13 16:36:29 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.195,35228,2025-12-13 11:37:22 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,7360
+82.132.218.195,35228,2025-12-13 04:37:22 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,7321
+86.158.67.48,2856,2025-12-13 22:49:16 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-13 22:43:36 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-13 22:42:13 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-13 21:49:55 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-13 22:50:18 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.6,35228,2025-12-17 20:25:28 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.6,35228,2025-12-17 20:35:38 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.6,35228,2025-12-17 15:43:16 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.6,35228,2025-12-17 15:43:16 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.184,35228,2025-12-17 13:49:50 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,31120
+82.132.216.184,35228,2025-12-17 13:49:50 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,31120
+95.147.187.91,12576,2025-12-17 23:55:15 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-17 20:50:14 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,58137
+95.147.187.91,12576,2025-12-17 20:53:56 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-17 20:53:56 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-17 17:52:58 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-17 05:05:56 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,56571
+95.147.187.91,12576,2025-12-17 05:45:50 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63792
+82.132.218.203,35228,2025-12-18 21:13:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51720
+82.132.218.203,35228,2025-12-18 20:47:17 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51731
+82.132.218.203,35228,2025-12-18 20:47:18 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51731
+82.132.218.203,35228,2025-12-18 16:16:52 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.203,35228,2025-12-18 13:31:40 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51725
+82.132.218.203,35228,2025-12-18 14:02:32 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-18 04:33:23 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51036
+95.147.187.91,12576,2025-12-18 00:03:08 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-18 00:03:27 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-18 17:23:02 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-18 21:40:49 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-18 21:40:54 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.232.170,35228,2025-12-15 18:12:23 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 21:34:57 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53882
+95.147.187.91,12576,2025-12-15 21:35:21 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,55232
+95.147.187.91,12576,2025-12-15 15:57:39 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 14:33:42 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51123
+95.147.187.91,12576,2025-12-15 14:33:44 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51123
+95.147.187.91,12576,2025-12-15 07:30:50 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59715
+95.147.187.91,12576,2025-12-15 07:21:45 UTC,"SnapchatNotificationServiceExt/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50743
+95.147.187.91,12576,2025-12-15 14:42:48 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 14:14:04 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 07:57:53 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 07:44:44 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 07:32:13 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 14:14:03 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-15 07:32:12 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 11:30:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 11:04:25 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 10:07:15 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 09:41:48 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 09:35:11 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 09:48:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 09:48:09 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 09:48:17 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 08:24:08 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.235.210,35228,2025-12-15 13:10:17 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+86.158.67.48,2856,2025-12-15 00:12:02 UTC,"Snapchat/13.68.0.54 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64311
+95.147.187.91,12576,2025-12-21 22:21:11 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-21 18:23:28 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-21 22:15:17 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-21 06:42:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,56457
+95.147.187.91,12576,2025-12-21 06:35:23 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,58598
+82.132.218.144,35228,2025-12-21 20:44:59 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62312
+82.132.218.144,35228,2025-12-21 20:44:58 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62312
+82.132.218.144,35228,2025-12-21 20:32:33 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.144,35228,2025-12-21 20:32:32 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.95,35228,2025-12-21 10:57:42 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.95,35228,2025-12-21 09:57:19 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.217.95,35228,2025-12-21 13:42:20 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,39479
+82.132.217.95,35228,2025-12-21 13:42:18 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,39479
+82.132.217.95,35228,2025-12-21 13:42:22 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,39490
+95.147.187.91,12576,2025-12-19 23:44:16 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 17:49:23 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 17:49:23 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 13:29:49 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 11:36:45 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,55846
+95.147.187.91,12576,2025-12-19 04:36:12 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64923
+95.147.187.91,12576,2025-12-19 04:36:09 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53254
+95.147.187.91,12576,2025-12-19 08:00:43 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 08:00:55 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 00:39:30 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 00:39:29 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 00:58:24 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 23:04:06 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 22:11:10 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 22:11:52 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-19 18:37:12 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63528
+95.147.187.91,12576,2025-12-19 18:37:12 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63528
+95.147.187.91,12576,2025-12-19 19:38:05 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-20 22:50:54 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50964
+95.147.187.91,12576,2025-12-20 21:20:13 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-20 21:43:48 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-20 18:33:27 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-20 08:30:34 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-20 01:47:20 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,58992
+82.132.217.95,35228,2025-12-20 17:41:09 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.153,,2025-12-20 13:40:21 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.218.153,35228,2025-12-20 15:50:54 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60173
+82.132.218.153,35228,2025-12-20 15:50:54 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60173
+82.132.218.153,35228,2025-12-20 15:47:33 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60237
+82.132.218.81,35228,2025-12-20 08:47:21 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,9097
+82.132.218.81,35228,2025-12-20 11:07:12 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-25 12:15:04 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52571
+95.147.187.91,12576,2025-12-25 05:13:47 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51511
+95.147.187.91,12576,2025-12-25 04:06:20 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54678
+95.147.187.91,12576,2025-12-25 19:23:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,57555
+95.147.187.91,12576,2025-12-25 19:18:36 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54678
+82.132.218.41,35228,2025-12-25 21:37:50 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.41,35228,2025-12-25 21:27:50 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.41,35228,2025-12-25 21:23:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.214,35228,2025-12-23 19:30:38 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.165,35228,2025-12-23 15:27:02 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-23 02:01:22 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-23 00:42:23 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-23 00:43:07 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-23 00:05:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-23 03:57:18 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,56866
+2.127.96.143,5607,2025-12-23 03:57:16 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54315
+2.127.96.143,5607,2025-12-23 10:57:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,58607
+2.127.96.143,5607,2025-12-23 10:57:24 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52144
+95.147.187.91,12576,2025-12-23 22:59:23 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/scauth/ios/logout,,,55708
+95.147.187.91,12576,2025-12-23 18:05:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,55737
+95.147.187.91,12576,2025-12-23 17:57:44 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,65338
+95.147.187.91,12576,2025-12-23 23:32:50 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-23 22:39:15 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-23 21:06:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-23 22:05:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-23 23:15:11 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-23 22:05:22 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-23 21:06:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,2856,2025-12-23 23:00:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,GenerateAuthLoginDataHandler,,,
+95.147.187.91,12576,2025-12-26 02:24:37 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50074
+95.147.187.91,12576,2025-12-26 02:45:23 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53341
+95.147.187.91,12576,2025-12-26 07:35:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-26 07:41:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.1,35228,2025-12-26 22:13:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.1,35228,2025-12-26 14:05:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/scauth/ios/logout,,,47616
+82.132.217.1,35228,2025-12-26 14:11:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,GenerateAuthLoginDataHandler,,,
+82.132.217.1,35228,2025-12-26 12:25:25 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.1,35228,2025-12-26 12:25:28 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.1,35228,2025-12-26 21:43:31 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.1,35228,2025-12-26 21:16:34 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,47614
+82.132.218.41,35228,2025-12-26 09:47:50 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62146
+82.132.218.41,35228,2025-12-26 09:48:00 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62147
+82.132.218.41,35228,2025-12-26 09:48:00 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62147
+82.132.218.41,35228,2025-12-26 10:52:11 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.41,35228,2025-12-26 08:12:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.214,35228,2025-12-24 13:34:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59978
+82.132.217.214,35228,2025-12-24 13:34:00 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.217.214,35228,2025-12-24 12:37:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.250,35228,2025-12-24 18:25:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.250,35228,2025-12-24 18:25:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+82.132.218.250,35228,2025-12-24 18:25:20 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 22:32:30 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 20:34:20 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,54098
+95.147.187.91,12576,2025-12-24 20:34:20 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62442
+95.147.187.91,,2025-12-24 19:48:28 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 21:48:28 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 21:48:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 20:57:50 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 19:48:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 19:48:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 19:48:29 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 18:59:27 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 20:59:34 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 20:43:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 06:34:07 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60358
+95.147.187.91,12576,2025-12-24 06:34:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62866
+95.147.187.91,12576,2025-12-24 15:01:03 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-24 14:45:12 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9e31eb0d-aed5-46c0-b2fb-d284dc77bb12,,
+95.147.187.91,12576,2025-12-22 16:48:27 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 13:12:46 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,58647
+95.147.187.91,12576,2025-12-22 13:20:51 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60694
+95.147.187.91,12576,2025-12-22 13:47:51 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 06:07:15 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63025
+95.147.187.91,12576,2025-12-22 06:07:16 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63244
+95.147.187.91,12576,2025-12-22 08:22:25 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 08:24:25 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 07:58:03 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 07:58:07 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+95.147.187.91,12576,2025-12-22 07:58:05 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.165,35228,2025-12-22 20:21:53 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62197
+82.132.216.165,35228,2025-12-22 20:21:55 UTC,"SnapchatNotificationServiceExt/13.71.0.51 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62197
+82.132.216.165,35228,2025-12-22 17:50:10 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.165,35228,2025-12-22 17:50:08 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.165,35228,2025-12-22 17:08:18 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 23:47:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 21:25:41 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 20:58:46 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 20:51:19 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 21:25:48 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+2.127.96.143,5607,2025-12-22 20:58:44 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,fa15bacb-3ef2-4313-b3c9-b646bc3441bd,,
+82.132.216.103,35228,2025-12-29 23:56:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,3609
+82.132.217.90,35228,2025-12-29 22:35:00 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 22:10:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 16:56:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29295
+82.132.217.90,35228,2025-12-29 16:56:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29295
+82.132.217.90,35228,2025-12-29 12:24:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 12:07:25 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 12:53:53 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 10:29:30 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 10:29:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 09:55:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29285
+82.132.217.90,35228,2025-12-29 02:33:34 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29285
+82.132.217.90,35228,2025-12-29 02:55:12 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,29289
+82.132.217.90,35228,2025-12-29 01:59:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 00:05:22 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-29 00:30:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 20:01:48 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 12:10:12 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 01:26:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 01:15:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 01:20:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 01:25:43 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 02:07:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.19,35228,2026-01-01 12:47:31 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59972
+82.132.217.19,35228,2026-01-01 12:28:08 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59952
+82.132.217.19,35228,2026-01-01 05:24:08 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59951
+82.132.217.19,35228,2026-01-01 05:27:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59952
+82.132.217.142,35228,2025-12-31 22:13:37 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,18037
+82.132.217.142,35228,2025-12-31 18:53:54 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 18:54:08 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 18:53:53 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 08:13:15 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,18006
+82.132.217.142,35228,2025-12-31 06:07:00 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,18006
+82.132.217.142,35228,2025-12-31 08:26:20 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 04:03:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 04:03:08 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 04:03:05 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 02:28:05 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 02:32:05 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 02:16:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 02:16:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 04:03:37 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 02:29:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 01:02:34 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 00:14:42 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.142,35228,2025-12-31 15:13:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,18012
+82.132.216.230,35228,2026-01-02 18:03:34 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64798
+82.132.216.230,35228,2026-01-02 10:58:40 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64782
+82.132.216.230,35228,2026-01-02 10:45:35 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64778
+82.132.216.230,35228,2026-01-02 10:45:35 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64778
+82.132.216.230,35228,2026-01-02 10:39:12 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,64778
+86.135.173.253,2856,2026-01-02 19:28:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-02 19:31:20 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-02 03:12:15 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,55313
+86.135.173.253,2856,2026-01-02 03:36:57 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,60842
+86.135.173.253,2856,2026-01-02 11:51:08 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-02 08:12:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-02 11:51:07 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+91.208.239.222,48003,2026-01-04 13:02:17 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53913
+82.132.214.251,35228,2026-01-04 17:04:25 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 13:08:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63419
+82.132.214.251,35228,2026-01-04 13:08:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63407
+82.132.214.251,35228,2026-01-04 11:17:45 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:16:43 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:21:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:21:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:17:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:21:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:17:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:17:38 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:17:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:21:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:16:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 11:16:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,MY_AI:HUMAN_MESSAGE_CREATED,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 10:24:59 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 10:30:37 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 10:25:18 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 10:25:54 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 08:35:32 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.214.251,35228,2026-01-04 05:56:41 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63419
+82.132.214.251,35228,2026-01-04 05:27:40 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63407
+86.135.173.253,2856,2026-01-04 20:11:29 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52387
+86.135.173.253,2856,2026-01-04 20:09:49 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52074
+86.135.173.253,2856,2026-01-04 20:09:50 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,52074
+86.135.173.253,2856,2026-01-04 00:53:30 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+81.104.78.36,5089,2026-01-03 23:19:27 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.133,35228,2026-01-03 08:09:42 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27117
+82.132.216.133,35228,2026-01-03 08:12:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27118
+82.132.216.133,35228,2026-01-03 01:03:44 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27118
+82.132.216.133,35228,2026-01-03 15:12:19 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27130
+82.132.216.133,35228,2026-01-03 15:12:22 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,27124
+82.132.214.251,35228,2026-01-03 22:16:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63418
+82.132.214.251,35228,2026-01-03 22:15:49 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63420
+82.132.214.251,35228,2026-01-03 22:16:08 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,63419
+82.132.214.251,35228,2026-01-03 21:14:40 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+95.147.187.91,12576,2025-12-28 05:21:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,51009
+82.132.217.90,35228,2025-12-28 23:17:28 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:29 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:29 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:17:29 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.90,35228,2025-12-28 23:48:21 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 20:26:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 19:28:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,41310
+82.132.217.124,35228,2025-12-28 18:21:57 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 18:22:31 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 17:43:33 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 11:44:04 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 11:33:59 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 14:51:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 14:44:08 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 14:41:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.124,35228,2025-12-28 12:21:53 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,41316
+82.132.216.8,35228,2025-12-27 22:29:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.8,35228,2025-12-27 21:21:37 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,9898
+82.132.216.8,35228,2025-12-27 20:54:59 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.8,35228,2025-12-27 20:53:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.8,35228,2025-12-27 14:20:54 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,9897
+82.132.216.8,35228,2025-12-27 14:20:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,9896
+82.132.216.8,35228,2025-12-27 14:23:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:SET_DISPLAY,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.1,35228,2025-12-27 07:20:47 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,47614
+82.132.217.1,35228,2025-12-27 05:07:28 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,47605
+86.135.173.253,2856,2026-01-05 16:15:58 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 16:16:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 16:16:04 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 16:15:54 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 16:24:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 16:24:05 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 07:18:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-05 05:29:04 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62923
+86.135.173.253,2856,2026-01-05 03:45:43 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50689
+82.132.217.220,35228,2026-01-05 22:12:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 21:34:50 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 21:59:33 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 22:12:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 22:11:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 17:25:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.220,35228,2026-01-05 15:42:57 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,24224
+82.132.217.220,35228,2026-01-05 15:42:31 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,24190
+82.132.217.220,35228,2026-01-05 15:42:30 UTC,"SnapchatHomeScreenWidget/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,24192
+82.132.217.132,35228,2026-01-05 10:50:47 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.217.132,35228,2026-01-05 10:50:46 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 22:35:20 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,3616
+82.132.216.103,35228,2025-12-30 19:54:02 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 19:54:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 17:03:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 16:50:43 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 17:03:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 16:50:38 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 15:31:12 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,3611
+82.132.216.103,35228,2025-12-30 01:38:32 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 00:54:32 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+82.132.216.103,35228,2025-12-30 13:54:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2025-12-30 18:09:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2025-12-30 14:30:54 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2025-12-30 08:30:11 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50117
+86.135.173.253,2856,2025-12-30 07:13:07 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,50377
+82.132.217.9,35228,2026-01-06 14:23:27 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,53655
+86.135.173.253,2856,2026-01-06 21:23:50 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59637
+86.135.173.253,2856,2026-01-06 21:23:57 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,65334
+86.135.173.253,2856,2026-01-06 21:09:55 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 20:46:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 20:53:40 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 20:34:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:50:40 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:25:22 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:05:53 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:11:59 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:12:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:05:53 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 18:06:16 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-5449241497691815205,FRIEND:ADD,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 18:05:23 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:BLOCK,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 20:51:27 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 19:09:34 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 18:10:03 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:DELETE,9aeccbed-f2bd-40af-9623-67d9c7effaf8,,
+86.135.173.253,2856,2026-01-06 07:10:52 UTC,"SnapchatNotificationServiceExt/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,62146
+86.135.173.253,2856,2026-01-06 07:10:51 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",-5449241497691815205,/snap_token/pb/snap_access_tokens,,,59260
+---------------------------
+IP addresses associated with app authentication events that are: (1) within 90 days from when Snap preserved or searched for records; and (2) within the date range searched.
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  first_seen_time: Timestamp of the first app authentication from IP address. May be blank if 'first seen time' was 90 days or more prior to when Snap preserved or searched for records."
+"  last_seen_time: Timestamp of the last app authentication from IP address in the past 90 days"
+===========================
+ip,first_seen_time,last_seen_time
+82.132.218.81,2025-12-20 08:47:21 UTC,2025-12-20 08:47:21 UTC
+82.132.218.151,2025-12-12 13:30:08 UTC,2025-12-12 13:30:08 UTC
+82.132.218.153,2025-12-20 13:40:21 UTC,2025-12-20 15:47:33 UTC
+82.132.218.195,2025-12-13 04:37:22 UTC,2025-12-13 11:37:22 UTC
+82.132.218.203,2025-12-18 13:31:40 UTC,2025-12-18 20:47:17 UTC
+82.132.216.103,2025-12-29 23:56:44 UTC,2025-12-30 22:35:20 UTC
+82.132.216.184,2025-12-17 13:49:50 UTC,2025-12-17 13:49:50 UTC
+82.132.216.230,2026-01-02 10:39:12 UTC,2026-01-02 18:03:34 UTC
+82.132.217.1,2025-12-26 14:05:56 UTC,2025-12-27 07:20:47 UTC
+82.132.217.36,2025-12-16 13:08:14 UTC,2025-12-16 13:08:14 UTC
+82.132.235.210,2025-12-14 17:00:08 UTC,2025-12-14 17:00:08 UTC
+86.135.173.253,2025-12-30 07:13:07 UTC,2026-01-12 05:00:18 UTC
+91.208.239.222,2026-01-04 13:02:17 UTC,2026-01-04 13:02:17 UTC
+95.147.187.91,2025-12-15 07:21:45 UTC,2025-12-28 05:21:06 UTC
+82.132.217.45,2025-12-16 16:39:59 UTC,2025-12-16 20:16:13 UTC
+82.132.217.65,2025-12-08 20:10:26 UTC,2025-12-08 20:10:26 UTC
+82.132.217.90,2025-12-29 02:33:34 UTC,2025-12-29 16:56:44 UTC
+82.132.217.95,2025-12-21 13:42:18 UTC,2025-12-21 13:42:18 UTC
+82.132.217.124,2025-12-28 12:21:53 UTC,2025-12-28 19:28:09 UTC
+82.132.217.142,2025-12-31 06:07:00 UTC,2025-12-31 22:13:37 UTC
+82.132.217.183,2025-12-13 18:39:47 UTC,2025-12-14 09:32:37 UTC
+82.132.217.214,2025-12-24 13:34:10 UTC,2025-12-24 13:34:10 UTC
+2.127.96.143,2025-12-23 03:57:16 UTC,2025-12-23 10:57:24 UTC
+82.132.214.251,2026-01-03 22:15:49 UTC,2026-01-04 13:08:55 UTC
+82.132.216.6,2025-12-11 13:26:12 UTC,2025-12-11 20:30:09 UTC
+---------------------------
+IP addresses associated with login and logout
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  action: Login or logout"
+"  timestamp: Timestamp in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  status: Successful login, failed login, or first factor step"
+"  verification_method: (if any) Two Factor Authentication, On Demand Login Verification (ODLV), or LoginCode"
+===========================
+ip,action,timestamp,user_agent,status,verification_method
+82.132.217.1,APP_ONE_TAP_LOGIN,2025-12-26 14:11:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+82.132.217.1,LOGOUT,2025-12-26 14:05:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",success,
+95.147.187.91,APP_ONE_TAP_LOGIN,2025-12-23 23:00:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+95.147.187.91,LOGOUT,2025-12-23 22:59:23 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip)",success,
+---------------------------
+IP addresses captured from friend events
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+2.127.96.143,2025-12-22 20:58:46 UTC
+2.127.96.143,2025-12-22 20:58:44 UTC
+2.127.96.143,2025-12-22 20:51:19 UTC
+82.132.216.165,2025-12-22 17:50:10 UTC
+82.132.216.165,2025-12-22 17:50:08 UTC
+82.132.216.165,2025-12-22 17:08:18 UTC
+95.147.187.91,2025-12-22 16:48:27 UTC
+95.147.187.91,2025-12-22 13:47:51 UTC
+95.147.187.91,2025-12-22 08:24:25 UTC
+95.147.187.91,2025-12-22 08:22:25 UTC
+95.147.187.91,2025-12-22 07:58:07 UTC
+95.147.187.91,2025-12-22 07:58:05 UTC
+95.147.187.91,2025-12-22 07:58:03 UTC
+95.147.187.91,2025-12-21 22:21:11 UTC
+95.147.187.91,2025-12-21 22:15:17 UTC
+82.132.218.144,2025-12-21 20:32:33 UTC
+82.132.218.144,2025-12-21 20:32:32 UTC
+95.147.187.91,2025-12-21 18:23:28 UTC
+82.132.217.95,2025-12-21 10:57:42 UTC
+82.132.217.95,2025-12-21 09:57:19 UTC
+95.147.187.91,2025-12-20 21:43:48 UTC
+95.147.187.91,2025-12-20 21:20:13 UTC
+95.147.187.91,2025-12-20 18:33:27 UTC
+82.132.217.95,2025-12-20 17:41:09 UTC
+82.132.218.153,2025-12-20 13:40:21 UTC
+82.132.218.81,2025-12-20 11:07:12 UTC
+95.147.187.91,2025-12-20 08:30:34 UTC
+95.147.187.91,2025-12-19 23:44:16 UTC
+95.147.187.91,2025-12-19 23:04:06 UTC
+95.147.187.91,2025-12-19 22:11:52 UTC
+95.147.187.91,2025-12-19 22:11:10 UTC
+95.147.187.91,2025-12-19 19:38:05 UTC
+95.147.187.91,2025-12-19 17:49:23 UTC
+95.147.187.91,2025-12-19 17:49:23 UTC
+95.147.187.91,2025-12-19 13:29:49 UTC
+95.147.187.91,2025-12-19 08:00:55 UTC
+95.147.187.91,2025-12-19 08:00:43 UTC
+95.147.187.91,2025-12-19 00:58:24 UTC
+95.147.187.91,2025-12-19 00:39:30 UTC
+95.147.187.91,2025-12-19 00:39:29 UTC
+95.147.187.91,2025-12-18 21:40:54 UTC
+95.147.187.91,2025-12-18 21:40:49 UTC
+95.147.187.91,2025-12-18 17:23:02 UTC
+82.132.218.203,2025-12-18 16:16:52 UTC
+82.132.218.203,2025-12-18 14:02:32 UTC
+95.147.187.91,2025-12-18 00:03:27 UTC
+95.147.187.91,2025-12-18 00:03:08 UTC
+95.147.187.91,2025-12-17 23:55:15 UTC
+95.147.187.91,2025-12-17 20:53:56 UTC
+95.147.187.91,2025-12-17 20:53:56 UTC
+82.132.216.6,2025-12-17 20:35:38 UTC
+82.132.216.6,2025-12-17 20:25:28 UTC
+95.147.187.91,2025-12-17 17:52:58 UTC
+82.132.216.6,2025-12-17 15:43:16 UTC
+82.132.216.6,2025-12-17 15:43:16 UTC
+95.147.187.91,2025-12-16 22:20:28 UTC
+95.147.187.91,2025-12-16 22:20:26 UTC
+95.147.187.91,2025-12-16 18:58:07 UTC
+82.132.217.45,2025-12-16 16:43:22 UTC
+82.132.217.45,2025-12-16 16:43:18 UTC
+82.132.217.45,2025-12-16 16:43:12 UTC
+82.132.217.45,2025-12-16 16:42:48 UTC
+82.132.217.45,2025-12-16 16:42:42 UTC
+82.132.217.45,2025-12-16 15:41:52 UTC
+82.132.232.170,2025-12-15 18:12:23 UTC
+95.147.187.91,2025-12-15 15:57:39 UTC
+95.147.187.91,2025-12-15 14:42:48 UTC
+95.147.187.91,2025-12-15 14:14:04 UTC
+95.147.187.91,2025-12-15 14:14:03 UTC
+82.132.235.210,2025-12-15 13:10:17 UTC
+82.132.235.210,2025-12-15 11:30:18 UTC
+82.132.235.210,2025-12-15 11:04:25 UTC
+82.132.235.210,2025-12-15 10:07:15 UTC
+82.132.235.210,2025-12-15 09:48:18 UTC
+82.132.235.210,2025-12-15 09:48:17 UTC
+82.132.235.210,2025-12-15 09:48:09 UTC
+82.132.235.210,2025-12-15 09:41:48 UTC
+82.132.235.210,2025-12-15 09:35:11 UTC
+82.132.235.210,2025-12-15 08:24:08 UTC
+95.147.187.91,2025-12-15 07:57:53 UTC
+95.147.187.91,2025-12-15 07:44:44 UTC
+95.147.187.91,2025-12-15 07:32:13 UTC
+95.147.187.91,2025-12-15 07:32:12 UTC
+86.158.67.48,2025-12-14 19:58:10 UTC
+86.158.67.48,2025-12-14 19:50:06 UTC
+86.158.67.48,2025-12-14 19:50:05 UTC
+86.158.67.48,2025-12-14 19:15:53 UTC
+86.158.67.48,2025-12-14 18:14:00 UTC
+82.132.235.210,2025-12-14 18:07:55 UTC
+82.132.235.210,2025-12-14 18:02:29 UTC
+82.132.217.183,2025-12-14 10:00:25 UTC
+82.132.217.183,2025-12-14 10:00:17 UTC
+86.158.67.48,2025-12-13 22:50:18 UTC
+86.158.67.48,2025-12-13 22:49:16 UTC
+86.158.67.48,2025-12-13 22:43:36 UTC
+86.158.67.48,2025-12-13 22:42:13 UTC
+86.158.67.48,2025-12-13 21:49:55 UTC
+82.132.217.183,2025-12-13 18:24:55 UTC
+82.132.217.183,2025-12-13 17:57:21 UTC
+82.132.217.183,2025-12-13 16:36:29 UTC
+82.132.218.195,2025-12-12 23:25:53 UTC
+82.132.218.195,2025-12-12 23:25:33 UTC
+82.132.218.195,2025-12-12 23:25:25 UTC
+82.132.218.195,2025-12-12 23:25:22 UTC
+82.132.218.195,2025-12-12 23:25:19 UTC
+82.132.218.195,2025-12-12 23:25:15 UTC
+82.132.218.195,2025-12-12 23:25:12 UTC
+82.132.218.195,2025-12-12 23:25:04 UTC
+82.132.218.195,2025-12-12 23:20:17 UTC
+82.132.218.195,2025-12-12 23:08:15 UTC
+82.132.218.195,2025-12-12 23:03:22 UTC
+82.132.218.195,2025-12-12 22:36:55 UTC
+82.132.218.195,2025-12-12 22:33:39 UTC
+86.158.67.48,2025-12-12 22:28:12 UTC
+86.158.67.48,2025-12-12 22:28:10 UTC
+86.158.67.48,2025-12-12 22:28:08 UTC
+86.158.67.48,2025-12-12 22:28:08 UTC
+86.158.67.48,2025-12-12 22:28:07 UTC
+86.158.67.48,2025-12-12 22:28:05 UTC
+86.158.67.48,2025-12-12 22:28:04 UTC
+86.158.67.48,2025-12-12 22:28:03 UTC
+86.158.67.48,2025-12-12 19:52:14 UTC
+82.132.218.195,2025-12-12 18:26:08 UTC
+86.158.67.48,2025-12-12 00:27:17 UTC
+86.158.67.48,2025-12-11 17:09:56 UTC
+86.158.67.48,2025-12-11 08:25:51 UTC
+86.158.67.48,2025-12-10 22:19:17 UTC
+86.158.67.48,2025-12-10 21:32:41 UTC
+82.132.218.5,2025-12-10 17:10:33 UTC
+82.132.218.5,2025-12-10 16:38:27 UTC
+82.132.218.5,2025-12-10 16:38:24 UTC
+82.132.218.5,2025-12-10 16:35:14 UTC
+86.158.67.48,2025-12-09 23:49:34 UTC
+86.158.67.48,2025-12-09 19:52:57 UTC
+86.158.67.48,2025-12-09 19:52:32 UTC
+86.158.67.48,2025-12-09 19:36:31 UTC
+82.132.217.161,2025-12-08 19:26:23 UTC
+82.132.217.161,2025-12-08 19:26:23 UTC
+82.132.217.161,2025-12-08 19:20:13 UTC
+82.132.217.161,2025-12-08 19:17:08 UTC
+82.132.217.161,2025-12-08 19:16:35 UTC
+82.132.216.241,2025-12-08 17:55:34 UTC
+82.132.216.241,2025-12-08 17:52:27 UTC
+86.158.67.48,2025-12-08 07:41:49 UTC
+86.135.173.253,2026-01-06 21:09:55 UTC
+86.135.173.253,2026-01-06 20:53:40 UTC
+86.135.173.253,2026-01-06 20:51:27 UTC
+86.135.173.253,2026-01-06 20:46:24 UTC
+86.135.173.253,2026-01-06 20:34:51 UTC
+86.135.173.253,2026-01-06 19:50:40 UTC
+86.135.173.253,2026-01-06 19:25:22 UTC
+86.135.173.253,2026-01-06 19:12:01 UTC
+86.135.173.253,2026-01-06 19:11:59 UTC
+86.135.173.253,2026-01-06 19:09:34 UTC
+86.135.173.253,2026-01-06 19:05:53 UTC
+86.135.173.253,2026-01-06 19:05:53 UTC
+86.135.173.253,2026-01-06 18:10:03 UTC
+86.135.173.253,2026-01-06 18:06:16 UTC
+86.135.173.253,2026-01-06 18:05:23 UTC
+82.132.217.220,2026-01-05 22:12:26 UTC
+82.132.217.220,2026-01-05 22:12:06 UTC
+82.132.217.220,2026-01-05 22:11:09 UTC
+82.132.217.220,2026-01-05 21:59:33 UTC
+82.132.217.220,2026-01-05 21:34:50 UTC
+82.132.217.220,2026-01-05 17:25:01 UTC
+86.135.173.253,2026-01-05 16:24:05 UTC
+86.135.173.253,2026-01-05 16:24:01 UTC
+86.135.173.253,2026-01-05 16:16:16 UTC
+86.135.173.253,2026-01-05 16:16:04 UTC
+86.135.173.253,2026-01-05 16:15:58 UTC
+86.135.173.253,2026-01-05 16:15:54 UTC
+82.132.217.132,2026-01-05 10:50:47 UTC
+82.132.217.132,2026-01-05 10:50:46 UTC
+86.135.173.253,2026-01-05 07:18:19 UTC
+82.132.214.251,2026-01-04 17:04:25 UTC
+82.132.214.251,2026-01-04 10:30:37 UTC
+82.132.214.251,2026-01-04 10:25:54 UTC
+82.132.214.251,2026-01-04 10:25:18 UTC
+82.132.214.251,2026-01-04 10:24:59 UTC
+82.132.214.251,2026-01-04 08:35:32 UTC
+86.135.173.253,2026-01-04 00:53:30 UTC
+81.104.78.36,2026-01-03 23:19:27 UTC
+82.132.214.251,2026-01-03 21:14:40 UTC
+86.135.173.253,2026-01-02 19:31:20 UTC
+86.135.173.253,2026-01-02 19:28:17 UTC
+86.135.173.253,2026-01-02 11:51:08 UTC
+86.135.173.253,2026-01-02 11:51:07 UTC
+86.135.173.253,2026-01-02 08:12:49 UTC
+82.132.217.19,2026-01-01 20:01:48 UTC
+82.132.217.19,2026-01-01 12:10:12 UTC
+82.132.217.19,2026-01-01 02:07:56 UTC
+82.132.217.19,2026-01-01 01:26:10 UTC
+82.132.217.19,2026-01-01 01:25:43 UTC
+82.132.217.19,2026-01-01 01:20:17 UTC
+82.132.217.19,2026-01-01 01:15:44 UTC
+82.132.217.142,2025-12-31 19:17:35 UTC
+82.132.217.142,2025-12-31 18:54:08 UTC
+82.132.217.142,2025-12-31 18:53:54 UTC
+82.132.217.142,2025-12-31 18:53:53 UTC
+82.132.217.142,2025-12-31 11:09:22 UTC
+82.132.217.142,2025-12-31 08:26:20 UTC
+82.132.217.142,2025-12-31 08:26:16 UTC
+82.132.217.142,2025-12-31 04:03:37 UTC
+82.132.217.142,2025-12-31 04:03:09 UTC
+82.132.217.142,2025-12-31 04:03:08 UTC
+82.132.217.142,2025-12-31 04:03:05 UTC
+82.132.217.142,2025-12-31 02:32:05 UTC
+82.132.217.142,2025-12-31 02:29:10 UTC
+82.132.217.142,2025-12-31 02:28:05 UTC
+82.132.217.142,2025-12-31 02:16:52 UTC
+82.132.217.142,2025-12-31 02:16:52 UTC
+82.132.217.142,2025-12-31 01:02:34 UTC
+82.132.217.142,2025-12-31 00:14:42 UTC
+82.132.216.103,2025-12-30 19:54:02 UTC
+82.132.216.103,2025-12-30 19:54:01 UTC
+86.135.173.253,2025-12-30 18:09:19 UTC
+82.132.216.103,2025-12-30 17:03:49 UTC
+82.132.216.103,2025-12-30 17:03:49 UTC
+82.132.216.103,2025-12-30 16:50:43 UTC
+82.132.216.103,2025-12-30 16:50:38 UTC
+86.135.173.253,2025-12-30 14:30:54 UTC
+82.132.216.103,2025-12-30 13:54:06 UTC
+82.132.216.103,2025-12-30 01:38:32 UTC
+82.132.216.103,2025-12-30 00:54:32 UTC
+82.132.217.90,2025-12-29 22:35:00 UTC
+82.132.217.90,2025-12-29 22:10:09 UTC
+82.132.217.90,2025-12-29 12:53:53 UTC
+82.132.217.90,2025-12-29 12:24:16 UTC
+82.132.217.90,2025-12-29 12:07:25 UTC
+82.132.217.90,2025-12-29 01:59:56 UTC
+82.132.217.90,2025-12-29 00:30:26 UTC
+82.132.217.90,2025-12-29 00:05:22 UTC
+82.132.217.90,2025-12-28 23:48:21 UTC
+82.132.217.90,2025-12-28 23:17:29 UTC
+82.132.217.90,2025-12-28 23:17:29 UTC
+82.132.217.90,2025-12-28 23:17:29 UTC
+82.132.217.90,2025-12-28 23:17:28 UTC
+82.132.217.90,2025-12-28 23:17:26 UTC
+82.132.217.90,2025-12-28 23:17:26 UTC
+82.132.217.90,2025-12-28 23:17:26 UTC
+82.132.217.124,2025-12-28 20:26:49 UTC
+82.132.217.124,2025-12-28 18:22:31 UTC
+82.132.217.124,2025-12-28 18:21:57 UTC
+82.132.217.124,2025-12-28 17:43:33 UTC
+82.132.217.124,2025-12-28 14:51:06 UTC
+82.132.217.124,2025-12-28 14:44:08 UTC
+82.132.217.124,2025-12-28 14:41:24 UTC
+82.132.217.124,2025-12-28 11:44:04 UTC
+82.132.217.124,2025-12-28 11:33:59 UTC
+82.132.216.8,2025-12-27 22:29:19 UTC
+82.132.216.8,2025-12-27 20:54:59 UTC
+82.132.216.8,2025-12-27 20:53:51 UTC
+82.132.216.8,2025-12-27 14:23:55 UTC
+82.132.217.1,2025-12-26 22:13:51 UTC
+82.132.217.1,2025-12-26 21:43:31 UTC
+82.132.217.1,2025-12-26 12:25:28 UTC
+82.132.217.1,2025-12-26 12:25:25 UTC
+82.132.218.41,2025-12-26 10:52:11 UTC
+82.132.218.41,2025-12-26 08:12:10 UTC
+95.147.187.91,2025-12-26 07:41:26 UTC
+95.147.187.91,2025-12-26 07:35:19 UTC
+82.132.218.41,2025-12-25 21:37:50 UTC
+82.132.218.41,2025-12-25 21:27:50 UTC
+82.132.218.41,2025-12-25 21:23:24 UTC
+95.147.187.91,2025-12-24 22:32:30 UTC
+95.147.187.91,2025-12-24 21:48:52 UTC
+95.147.187.91,2025-12-24 21:48:28 UTC
+95.147.187.91,2025-12-24 20:59:34 UTC
+95.147.187.91,2025-12-24 20:57:50 UTC
+95.147.187.91,2025-12-24 20:43:01 UTC
+95.147.187.91,2025-12-24 19:48:44 UTC
+95.147.187.91,2025-12-24 19:48:44 UTC
+95.147.187.91,2025-12-24 19:48:29 UTC
+95.147.187.91,2025-12-24 19:48:28 UTC
+95.147.187.91,2025-12-24 18:59:27 UTC
+82.132.218.250,2025-12-24 18:25:20 UTC
+82.132.218.250,2025-12-24 18:25:17 UTC
+82.132.218.250,2025-12-24 18:25:16 UTC
+95.147.187.91,2025-12-24 15:01:03 UTC
+95.147.187.91,2025-12-24 14:45:12 UTC
+82.132.217.214,2025-12-24 13:34:00 UTC
+82.132.217.214,2025-12-24 12:37:55 UTC
+95.147.187.91,2025-12-23 23:32:50 UTC
+95.147.187.91,2025-12-23 23:15:11 UTC
+95.147.187.91,2025-12-23 22:39:15 UTC
+95.147.187.91,2025-12-23 22:05:26 UTC
+95.147.187.91,2025-12-23 22:05:22 UTC
+95.147.187.91,2025-12-23 21:06:52 UTC
+95.147.187.91,2025-12-23 21:06:51 UTC
+82.132.217.214,2025-12-23 19:30:38 UTC
+82.132.216.165,2025-12-23 15:27:02 UTC
+2.127.96.143,2025-12-23 02:01:22 UTC
+2.127.96.143,2025-12-23 00:43:07 UTC
+2.127.96.143,2025-12-23 00:42:23 UTC
+2.127.96.143,2025-12-23 00:05:26 UTC
+2.127.96.143,2025-12-22 23:47:55 UTC
+2.127.96.143,2025-12-22 21:25:48 UTC
+2.127.96.143,2025-12-22 21:25:41 UTC
+---------------------------
+"IP addresses captured from changes made to the account (e.g. display name, phone number)."
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+---------------------------
+IP addresses associated with media upload.
+Data Legend ([Field]: [Description])
+"  ip: IP address associated with the media upload"
+"  timestamp: The timestamp for when the media was uploaded (in UTC)"
+"  source_port_number: The source port number associated with the IP address of the media upload"
+===========================
+ip,timestamp,source_port_number
+---------------------------
+IP addresses captured from Snapchat AI conversations.
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for a Snapchat AI conversation"
+"  timestamp: When the event occurred in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+===========================
+ip,timestamp,user_agent
+82.132.217.90,2025-12-29 10:29:18 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.217.45,2025-12-16 16:39:59 UTC,"Snapchat/13.71.0.51 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:16:43 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:21:06 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:16:38 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:15:42 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:21:01 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:21:19 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:17:26 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+,2025-12-29 10:29:33 UTC,
+,2025-12-16 16:40:01 UTC,
+,2026-01-04 11:16:57 UTC,
+,2026-01-04 11:17:27 UTC,
+,2026-01-04 11:17:45 UTC,
+,2026-01-04 11:16:29 UTC,
+,2026-01-04 11:16:41 UTC,
+,2026-01-04 11:17:10 UTC,
+,2026-01-04 11:16:21 UTC,
+,2026-01-04 11:17:39 UTC,
+82.132.217.90,2025-12-29 10:29:32 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:17:45 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:17:17 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:16:56 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:17:09 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:21:10 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:17:38 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:16:52 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+82.132.214.251,2026-01-04 11:16:27 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)"
+,2025-12-29 10:29:19 UTC,
+,2026-01-04 11:21:11 UTC,
+,2026-01-04 11:16:30 UTC,
+,2026-01-04 11:17:18 UTC,
+,2026-01-04 11:21:07 UTC,
+,2026-01-04 11:16:44 UTC,
+,2026-01-04 11:21:02 UTC,
+,2026-01-04 11:21:19 UTC,
+,2026-01-04 11:15:45 UTC,
+,2026-01-04 11:16:52 UTC,
+,2026-01-06 17:33:52 UTC,
+---------------------------
+IP addresses captured from login history
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the server received the login attempt in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  login_status: Whether a user is able to login or not (success, wrong password, too many attempts)"
+"  completed_authentication_challenges: The additional verifications after a user enters a password and username in the login attempt"
+===========================
+ip,timestamp,user_agent,login_status,completed_authentication_challenges
+82.132.217.1,2025-12-26 14:11:49 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+95.147.187.91,2025-12-23 23:00:24 UTC,"Snapchat/13.72.0.57 (iPhone17,4; iOS 18.5; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,

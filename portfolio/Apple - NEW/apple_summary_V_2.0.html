@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Apple Disclosure Summariser</title>
+<style>
+:root{--ink:#1b2430;--mut:#5b6675;--line:#cfd6e0;--acc:#1f3864;--bg:#f4f6f9;--card:#fff;--warn:#b00020}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eaf0;--mut:#9aa6b6;--line:#37424f;--acc:#8fb0ee;--bg:#12171d;--card:#1b222b;--warn:#ff8a9b}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Calibri,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.mark{background:#1f3864;color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;padding:4px;font-size:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+#tool h1.app{margin:8px 0 2px;font-size:22px;color:var(--acc)}
+.lead{color:var(--mut);margin:0 0 12px}
+#drop{border:2px dashed var(--line);border-radius:10px;background:var(--card);padding:26px;text-align:center;cursor:pointer}
+#drop.over{border-color:var(--acc);background:rgba(31,56,100,.08)}
+#drop b{font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,label.btn{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+button.sec{background:transparent;color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#files{font-size:13px;color:var(--mut)}
+#msg{color:var(--warn);font-weight:600;white-space:pre-wrap}
+.priv{font-size:12px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin:10px 0}
+#report{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-top:12px}
+#report h1{font-size:24px;color:var(--acc);margin:0 0 4px}
+#report h2{font-size:16px;color:var(--acc);margin:18px 0 6px;break-after:avoid}
+#report p.sub{margin:1px 0;color:var(--mut);font-size:12px}
+#report p.note{font-style:italic;font-size:12px;color:var(--mut);margin:4px 0 8px}
+#report p.banner{background:rgba(31,56,100,.14);border-left:4px solid var(--acc);padding:6px 10px;font-weight:700;margin:8px 0}
+#report p.warn,#report b.chk{color:var(--warn);font-weight:700}
+#report ul{padding-left:20px;margin:4px 0}
+#report li{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:4px 0 8px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:3px 6px;vertical-align:top;font-size:12px;overflow-wrap:anywhere;text-align:left}
+thead th{background:rgba(31,56,100,.14)}
+table.kv th{width:24%;background:rgba(31,56,100,.08)}
+tr{break-inside:avoid}
+.pb{break-after:page;height:1px}
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .noprint,.mark{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #report{border:0;padding:0;margin:0;background:#fff;color:#000}
+  #report h1,#report h2{color:#1f3864}
+  @page{size:A4;margin:18mm 14mm}
+  th,td{border-color:#999}
+}
+</style>
+</head>
+<body>
+<div class="mark noprint" id="mk-top"></div>
+<style id="pagemark"></style>
+<div class="wrap">
+ <div id="tool" class="noprint">
+  <h1 class="app">Apple Disclosure Summariser</h1>
+  <p class="lead">Drop the Apple response workbooks (.xlsx) here - the device/IMEI file and the account/DSID file together - to get a one-glance summary.</p>
+  <div class="priv"><b>Stays on this computer.</b> This page makes no network connections (blocked by its security policy), has no server and stores nothing. Closing or refreshing the tab discards the data. Do not upload or publish this file's output to shared sites.</div>
+  <div id="drop" tabindex="0" role="button" aria-label="Choose Apple XLSX files"><b>Drop XLSX files here</b><br>or click to choose<input id="pick" type="file" accept=".xlsx,.xlsm" multiple hidden></div>
+  <div id="files"></div><div id="msg"></div>
+  <div class="row">
+    <label>Marking <input type="text" id="marking" size="22" value="OFFICIAL-SENSITIVE"></label>
+    <button id="b-print" disabled>Print / Save as PDF</button>
+    <button id="b-word" class="sec" disabled>Download for Word (.doc)</button>
+    <button id="b-txt" class="sec" disabled>Download text (.txt)</button>
+    <button id="b-copy" class="sec" disabled>Copy text</button>
+    <button id="b-clear" class="sec" disabled>Clear</button>
+  </div>
+ </div>
+ <div id="report" hidden></div>
+</div>
+<script>
+/* ==========================================================================
+   Apple disclosure summariser - core logic (no DOM, no network).
+   Port of apple_summary.py.  Works in a browser and in Node 18+ (for testing).
+   ========================================================================== */
+'use strict';
+
+const OPTS = { marking: 'OFFICIAL-SENSITIVE', topIps: 10, topContacts: 12, recentRuns: 12 };
+
+const APP_FLAGS = {
+  'Messaging / social': ['whatsapp', 'instagram', 'messenger', 'facebook', 'snapchat', 'tiktok', 'telegram',
+    'signal', 'viber', 'discord', 'twitter', 'linkedin', 'reddit', 'pinterest', 'bumble', 'tinder', 'hinge',
+    'grindr', 'skype', 'teams', 'zoom', 'kik', 'wechat', 'threads', 'bereal', 'gmail', 'outlook'],
+  'Maps / location / travel': ['maps', 'waze', 'life360', 'find my', 'citymapper', 'uber', 'bolt',
+    'trainline', 'tfl', 'national rail', 'google earth'],
+};
+
+const MODEL_NAMES = {
+  'iPhone12,1': 'iPhone 11', 'iPhone12,3': 'iPhone 11 Pro', 'iPhone12,5': 'iPhone 11 Pro Max',
+  'iPhone13,1': 'iPhone 12 mini', 'iPhone13,2': 'iPhone 12', 'iPhone13,3': 'iPhone 12 Pro',
+  'iPhone13,4': 'iPhone 12 Pro Max', 'iPhone14,4': 'iPhone 13 mini', 'iPhone14,5': 'iPhone 13',
+  'iPhone14,2': 'iPhone 13 Pro', 'iPhone14,3': 'iPhone 13 Pro Max', 'iPhone14,6': 'iPhone SE (3rd gen)',
+  'iPhone14,7': 'iPhone 14', 'iPhone14,8': 'iPhone 14 Plus', 'iPhone15,2': 'iPhone 14 Pro',
+  'iPhone15,3': 'iPhone 14 Pro Max', 'iPhone15,4': 'iPhone 15', 'iPhone15,5': 'iPhone 15 Plus',
+  'iPhone16,1': 'iPhone 15 Pro', 'iPhone16,2': 'iPhone 15 Pro Max', 'iPhone17,1': 'iPhone 16 Pro',
+  'iPhone17,2': 'iPhone 16 Pro Max', 'iPhone17,3': 'iPhone 16', 'iPhone17,4': 'iPhone 16 Plus',
+};
+
+/* ---------------------------------------------------------------- XLSX reader */
+const _td = new TextDecoder('utf-8');
+
+async function unzip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = u8.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Not a valid XLSX (zip) file');
+  const n = dv.getUint16(e + 10, true);
+  let p = dv.getUint32(e + 16, true);
+  const entries = {};
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('Corrupt zip directory');
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = _td.decode(u8.subarray(p + 46, p + 46 + nl));
+    entries[name] = { method, csize, lho };
+    p += 46 + nl + xl + cl;
+  }
+  return {
+    names: Object.keys(entries),
+    async get(name) {
+      const en = entries[name];
+      if (!en) return null;
+      const nl = dv.getUint16(en.lho + 26, true), xl = dv.getUint16(en.lho + 28, true);
+      const start = en.lho + 30 + nl + xl;
+      const data = u8.subarray(start, start + en.csize);
+      if (en.method === 0) return _td.decode(data);
+      if (en.method !== 8) throw new Error('Unsupported zip compression method ' + en.method);
+      const ds = new DecompressionStream('deflate-raw');
+      const out = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+      return _td.decode(out);
+    },
+  };
+}
+
+function xmlDecode(s) {
+  return s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, g1) => {
+    if (g1 === 'amp') return '&';
+    if (g1 === 'lt') return '<';
+    if (g1 === 'gt') return '>';
+    if (g1 === 'quot') return '"';
+    if (g1 === 'apos') return "'";
+    const cp = g1[1] === 'x' ? parseInt(g1.slice(2), 16) : parseInt(g1.slice(1), 10);
+    try { return String.fromCodePoint(cp); } catch (_) { return ''; }
+  });
+}
+
+function textOf(xml) {
+  xml = xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+  let out = '';
+  const re = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+  let m;
+  while ((m = re.exec(xml))) out += m[1];
+  return xmlDecode(out);
+}
+
+function colIndex(ref) {
+  const m = /^([A-Z]+)/.exec(ref);
+  let n = 0;
+  for (const ch of m[1]) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+
+/** Returns [{title, rows:[[cell,...],...]}] */
+async function readXlsx(buf) {
+  const z = await unzip(buf);
+  const wbXml = await z.get('xl/workbook.xml');
+  if (!wbXml) throw new Error('No workbook found - is this an .xlsx file?');
+  const relXml = (await z.get('xl/_rels/workbook.xml.rels')) || '';
+  const rels = {};
+  for (const m of relXml.matchAll(/<Relationship\b([^>]*)\/?>/g)) {
+    const id = /\bId="([^"]*)"/.exec(m[1]), tg = /\bTarget="([^"]*)"/.exec(m[1]);
+    if (id && tg) rels[id[1]] = tg[1];
+  }
+  const shared = [];
+  const ssXml = await z.get('xl/sharedStrings.xml');
+  if (ssXml) for (const m of ssXml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)) shared.push(textOf(m[1]));
+  const sheets = [];
+  for (const m of wbXml.matchAll(/<sheet\b([^>]*)\/?>/g)) {
+    const nm = /\bname="([^"]*)"/.exec(m[1]), rid = /\br:id="([^"]*)"/.exec(m[1]);
+    if (!nm || !rid) continue;
+    let target = rels[rid[1]] || '';
+    target = target.startsWith('/') ? target.slice(1) : 'xl/' + target.replace(/^\.\//, '');
+    const xml = await z.get(target);
+    sheets.push({ title: xmlDecode(nm[1]), rows: xml ? parseSheet(xml, shared) : [] });
+  }
+  return sheets;
+}
+
+function parseSheet(xml, shared) {
+  const rows = [];
+  let seq = 0;
+  for (const rm of xml.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+    const rAttr = /\br="(\d+)"/.exec(rm[1]);
+    const ri = rAttr ? parseInt(rAttr[1], 10) - 1 : seq;
+    seq = ri + 1;
+    const row = [];
+    if (rm[2]) {
+      for (const cm of rm[2].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const ref = /\br="([A-Z]+\d+)"/.exec(cm[1]);
+        const typ = /\bt="([^"]*)"/.exec(cm[1]);
+        const ci = ref ? colIndex(ref[1]) : row.length;
+        let val = null;
+        const body = cm[2] || '';
+        const v = /<v>([\s\S]*?)<\/v>/.exec(body);
+        const t = typ ? typ[1] : 'n';
+        if (t === 's' && v) val = shared[parseInt(v[1], 10)] ?? '';
+        else if (t === 'inlineStr') val = textOf(body);
+        else if (t === 'str' && v) val = xmlDecode(v[1]);
+        else if (t === 'b' && v) val = v[1] === '1' ? 'TRUE' : 'FALSE';
+        else if (t === 'e') val = '';
+        else if (v) { const num = Number(v[1]); val = Number.isNaN(num) ? xmlDecode(v[1]) : num; }
+        row[ci] = val;
+      }
+    }
+    rows[ri] = row;
+  }
+  for (let i = 0; i < rows.length; i++) if (!rows[i]) rows[i] = [];
+  return rows;
+}
+
+/* ---------------------------------------------------------------- Time handling */
+const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+const ABBR = { UTC: 0, GMT: 0, Z: 0, BST: 1, PST: -8, PDT: -7, EST: -5, EDT: -4, CET: 1, CEST: 2 };
+const H = 3600000;
+
+function nthSunday(y, m, n) { // m = 1..12 ; n = 1,2.. or -1 (last). returns ms (UTC midnight)
+  if (n > 0) {
+    const wd = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    return Date.UTC(y, m - 1, 1 + (6 - wd) % 7 + 7 * (n - 1));
+  }
+  const last = new Date(Date.UTC(y, m, 0));
+  const wd = (last.getUTCDay() + 6) % 7;
+  return Date.UTC(y, m - 1, last.getUTCDate() - ((wd + 1) % 7));
+}
+function usPacificOffset(naive) {
+  const y = new Date(naive).getUTCFullYear();
+  return (nthSunday(y, 3, 2) + 2 * H <= naive && naive < nthSunday(y, 11, 1) + 2 * H) ? -7 : -8;
+}
+function ukIsBst(utc) {
+  const y = new Date(utc).getUTCFullYear();
+  return nthSunday(y, 3, -1) + H <= utc && utc < nthSunday(y, 10, -1) + H;
+}
+function toUtc(naive, zone) {
+  const z = (zone || 'GMT').toUpperCase();
+  let off = 0;
+  if (z === 'PT' || z === 'PST/PDT' || z === 'PACIFIC') off = usPacificOffset(naive);
+  else if (z in ABBR) off = ABBR[z];
+  else {
+    const m = /^([+-])(\d{2}):?(\d{2})$/.exec(z);
+    if (m) off = (m[1] === '+' ? 1 : -1) * (parseInt(m[2], 10) + parseInt(m[3], 10) / 60);
+  }
+  return naive - off * H;
+}
+function mk(y, mo, d, hh, mm, ss, frac, zone, hint) {
+  const ms = Math.floor(parseInt(((frac || '0') + '000000').slice(0, 6), 10) / 1000);
+  return toUtc(Date.UTC(+y, +mo - 1, +d, +hh, +mm, +(ss || 0), ms), zone || hint);
+}
+function parseTime(v, hint = 'GMT') {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'number') return v > 1e9 ? (v > 1e11 ? v : v * 1000) : null;
+  const s = clean(v).replace(/^"+|"+$/g, '');
+  if (!s) return null;
+  let m = /([A-Za-z]{3}) (\d{1,2}) (\d{2}):(\d{2}):(\d{2})(?:\.(\d+))? ([A-Z]{2,4}) (\d{4})/.exec(s);
+  if (m && MON[m[1]]) return mk(m[8], MON[m[1]], m[2], m[3], m[4], m[5], m[6], m[7], hint);
+  m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?\s*(Z|[A-Z]{2,4}|[+-]\d{2}:?\d{2})?$/.exec(s);
+  if (m) return mk(m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], hint);
+  m = /^(?:\w{3},\s*)?(\d{1,2}) ([A-Za-z]{3}) (\d{2,4}) (\d{2}):(\d{2})(?::(\d{2}))?\s*\(?([A-Z]{2,4})?\)?/.exec(s);
+  if (m && MON[m[2]]) {
+    let y = +m[3]; if (y < 100) y += 2000;
+    return mk(y, MON[m[2]], m[1], m[4], m[5], m[6], null, m[7], hint);
+  }
+  m = /^(\d{1,2})-([A-Za-z]+)-(\d{4}) (\d{2}):(\d{2}):(\d{2})\s*([A-Z]{2,4})?/.exec(s);
+  if (m && MON[m[2].slice(0, 3)]) return mk(m[3], MON[m[2].slice(0, 3)], m[1], m[4], m[5], m[6], null, m[7], hint);
+  return null;
+}
+const ft = t => (t == null ? '' : new Date(t).toISOString().slice(0, 19).replace('T', ' '));
+function ftUk(t) {
+  if (t == null) return '';
+  let s = ft(t) + ' UTC';
+  if (ukIsBst(t)) s += ' (' + ft(t + H).slice(11) + ' BST)';
+  return s;
+}
+
+/* ---------------------------------------------------------------- helpers */
+function clean(v) {
+  if (v === null || v === undefined) return '';
+  return String(v).replace(/_x000D_/g, ' ').replace(/[\r\n\t]/g, ' ').replace(/[ \u00a0]+/g, ' ').trim();
+}
+function splitPhones(v) {
+  if (v === null || v === undefined) return [];
+  return String(v).split(/_x000D_|[\r\n,;]/).map(clean).filter(Boolean);
+}
+/** 'Additional Phone Numbers_Type' cell -> [{num, label}] */
+function parseAddPhones(v) {
+  const out = [];
+  for (const item of splitMulti(v)) {
+    const m = /^([+\d][\d\s()+-]*?)\s+([A-Za-z].*)$/.exec(item);
+    const num = normPhone(m ? m[1] : item);
+    if (num) out.push({ num, label: m ? m[2].trim() : '' });
+  }
+  return out;
+}
+function splitMulti(v) {
+  if (v === null || v === undefined) return [];
+  return String(v).split(/_x000D_|\r|\n/).map(clean).filter(Boolean);
+}
+const normKey = h => clean(h).toLowerCase().replace(/\s+/g, ' ').replace(/\*+$/, '').trim();
+function g(row, ...keys) {
+  if (!row) return '';
+  for (const k of keys) if (k in row) return clean(row[k]);
+  for (const k of keys) for (const hk in row) if (hk.includes(k)) return clean(row[hk]);
+  return '';
+}
+function normPhone(...parts) {
+  let d = parts.filter(Boolean).join('').replace(/\D/g, '');
+  if (!d) return '';
+  if (/^10\d{10}$/.test(d)) d = d.slice(1);          // '1' country code + UK trunk 0 (not a valid US number)
+  if (d.startsWith('0044')) d = d.slice(2);
+  if (d.startsWith('440') && d.length >= 12) d = '44' + d.slice(3);
+  if (d.startsWith('44') && d.length >= 11) return '+' + d;
+  if (d.startsWith('0') && d.length >= 10) return '+44' + d.slice(1);
+  if (d.length === 10 && d.startsWith('7')) return '+44' + d;
+  return '+' + d;
+}
+function fmtPhone(n) {
+  if (n.startsWith('+44') && n.length >= 12 && n.length <= 14) {
+    const nat = '0' + n.slice(3);
+    return nat.slice(0, 5) + ' ' + nat.slice(5) + ' (' + n + ')';
+  }
+  return n;
+}
+function phoneType(n) {
+  if (n.startsWith('+4470')) return 'UK personal no. (070)';
+  if (n.startsWith('+4476')) return 'UK pager (076)';
+  if (n.startsWith('+447')) return 'UK mobile';
+  if (n.startsWith('+441') || n.startsWith('+442')) return 'UK landline';
+  if (n.startsWith('+443') || n.startsWith('+448') || n.startsWith('+449')) return 'UK non-geographic';
+  if (n.startsWith('+44')) return 'UK other';
+  return n.startsWith('+') ? 'International' : '';
+}
+const fixPostcode = s => s.replace(/\b([A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2})\b/g, m => m.toUpperCase());
+function fmtMac(m) {
+  m = (m || '').replace(/[^0-9A-Fa-f]/g, '');
+  return m.length === 12 ? m.match(/../g).join(':').toUpperCase() : m;
+}
+function modelId(s) {
+  const m = /\b((?:iPhone|iPad|iPod|Watch|Mac)[A-Za-z]*\d+[,_]\d+)/.exec(s || '');
+  return m ? m[1].replace('_', ',') : '';
+}
+const modelLabel = mid => (MODEL_NAMES[mid] ? mid + ' (' + MODEL_NAMES[mid] + ')' : mid);
+
+/* IP classification */
+function parseV4(s) {
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);
+  if (!m) return null;
+  const o = m.slice(1).map(Number);
+  return o.some(x => x > 255) ? null : o;
+}
+function v4Global([a, b, c]) {
+  if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+  if (a === 100 && b >= 64 && b <= 127) return false;
+  if (a === 169 && b === 254) return false;
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  if (a === 192 && b === 0 && (c === 0 || c === 2)) return false;
+  if (a === 198 && (b === 18 || b === 19)) return false;
+  if (a === 198 && b === 51 && c === 100) return false;
+  if (a === 203 && b === 0 && c === 113) return false;
+  return true;
+}
+function parseV6(s) {
+  if (!s.includes(':') || !/^[0-9a-fA-F:]+$/.test(s)) return null;
+  const dbl = s.split('::');
+  if (dbl.length > 2) return null;
+  const parts = x => (x === '' ? [] : x.split(':'));
+  let h = parts(dbl[0]);
+  const t = dbl.length === 2 ? parts(dbl[1]) : [];
+  if (dbl.length === 1) { if (h.length !== 8) return null; }
+  else {
+    const miss = 8 - h.length - t.length;
+    if (miss < 1) return null;
+    h = h.concat(Array(miss).fill('0'), t);
+  }
+  const grp = h.map(x => (/^[0-9a-fA-F]{1,4}$/.test(x) ? parseInt(x, 16) : NaN));
+  return grp.length === 8 && !grp.some(Number.isNaN) ? grp : null;
+}
+function v6Compress(gr) {
+  let bs = -1, bl = 0;
+  for (let i = 0; i < 8;) {
+    if (gr[i] !== 0) { i++; continue; }
+    let j = i;
+    while (j < 8 && gr[j] === 0) j++;
+    if (j - i > bl) { bs = i; bl = j - i; }
+    i = j;
+  }
+  const hx = gr.map(x => x.toString(16));
+  if (bl < 2) return hx.join(':');
+  return hx.slice(0, bs).join(':') + '::' + hx.slice(bs + bl).join(':');
+}
+/** -> {kind: public|apple|internal|none, key, addr} */
+function ipInfo(s) {
+  s = clean(s).replace(/^\[|\]$/g, '');
+  const v4 = parseV4(s);
+  if (v4) {
+    if (v4[0] === 17) return { kind: 'apple', key: s, addr: s };
+    return { kind: v4Global(v4) ? 'public' : 'internal', key: s, addr: s };
+  }
+  const v6 = parseV6(s);
+  if (v6) {
+    const addr = v6Compress(v6);
+    if ((v6[0] & 0xe000) === 0x2000 && !(v6[0] === 0x2001 && v6[1] === 0x0db8)) {
+      return { kind: 'public', key: v6Compress(v6.slice(0, 4).concat([0, 0, 0, 0])) + '/64', addr };
+    }
+    return { kind: 'internal', key: addr, addr };
+  }
+  return { kind: 'none', key: '', addr: '' };
+}
+
+const inc = (map, key, n = 1) => map.set(key, (map.get(key) || 0) + n);
+const mostCommon = (map, k) => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, k);
+const maxBy = (arr, f) => arr.reduce((a, b) => (f(b) > f(a) ? b : a));
+
+/* ---------------------------------------------------------------- sheet loading */
+function sheetKind(name) {
+  const n = name.toLowerCase();
+  const table = [['_icloudlogs', 'icloud'], ['ft-ids', 'ftids'], ['ids_querylogs', 'ids'], ['_maillogs', 'mail'], ['my appleid', 'iforgot'], ['_facetime', 'facetime'],
+    ['_accountdetails', 'account'], ['gcrm', 'gcrm'], ['registrations', 'reg'], ['ams subscriber', 'amssub'],
+    ['ams updates', 'amsupd'], ['ams transactions', 'amstx'], ['idms signons', 'idms'],
+    ['game center', 'gamecentre'], ['device key', 'key']];
+  for (const [k, v] of table) if (n.includes(k)) return v;
+  return 'other';
+}
+
+function loadSheet(fileIdx, ws) {
+  const sh = { fileIdx, name: ws.title, notes: [], headers: [], rows: [], nodata: false, tz: 'GMT', period: '', dsid: '', status: '' };
+  sh.kind = sheetKind(sh.name);
+  const rows = ws.rows;
+  let hdr = null;
+  for (let i = 0; i < Math.min(rows.length, 40); i++) {
+    if (rows[i].filter(c => clean(c)).length >= 3) { hdr = i; break; }
+  }
+  const pre = hdr === null ? rows : rows.slice(0, hdr);
+  for (const r of pre) { const t = r.length ? clean(r[0]) : ''; if (t) sh.notes.push(t); }
+  for (const n of sh.notes) {
+    let m = /^Timezone:\s*(\S+)/i.exec(n); if (m) sh.tz = m[1];
+    if (n.toLowerCase().startsWith('period:')) sh.period = n;
+    m = /^DSID:\s*(\d+)/i.exec(n); if (m) sh.dsid = m[1];
+  }
+  const m = /^(\d{8,})_/.exec(sh.name);
+  if (m && !sh.dsid) sh.dsid = m[1];
+  if (hdr === null) { sh.nodata = sh.notes.some(n => n.toLowerCase().startsWith('no data')); return sh; }
+  sh.headers = rows[hdr].map(normKey);
+  for (const r of rows.slice(hdr + 1)) {
+    if (!r.some(c => clean(c))) continue;
+    const o = Object.create(null);
+    sh.headers.forEach((h, i) => { if (h) o[h] = i < r.length ? r[i] : null; });
+    sh.rows.push(o);
+  }
+  return sh;
+}
+
+/* ---------------------------------------------------------------- collect */
+function newData() {
+  return { sheets: [], events: [], _seen: new Set(), account: null, gcrm: [], key: null, regRows: [], subs: [],
+    gcrmAcct: [], historicIps: [], lookups: [], ownHandles: new Set(), periods: [], dsids: new Set(), files: [] };
+}
+function addEv(D, t, src, ip, kind, model = '', detail = '', guid = '', extra = '', more = null) {
+  if (t === null || t === undefined) return;
+  const k = [src, t, ip, detail, model].join('\u0001');
+  if (D._seen.has(k)) return;
+  D._seen.add(k);
+  D.events.push(Object.assign({ t, src, ip: clean(ip), kind, model, detail, guid: guid.toLowerCase(), extra }, more || {}));
+}
+
+/** files: [{name, sheets:[{title, rows}]}] */
+function collect(files) {
+  const D = newData();
+  files.forEach((f, fi) => {
+    D.files.push(f.name);
+    for (const ws of f.sheets) {
+      const sh = loadSheet(fi, ws);
+      D.sheets.push(sh);
+      if (sh.dsid) D.dsids.add(sh.dsid);
+      processSheet(D, sh);
+    }
+  });
+  return D;
+}
+
+function processSheet(D, sh) {
+  const k = sh.kind, tz = sh.tz;
+  if (sh.rows.length && k !== 'other') sh.status = 'Parsed';
+  if (k === 'other' && sh.rows.length) sh.status = 'NOT PARSED - review manually';
+  else if (!sh.rows.length) sh.status = 'No data';
+  const pm = /From (\d{1,2}-\w+-\d{4} \d{2}:\d{2}:\d{2}) (\w+) to (\d{1,2}-\w+-\d{4} \d{2}:\d{2}:\d{2}) (\w+)/.exec(sh.period);
+  if (pm) D.periods.push([parseTime(pm[1] + ' ' + pm[2]), parseTime(pm[3] + ' ' + pm[4])]);
+
+  for (const r of sh.rows) {
+    if (k === 'icloud') {
+      const svc = g(r, 'service').replace(/^Service=/, '');
+      const t = parseTime(g(r, 'timestamp').replace(/^timestamp=/, ''), tz);
+      const dev = g(r, 'device type').replace(/^Device Type and OS=/, '').replace(/-INTER-PARTITION$/, '');
+      const isdev = !!dev && dev.toLowerCase() !== 'null';
+      addEv(D, t, 'iCloud ' + (svc || 'log') + (isdev ? ' [device]' : ' [server]'),
+        g(r, 'ip address'), isdev ? 'device' : 'server', modelId(dev), svc + (isdev ? ' - ' + dev : ''));
+    } else if (k === 'ids' || k === 'ftids') {
+      const t = parseTime(g(r, '_time', 'time'), tz);
+      const srcH = g(r, 'source handle').replace(/^\[|\]$/g, '');
+      const look = g(r, 'lookup handle'), cnt = g(r, 'count of lookup devices');
+      D.ownHandles.add(srcH.toLowerCase());
+      const lab = k === 'ids' ? 'iMessage lookup' : 'FaceTime capability lookup';
+      addEv(D, t, lab, g(r, 'cip'), 'device', modelId(g(r, 'hwv')), look, '', g(r, 'osv'), { serial: g(r, 'serial-number-clear').toUpperCase() });
+      D.lookups.push([t, look, cnt, g(r, 'cip'), k === 'ids' ? 'iMessage' : 'FaceTime lookup']);
+    } else if (k === 'facetime') {
+      const t = parseTime(g(r, 'time'), tz);
+      const sH = g(r, 'source handle'), rH = g(r, 'recipient handle'), req = g(r, 'req');
+      D.ownHandles.add(sH.toLowerCase());
+      addEv(D, t, 'FaceTime invite', g(r, 'natip'), 'device', modelId(g(r, 'hwv')), req + ' ' + sH + ' -> ' + rH);
+      D.lookups.push([t, rH, '', g(r, 'natip'), 'FaceTime (' + req + ')']);
+    } else if (k === 'mail') {
+      const svc = g(r, 'service').replace(/^Service=/, '') || 'MAIL';
+      const t = parseTime(g(r, 'timestamp').replace(/^timestamp=/, ''), tz);
+      const info = g(r, 'additional info');
+      const typ = ((/type:\s*([A-Za-z_]+)/.exec(info)) || [])[1] || '';
+      const sender = ((/sender:\s*([^,\s]+)/.exec(info)) || [])[1] || '';
+      const recip = ((/recipient:\s*([^,\s]+)/.exec(info)) || [])[1] || '';
+      const inbound = typ.toUpperCase() === 'RECEIVE';
+      addEv(D, t, 'iCloud ' + svc + ' (' + (typ || 'log') + ')', g(r, 'ip address'), inbound ? 'inbound' : 'device', '',
+        'sender:' + sender + ' recipient:' + recip, '', '', { inbound, mailType: typ, sender, recip });
+    } else if (k === 'iforgot') {
+      const err = g(r, 'error_cd_desc');
+      addEv(D, parseTime(g(r, 'activity_ts'), tz), 'Apple ID / iForgot page', g(r, 'client_ip_nr'), 'device', '',
+        g(r, 'app_name') + (err ? ' [ERROR: ' + err + ']' : '') + (g(r, 'device_info_desc') ? ' - ' + g(r, 'device_info_desc') : ''), '', '', { err: !!err });
+    } else if (k === 'amsupd') {
+      addEv(D, parseTime(g(r, 'create_ts'), tz), 'App Store', g(r, 'ip_addr_txt'), 'device',
+        g(r, 'device_version_nr'), g(r, 'content_name'), g(r, 'global_unique_id'), g(r, 'platform_version_nr'));
+    } else if (k === 'gamecentre') {
+      addEv(D, parseTime(g(r, 'create_ts'), tz), 'Game Center', g(r, 'ip_address_txt'), 'device', '',
+        g(r, 'content_name'), g(r, 'unique_device_id'));
+    } else if (k === 'idms') {
+      const failed = !['', '0'].includes(g(r, 'failed_signon_ind'));
+      addEv(D, parseTime(g(r, 'signon_ts'), tz), 'Apple ID sign-on', g(r, 'login_machine_ip_addr_txt'), 'device', '',
+        g(r, 'app_name') + (failed ? ' [FAILED]' : ''), g(r, 'login_machine_guid_nr'));
+    } else if (k === 'account' && !D.account) {
+      D.account = r;
+      const ip = g(r, 'registration ip address');
+      if (ip) D.historicIps.push([parseTime(g(r, 'apple id creation date'), 'PT'), ip, 'Apple ID registration']);
+    } else if (k === 'gcrm') (sh.name.toLowerCase().includes('account') ? D.gcrmAcct : D.gcrm).push(r);
+    else if (k === 'reg') D.regRows.push(r);
+    else if (k === 'amssub') {
+      D.subs.push(r);
+      const ip = g(r, 'billing_profile_create_ip');
+      if (ip) D.historicIps.push([parseTime(g(r, 'billing_profile_create_ts'), tz), ip, 'Billing profile created']);
+    } else if (k === 'key' && !D.key) D.key = r;
+  }
+}
+
+/* ---------------------------------------------------------------- analyse */
+function accountContacts(D) {
+  const phones = new Set(), emails = new Set();
+  const a = D.account || {};
+  for (const f of ['day phone', 'evening phone', 'facetime / imessage phone', 'verified phone', 'unverified phone'])
+    for (const v of splitPhones(a[f])) { const n = normPhone(v); if (n) phones.add(n); }
+  for (const x of parseAddPhones(a['additional phone numbers_type'])) phones.add(x.num);
+  for (const r of D.regRows.concat(D.subs)) {
+    let n = normPhone(g(r, 'mobile phone country code'), g(r, 'mobile phone area code'), g(r, 'mobile phone number'));
+    if (n) phones.add(n);
+    for (const pre of ['home', 'business']) {
+      n = normPhone(g(r, pre + ' phone country code'), g(r, pre + ' phone area code'), g(r, pre + ' phone number'));
+      if (n) phones.add(n);
+    }
+    n = g(r, 'phone_nr') ? normPhone(g(r, 'area_cd'), g(r, 'phone_nr')) : '';
+    if (n) phones.add(n);
+    const e = g(r, 'email address', 'email_addr_txt');
+    if (e) emails.add(e);
+  }
+  if (g(a, 'apple id')) emails.add(g(a, 'apple id'));
+  return [phones, emails];
+}
+
+function analyse(D) {
+  const A = {};
+  const keyGuid = g(D.key, 'guid').toLowerCase();
+  const keySerial = g(D.key, 'serial_nr', 'serial').toUpperCase();
+  const keyImei = g(D.key, 'imei');
+  for (const e of D.events) e.own = !!((keyGuid && e.guid === keyGuid) || (keySerial && e.serial && e.serial === keySerial));
+  D.events.sort((a, b) => a.t - b.t);
+
+  A.reqModels = new Set(D.events.filter(e => e.own && e.model).map(e => e.model));
+  const gc = D.gcrm[0] || null;
+  const desc = g(gc, 'description');
+  for (const [mid, nm] of Object.entries(MODEL_NAMES)) if (desc && nm.toLowerCase() === desc.toLowerCase()) A.reqModels.add(mid);
+
+  // IPs
+  const ipstat = new Map(), nonpub = { apple: 0, internal: 0 };
+  for (const e of D.events) {
+    const ii = ipInfo(e.ip);
+    e.ipkind = ii.kind; e.ipkey = ii.key; e.addr = ii.addr;
+    if (e.inbound) { e.ipkind = 'mail sender'; continue; }      // sending mail server, not the user's connection
+    if (ii.kind === 'public') {
+      if (!ipstat.has(ii.key)) ipstat.set(ii.key, { first: e.t, last: e.t, n: 0, src: new Map(), addrs: new Map() });
+      const s = ipstat.get(ii.key);
+      s.first = Math.min(s.first, e.t); s.last = Math.max(s.last, e.t); s.n++; inc(s.src, e.src);
+      if (!s.addrs.has(ii.addr)) s.addrs.set(ii.addr, { first: e.t, last: e.t, n: 0, src: new Map() });
+      const a = s.addrs.get(ii.addr);
+      a.first = Math.min(a.first, e.t); a.last = Math.max(a.last, e.t); a.n++; inc(a.src, e.src);
+    } else if (ii.kind === 'apple' || ii.kind === 'internal') nonpub[ii.kind]++;
+  }
+  A.ipstat = ipstat; A.nonpub = nonpub;
+
+  // connection runs per handset
+  const reqModel = [...A.reqModels].sort()[0] || '';
+  const handset = e => e.model || (e.own ? reqModel : '');
+  const pub = D.events.filter(e => e.ipkind === 'public');
+  const runs = [], cur = new Map();
+  for (const e of pub) {
+    const h = handset(e);
+    let r = cur.get(h);
+    if (r && r.key === e.ipkey) { r.to = e.t; r.n++; inc(r.src, e.src); r.addrs.add(e.addr); }
+    else {
+      r = { key: e.ipkey, frm: e.t, to: e.t, n: 1, src: new Map([[e.src, 1]]), addrs: new Set([e.addr]), model: h };
+      runs.push(r); cur.set(h, r);
+    }
+  }
+  A.runs = runs.sort((a, b) => a.frm - b.frm);
+  const netModels = new Map();
+  for (const e of pub) if (handset(e)) { if (!netModels.has(e.ipkey)) netModels.set(e.ipkey, new Set()); netModels.get(e.ipkey).add(handset(e)); }
+  A.sharedNets = [...netModels.entries()].filter(([, v]) => v.size >= 2);
+
+  // per source
+  A.bysrc = new Map();
+  for (const e of D.events) { if (!A.bysrc.has(e.src)) A.bysrc.set(e.src, []); A.bysrc.get(e.src).push(e); }
+  const devEv = D.events.filter(e => e.kind === 'device' && e.ipkind === 'public');
+  A.lastDevice = devEv.length ? maxBy(devEv, e => e.t) : null;
+  const ownEv = devEv.filter(e => e.own);
+  A.lastOwn = ownEv.length ? maxBy(ownEv, e => e.t) : null;
+  A.ownCount = D.events.filter(e => e.own).length;
+  A.iforgotErrors = D.events.filter(e => e.src === 'Apple ID / iForgot page' && e.err);
+
+  const mstat = new Map();
+  for (const e of D.events) if (e.model) {
+    if (!mstat.has(e.model)) mstat.set(e.model, { n: 0, last: e.t, ip: e.addr });
+    const m = mstat.get(e.model); m.n++;
+    if (e.t >= m.last) { m.last = e.t; m.ip = e.addr; }
+  }
+  A.models = mstat;
+
+  // contacts
+  let own = new Set(D.ownHandles);
+  const [acctPhones, acctEmails] = accountContacts(D);
+  acctPhones.forEach(p => own.add('tel:' + p));
+  acctEmails.forEach(m => own.add('mailto:' + m.toLowerCase()));
+  const lk = D.lookups.filter(x => x[0] != null && x[1]).sort((a, b) => a[0] - b[0]);
+  const clusters = []; let curc = [];
+  for (const x of lk) {
+    if (curc.length && (x[0] - curc[curc.length - 1][0]) / 1000 > 10) { clusters.push(curc); curc = []; }
+    curc.push(x);
+  }
+  if (curc.length) clusters.push(curc);
+  const bulk = new Set(), bursts = [];
+  for (const c of clusters) {
+    const distinct = new Set(c.map(x => x[1].toLowerCase()));
+    if (distinct.size >= 5) { c.forEach(x => bulk.add(x)); bursts.push([c[0][0], c[c.length - 1][0], distinct.size]); }
+  }
+  A.bursts = bursts;
+  const contacts = new Map();
+  for (const x of lk) {
+    const [t, handle, cnt, , via] = x;
+    const h = handle.trim().toLowerCase();
+    if (own.has(h)) continue;
+    const typ = h.startsWith('mailto:') ? 'email' : 'number';
+    let val = h.includes(':') ? h.split(':').slice(1).join(':') : h;
+    if (typ === 'number') val = normPhone(val);
+    if (!contacts.has(val)) contacts.set(val, { type: typ, n: 0, direct: 0, first: t, last: t, dev: null });
+    const c = contacts.get(val);
+    c.n++;
+    if (!bulk.has(x)) c.direct++;
+    c.first = Math.min(c.first, t); c.last = Math.max(c.last, t);
+    if (/^\d+$/.test(cnt)) c.dev = Math.max(c.dev || 0, parseInt(cnt, 10));
+  }
+  A.contacts = contacts;
+  A.facetimeN = D.events.filter(e => e.src === 'FaceTime invite').length;
+  A.failedSignons = D.events.filter(e => e.src === 'Apple ID sign-on' && e.detail.includes('[FAILED]'));
+
+  const ends = D.periods.map(p => p[1]).filter(x => x != null), starts = D.periods.map(p => p[0]).filter(x => x != null);
+  A.win = [starts.length ? Math.min(...starts) : null, ends.length ? Math.max(...ends) : null];
+  A.keySerial = keySerial; A.keyImei = keyImei; A.keyGuid = keyGuid;
+
+  // time-zone sanity check on sign-ons
+  const warns = [];
+  for (const e of D.events) {
+    if (e.src !== 'Apple ID sign-on' || e.ipkind !== 'public') continue;
+    const others = D.events.filter(o => o.src !== 'Apple ID sign-on' && o.addr === e.addr).map(o => o.t);
+    if (!others.length) continue;
+    const nearest = sh => Math.min(...others.map(o => Math.abs(o - (e.t + sh * H)) / 1000));
+    if (nearest(0) > 3600 && Math.min(nearest(8), nearest(7)) < 120) {
+      const sh = nearest(8) <= nearest(7) ? 8 : 7;
+      warns.push('Sign-on logged as ' + ft(e.t) + ' UTC from ' + e.addr + ' (sheet labelled GMT). The nearest other log from that IP is hours away, but if the time were actually Pacific it would be ' +
+        ft(e.t + sh * H) + ' UTC - within 2 minutes of another entry on the same IP. Confirm the time zone with Apple before relying on that sign-on time.');
+    }
+  }
+  A.tzWarnings = warns;
+  return A;
+}
+
+function buildDevices(D, A) {
+  const out = [], by = new Map();
+  const gc = D.gcrm[0] || null;
+  for (const r of D.regRows) {
+    const s = g(r, 'serial number').toUpperCase();
+    if (!s || by.has(s)) continue;
+    const d = { serial: s, model: g(r, 'product description'), imeis: [g(r, 'imei number'), g(r, 'imei number2')],
+      date: g(r, 'date reg received') ? ft(parseTime(g(r, 'date reg received'), 'GMT')) : '', note: '', requested: s === A.keySerial };
+    if (/WATCH/i.test(d.model) && /CEL/i.test(d.model)) d.note = 'Cellular watch - has its own IMEI/SIM';
+    by.set(s, d); out.push(d);
+  }
+  if (A.keySerial) {
+    let d = by.get(A.keySerial);
+    if (!d) { d = { serial: A.keySerial, model: g(gc, 'product description') || g(gc, 'description'), imeis: ['', ''], date: '', note: '', requested: true }; out.unshift(d); }
+    d.requested = true;
+    d.imeis = [g(gc, 'imei number') || A.keyImei || d.imeis[0], g(gc, 'imei number2') || d.imeis[1]];
+    d.model = d.model || g(gc, 'product description');
+    d.note = 'Handset named in the request';
+  }
+  out.sort((a, b) => (a.requested === b.requested ? (a.date || '').localeCompare(b.date || '') : (a.requested ? -1 : 1)));
+  return out;
+}
+
+/* ---------------------------------------------------------------- report blocks */
+function shortIp(key, addrs) {
+  const a = [...addrs];
+  return key.includes(':') && a.length > 1 ? key + '  (' + a.length + ' addresses)' : (a[0] || key);
+}
+const srcStr = (m, k) => mostCommon(m, k).map(([s, n]) => s + ' x' + n).join(', ');
+
+function buildReport(D, A) {
+  const B = [];
+  const acc = D.account || {};
+  let name = [g(acc, 'first name'), g(acc, 'last name')].filter(Boolean).join(' ');
+  if (!name && D.regRows.length) name = [g(D.regRows[0], 'first name'), g(D.regRows[0], 'last name')].filter(Boolean).join(' ');
+  const dsid = g(acc, 'ds id') || ([...D.dsids].sort()[0] || '');
+  const gc = D.gcrm[0] || null;
+  const we = A.win[1];
+
+  B.push(['title', 'Apple Disclosure - Summary']);
+  B.push(['sub', 'Account holder: ' + (name || 'unknown') + '   |   DSID: ' + (dsid || 'unknown') + '   |   Apple ID: ' + (g(acc, 'apple id') || 'unknown')]);
+  B.push(['sub', 'Source files: ' + D.files.map((f, i) => (i + 1) + ' = ' + f).join('; ')]);
+  B.push(['sub', 'Prepared ' + ft(Date.now()).slice(0, 16) + ' UTC.  All times are UTC unless stated.  Summary generated automatically - verify against the original Apple response before acting.']);
+  if (D.dsids.size > 1) B.push(['warn', 'WARNING: more than one DSID found in these files (' + [...D.dsids].sort().join(', ') + '). Check you have not mixed responses for different subjects.']);
+
+  // ---- key points
+  const kp = [];
+  const imei1 = g(gc, 'imei number') || A.keyImei, imei2 = g(gc, 'imei number2');
+  if (gc || A.keySerial) {
+    kp.push(['Requested device', (g(gc, 'description') || 'device') + (g(gc, 'product description') ? ' (' + g(gc, 'product description') + ')' : '') +
+      ', S/N ' + (A.keySerial || g(gc, 'serial number')) + ', IMEI ' + imei1 + (imei2 ? ' / ' + imei2 + ' (second IMEI - eSIM/dual SIM)' : '') + '.']);
+  }
+  const ld = A.lastDevice;
+  if (ld) {
+    let gap = '';
+    if (we != null) {
+      const mins = Math.floor((we - ld.t) / 60000);
+      gap = " Apple's data window ends " + ft(we) + ' UTC, ' + (mins < 180 ? mins + ' min' : (mins / 60).toFixed(1) + ' h') + ' later.';
+    }
+    let who = '';
+    if (!A.reqModels.size && !ld.own) who = ' (requested handset not identifiable - was the device/IMEI workbook supplied?)';
+    else if (ld.own) who = ' - CONFIRMED as the requested handset (serial/GUID match)';
+    else if (ld.model && A.reqModels.has(ld.model)) who = ' - same model as the requested handset (not confirmed by serial/GUID)';
+    else if (ld.model) who = ' - NOT the requested handset';
+    kp.push(['Last device-originated activity', ftUk(ld.t) + ' from public IP ' + ld.addr + '. Source: ' + ld.src + '; handset ' +
+      (ld.model ? modelLabel(ld.model) : 'not stated') + who + '.' + gap]);
+  }
+  if (A.lastOwn && (!ld || A.lastOwn !== ld)) {
+    kp.push(['Last activity CONFIRMED for the requested handset', ftUk(A.lastOwn.t) + ' from public IP ' + A.lastOwn.addr + ' (' + A.lastOwn.src + '; matched by serial/GUID). ' +
+      A.ownCount + ' entries in total carry the requested serial/GUID.' +
+      (A.tzWarnings.length && A.lastOwn.src === 'Apple ID sign-on' ? ' NOTE: this is the sign-on flagged in the time-zone CHECK below; its true time may be 8 hours later.' : '')]);
+  }
+  {
+    const reqNames = [...A.reqModels].map(m => MODEL_NAMES[m]).filter(Boolean).map(n => n.toUpperCase());
+    const twins = buildDevices(D, A).filter(d => !d.requested && reqNames.some(n => {
+      const u = d.model.toUpperCase(), i = u.indexOf(n);
+      return i >= 0 && !/^ (PRO|MAX|PLUS|MINI)\b/.test(u.slice(i + n.length));
+    }));
+    if (twins.length) kp.push(['Same-model device on the account', 'Another registered ' + twins.map(d => d.model + ' (S/N ' + d.serial + (d.date ? ', registered ' + d.date.slice(0, 10) : '') + ')').join('; ') +
+      ' is the same model as the requested handset. Log entries identified only by model may belong to either; only entries matched by serial/GUID are certain.']);
+  }
+  if (A.runs.length) {
+    const reqRuns = A.reqModels.size ? A.runs.filter(r => A.reqModels.has(r.model)) : [];
+    const use = reqRuns.length ? reqRuns : A.runs;
+    const recent = [], seen = new Set();
+    for (const r of [...use].reverse()) {
+      const base = shortIp(r.key, r.addrs);
+      if (!seen.has(base)) { seen.add(base); recent.push(base + ' (last ' + ft(r.to) + ')'); }
+      if (recent.length === 3) break;
+    }
+    kp.push(['Most recent public IPs' + (reqRuns.length ? ' for the requested handset' : '') + ' (newest first)',
+      recent.join('; ') + '.  Attribute via the ISP/mobile operator (exact time + timezone needed).']);
+  }
+  if (A.sharedNets.length) {
+    kp.push(['Networks used by more than one device', A.sharedNets.map(([k, ms]) => k + ' (' + [...ms].map(modelLabel).sort().join(' + ') + ')').join('; ') +
+      '. Possibly a shared location/premises (e.g. the same Wi-Fi) - or just the same carrier range.']);
+  }
+  if (g(acc, 'account status') || D.account) {
+    const created = g(acc, 'icloud account creation date');
+    kp.push(['Apple account', (g(acc, 'account type') || 'type n/a') + ', ' + (g(acc, 'person type') || '') + ', status: ' + (g(acc, 'account status') || 'n/a') +
+      ', iCloud account created ' + (created ? ft(parseTime(created, 'PT')) + ' UTC' : 'n/a') + '. Advanced Data Protection: ' + (g(acc, 'advanced data protection enabled') || 'n/a') +
+      (g(acc, 'age category') ? '. Age category: ' + g(acc, 'age category') : '') + (g(acc, 'family sharing') ? '. Family Sharing: ' + g(acc, 'family sharing') : '') + '.']);
+  }
+  const [phones, emails] = accountContacts(D);
+  if (phones.size) kp.push(['Phone number(s) on the account', [...phones].sort().map(fmtPhone).join('; ') + '.']);
+  const devs = buildDevices(D, A);
+  const others = devs.filter(d => !d.requested);
+  if (others.length) {
+    const recentO = others.slice(-5).reverse();
+    kp.push(['Other devices registered to the Apple ID', others.length + ' in total. Most recently registered: ' +
+      recentO.map(d => d.model + (d.date ? ' [' + d.date.slice(0, 10) + ']' : '') + (d.imeis.filter(Boolean).length ? ' (IMEI ' + d.imeis.filter(Boolean).join('/') + ')' : '')).join('; ') +
+      (others.length > 5 ? '; plus ' + (others.length - 5) + ' older (see Devices table)' : '') + '.']);
+  }
+  for (const [m, st] of A.models) {
+    if (A.reqModels.has(m)) continue;
+    if (/^iPhone/.test(m)) kp.push(['Another handset was active in the logs', modelLabel(m) + ' - ' + st.n + ' entries, last ' + ft(st.last) + ' UTC from ' + st.ip + '. Not the requested handset: a second tracing route.']);
+    else kp.push(['Another Apple device appears in the logs', m + ' - ' + st.n + ' entries, last ' + ft(st.last) + ' UTC from ' + st.ip + '. Compare with the registered devices above (identifier as logged by Apple).']);
+  }
+  const nc = A.contacts.size;
+  if (nc) {
+    const direct = [...A.contacts.entries()].filter(([, v]) => v.direct).sort((a, b) => b[1].direct - a[1].direct || b[1].n - a[1].n);
+    let txt = nc + ' distinct numbers/emails queried in the window';
+    if (A.bursts.length) txt += '; ' + (nc - direct.length) + ' were seen only inside ' + A.bursts.length + ' bulk burst(s) (>=5 handles within seconds, typical of an automatic contacts refresh)';
+    if (direct.length) txt += '. Queried outside bursts (more likely deliberate): ' + direct.length + '. Most frequent: ' +
+      direct.slice(0, 3).map(([k, v]) => (v.type === 'number' ? fmtPhone(k) : k) + ' (' + v.direct + 'x)').join('; ');
+    kp.push(['iMessage/FaceTime contacts', txt + '.']);
+  }
+  if (A.iforgotErrors.length) kp.push(['Apple ID page errors', A.iforgotErrors.length + ' Apple ID / iForgot page event(s) recorded an error (see Apple ID / iForgot rows in the activity table).']);
+  for (const w of A.tzWarnings) kp.push(['CHECK - time zone', w]);
+  kp.push(['FaceTime', A.facetimeN ? A.facetimeN + ' invitation log entries in the window.' : 'No FaceTime invitation logs in the window.']);
+  if (A.failedSignons.length) kp.push(['Failed sign-ons', A.failedSignons.length + ' failed Apple ID sign-on(s) in the window.']);
+  B.push(['h', 'Key points']); B.push(['bul', kp]);
+
+  // ---- account holder
+  B.push(['h', 'Account holder']);
+  const kv = [];
+  kv.push(['Name', name]);
+  kv.push(['Apple ID / DSID', g(acc, 'apple id') + ' / ' + dsid]);
+  kv.push(['Account status', [g(acc, 'account type'), g(acc, 'person type'), g(acc, 'account status')].filter(Boolean).join(' | ')]);
+  kv.push(['Apple ID created', g(acc, 'apple id creation date') ? ft(parseTime(g(acc, 'apple id creation date'), 'PT')) + ' UTC' : '']);
+  kv.push(['Age category / Family Sharing', [g(acc, 'age category'), g(acc, 'family sharing') ? 'Family Sharing: ' + g(acc, 'family sharing') : ''].filter(Boolean).join(' | ')]);
+  kv.push(['Country / language / time zone', [g(acc, 'country'), g(acc, 'language'), g(acc, 'time zone')].filter(Boolean).join(' / ')]);
+  const cand = [];
+  if (D.account) cand.push(['address line 1', 'address line 2', 'address line 3', 'address line 4', 'city', 'postal code'].map(k => g(acc, k)).filter(Boolean).join(', '));
+  for (const r of D.regRows) cand.push(['mail address1', 'mail address2', 'mail city', 'mail postal'].map(k => g(r, k)).filter(Boolean).join(', '));
+  for (const r of D.subs) cand.push(['street_1_name', 'street_2_name', 'city_name', 'postal_cd'].map(k => g(r, k)).filter(Boolean).join(', '));
+  const addrs = [], seenA = new Set();
+  for (let c of cand) { c = fixPostcode(c); if (c && !seenA.has(c.toLowerCase())) { seenA.add(c.toLowerCase()); addrs.push(c); } }
+  kv.push(['Address(es) on record', addrs.join('; ')]);
+  const plab = new Map();
+  const addLab = (n, l) => { if (!n) return; if (!plab.has(n)) plab.set(n, new Set()); plab.get(n).add(String(l).toLowerCase()); };
+  for (const [f, lab] of [['day phone', 'day phone'], ['evening phone', 'evening phone'], ['facetime / imessage phone', 'FaceTime/iMessage'], ['verified phone', 'verified'], ['unverified phone', 'unverified']])
+    for (const v of splitPhones(acc[f])) addLab(normPhone(v), lab);
+  for (const x of parseAddPhones(acc['additional phone numbers_type'])) addLab(x.num, x.label || 'additional');
+  for (const r of D.regRows) for (const pre of ['home', 'business', 'mobile'])
+    addLab(normPhone(g(r, pre + ' phone country code'), g(r, pre + ' phone area code'), g(r, pre + ' phone number')), 'device registration');
+  for (const r of D.subs) addLab(normPhone(g(r, 'area_cd'), g(r, 'phone_nr')), 'App Store/iTunes profile');
+  kv.push(['Phone number(s)', [...plab].map(([n, l]) => fmtPhone(n) + ' - ' + [...l].sort().join(', ')).join('; ')]);
+  const em = new Map();
+  for (const e of emails) if (!em.has(e.toLowerCase())) em.set(e.toLowerCase(), e);
+  const extraEmails = [];
+  for (const v of splitMulti(acc['additional emails_type_vetting status'])) {
+    const m = /[\w.+-]+@[\w.-]+/.exec(v);
+    if (m && !em.has(m[0].toLowerCase())) extraEmails.push(v);
+  }
+  kv.push(['Email address(es)', [...em.values()].join('; ') + (extraEmails.length ? '; additional: ' + extraEmails.join('; ') : '')]);
+  const relay = splitMulti(acc['sign in with apple private email relay address']);
+  if (relay.length) kv.push(['Sign in with Apple relay addresses', relay.length + ' (listed in Appendix D)']);
+  const aliases = splitMulti(acc['icloud mail aliases_type_created on_ modified on']);
+  if (aliases.length) kv.push(['iCloud mail aliases', aliases.join('; ')]);
+  if (g(acc, 'game center nickname')) kv.push(['Game Center nickname', g(acc, 'game center nickname')]);
+  kv.push(['Advanced Data Protection', g(acc, 'advanced data protection enabled')]);
+  if (D.historicIps.length) kv.push(['Historic IPs (not in window)', D.historicIps.map(([t, ip, lab]) => ip + ' - ' + lab + (t != null ? ' at ' + ft(t) + ' UTC' : '')).join('; ')]);
+  B.push(['kv', kv.filter(([, v]) => v)]);
+
+  // ---- devices
+  B.push(['h', 'Devices']);
+  B.push(['tbl', ['Requested', 'Device', 'Serial', 'IMEI(s)', 'Registered (UTC)', 'Notes'],
+    devs.map(d => [d.requested ? 'YES' : '', d.model, d.serial, d.imeis.filter(Boolean).join(' / ') || '-', d.date || '-', d.note]), [1.5, 3.1, 1.8, 3.1, 2.1, 2.8]]);
+  if (gc || D.key) {
+    const dk = [];
+    dk.push(['Purchase / supply', [g(gc, 'purchase date') ? 'purchased ' + g(gc, 'purchase date') : '', g(gc, 'channel type'), g(gc, 'ship point name'), g(gc, 'ship point city'), g(gc, 'ship date') ? 'shipped ' + g(gc, 'ship date') : ''].filter(Boolean).join(' | ')]);
+    dk.push(['Activation', [g(gc, 'activation date') ? 'activated ' + g(gc, 'activation date') + ' UTC' : '', g(gc, 'activation policy') ? 'policy: ' + g(gc, 'activation policy') : ''].filter(Boolean).join(' | ')]);
+    dk.push(["Apple 'network name'", g(gc, 'network name') ? g(gc, 'network name') + '  (field recorded at activation/supply - not necessarily the current network; confirm the live network via an IMEI check with the CSP)' : '']);
+    dk.push(['SIM identifiers (ICCID / MEID)', [g(gc, 'iccid'), g(gc, 'meid')].filter(Boolean).join(' / ')]);
+    dk.push(['Software version', g(gc, 'software version') ? g(gc, 'software version') + ' at GCRM record dated ' + g(gc, 'date last modified') : '']);
+    const ver = [...new Set(D.events.filter(e => e.own && e.src === 'App Store' && e.extra).map(e => e.extra))].sort();
+    if (ver.length) dk.push(['iOS seen in activity logs', ver.join(', ')]);
+    dk.push(['Wi-Fi MAC', fmtMac(g(D.key, 'wifi_mac_addr') || g(gc, 'mac address'))]);
+    dk.push(['Bluetooth MAC', fmtMac(g(D.key, 'bluetooth_mac_addr') || g(gc, 'bluetooth macaddress'))]);
+    dk.push(['GUID (matches Apple ID sign-on / App Store logs)', g(D.key, 'guid')]);
+    dk.push(['Warranty', [g(gc, 'warranty type'), g(gc, 'warranty start date'), g(gc, 'warranty end date') ? 'to ' + g(gc, 'warranty end date') : ''].filter(Boolean).join(' ')]);
+    const cust = [g(gc, 'company name'), g(gc, 'business essentials organization name'), g(gc, 'customer name'), g(gc, 'contact name'), g(gc, 'email address'), g(gc, 'mobile phone nr'), g(gc, 'street address'), g(gc, 'city'), g(gc, 'postal code')].filter(Boolean).join(' | ');
+    dk.push(['Customer / company on GCRM record', cust || 'none recorded']);
+    B.push(['kv', dk.filter(([, v]) => v)]);
+  }
+  if (D.gcrmAcct.length) {
+    B.push(['h', 'Other Apple products linked to the DSID (GCRM)']);
+    B.push(['tbl', ['Product', 'Serial', 'IMEI(s)', 'Purchased', 'Customer / Apple ID'],
+      D.gcrmAcct.map(r => [g(r, 'product description') || g(r, 'description'), g(r, 'serial number'), [g(r, 'imei number'), g(r, 'imei number2')].filter(x => x && x !== '$NA').join(' / ') || '-',
+        g(r, 'purchase date') || '-', [g(r, 'customer name'), g(r, 'apple logon id')].filter(Boolean).join(' / ')]), [4.6, 2.0, 3.0, 2.0, 4.0]]);
+  }
+
+  // ---- activity
+  B.push(['h', 'Latest activity in the window']);
+  const srcRows = [...A.bysrc.entries()].sort((a, b) => Math.max(...b[1].map(e => e.t)) - Math.max(...a[1].map(e => e.t)))
+    .map(([src, evs]) => { const last = maxBy(evs, e => e.t); return [src, String(evs.length), ft(Math.min(...evs.map(e => e.t))), ft(last.t), last.addr || last.ip || '-', last.ipkind !== 'none' ? last.ipkind : '-']; });
+  B.push(['tbl', ['Source', 'Entries', 'First (UTC)', 'Last (UTC)', 'IP on last entry', 'IP type'], srcRows, [3.6, 1.4, 2.7, 2.7, 4.2, 1.5]]);
+  B.push(['note', "IP type: 'public' = routable internet address (attributable via an ISP/mobile network). 'apple'/'internal' = Apple infrastructure or private/carrier-internal address - not attributable to the subscriber. Entries tagged [server] have no device type in the log; those on an Apple/internal IP are server-side traffic. 'mail sender' = the sending mail server of an inbound message (" + A.nonpub.apple + ' apple, ' + A.nonpub.internal + ' internal entries in total).']);
+
+  B.push(['h', 'Recent connection timeline (public IPs, newest first)']);
+  B.push(['tbl', ['From (UTC)', 'To (UTC)', 'Public IP / network', 'Entries', 'Sources', 'Device model'],
+    [...A.runs].sort((a, b) => b.to - a.to).slice(0, OPTS.recentRuns).map(r => [ft(r.frm), ft(r.to), shortIp(r.key, r.addrs), String(r.n), srcStr(r.src, 3), r.model ? modelLabel(r.model) : 'not stated in log']),
+    [2.6, 2.6, 3.6, 1.4, 3.4, 2.6]]);
+  B.push(['note', 'Each row is an unbroken run of entries from one network for one handset, so a change of IP marks a change of connection (e.g. Wi-Fi to mobile data, or a different place). Handsets are tracked separately. Apple holds IP addresses, not GPS location.']);
+
+  // ---- IPs
+  B.push(['h', 'Public IP addresses seen (by most recent)']);
+  const ipsSorted = [...A.ipstat.entries()].sort((a, b) => b[1].last - a[1].last);
+  B.push(['tbl', ['IP / network', 'First seen (UTC)', 'Last seen (UTC)', 'Entries', 'Sources'],
+    ipsSorted.slice(0, OPTS.topIps).map(([k, s]) => [shortIp(k, s.addrs.keys()), ft(s.first), ft(s.last), String(s.n), srcStr(s.src, 3)]), [4.0, 2.8, 2.8, 1.4, 5.2]]);
+  if (ipsSorted.length > OPTS.topIps) B.push(['note', (ipsSorted.length - OPTS.topIps) + ' further IPs are listed in Appendix A.']);
+
+  // ---- contacts
+  B.push(['h', 'Numbers/emails the device queried via iMessage or FaceTime']);
+  const cs = [...A.contacts.entries()].sort((a, b) => b[1].direct - a[1].direct || b[1].n - a[1].n || a[1].last - b[1].last);
+  const crow = ([k, v]) => [v.type === 'number' ? fmtPhone(k) : k, v.type === 'number' ? phoneType(k) : 'email', v.n + ' (' + v.direct + ' outside bursts)', ft(v.first), ft(v.last), v.dev === null ? '-' : String(v.dev)];
+  const cH = ['Number / email', 'Type', 'Queries', 'First (UTC)', 'Last (UTC)', 'iMessage devices'], cW = [4.6, 2.4, 2.4, 2.6, 2.6, 1.6];
+  B.push(['tbl', cH, cs.slice(0, OPTS.topContacts).map(crow), cW]);
+  B.push(['note', "Apple states these logs do NOT prove any message or call took place: they record the phone asking whether a number/email is iMessage-capable (this also happens automatically when a contact is viewed or typed). 'iMessage devices' = number of Apple devices that answered; 0 usually means not on iMessage. Sorted by queries made outside bulk bursts. Treat as associate leads only. " + Math.max(0, cs.length - OPTS.topContacts) + ' further entries in Appendix B.']);
+
+  // ---- apps
+  const apps = new Map(), gcg = new Map();
+  for (const e of D.events) {
+    if (e.src === 'App Store') { if (!apps.has(e.detail)) apps.set(e.detail, []); apps.get(e.detail).push(e.t); }
+    if (e.src === 'Game Center') { if (!gcg.has(e.detail)) gcg.set(e.detail, []); gcg.get(e.detail).push(e.t); }
+  }
+  if (apps.size || gcg.size) {
+    B.push(['h', 'Apps and other activity']);
+    const bl = [];
+    if (apps.size) {
+      const flagged = [];
+      for (const [cat, words] of Object.entries(APP_FLAGS)) {
+        const hit = [...apps.keys()].filter(a => words.some(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(a.toLowerCase()))).sort();
+        if (hit.length) flagged.push(cat + ': ' + hit.join(', '));
+      }
+      bl.push(['App Store updates/downloads', apps.size + ' apps in the window (full list, Appendix C). ' + (flagged.length ? 'Possible further-enquiry leads - ' + flagged.join('; ') : '')]);
+    }
+    if (gcg.size) bl.push(['Game Center', [...gcg].map(([a, t]) => a + ' (' + t.length + ' sessions, last ' + ft(Math.max(...t)) + ' UTC)').join('; ')]);
+    B.push(['bul', bl]);
+  }
+
+  // ---- iCloud mail
+  const mailEv = D.events.filter(e => e.src.startsWith('iCloud MAIL'));
+  const mailIn = mailEv.filter(e => e.inbound), mailOut = mailEv.filter(e => !e.inbound);
+  const domainOf = a => { const m = /@([^@\s>]+)$/.exec(a || ''); return m ? m[1].toLowerCase() : ''; };
+  if (mailEv.length) {
+    B.push(['h', 'iCloud Mail']);
+    const dom = new Map();
+    for (const e of mailIn) inc(dom, domainOf(e.sender) || '(unknown)');
+    const bl = [['Received', mailIn.length + ' message(s) received in the window' + (mailIn.length ? ', latest ' + ft(Math.max(...mailIn.map(e => e.t))) + ' UTC. Sender domains: ' + mostCommon(dom, 8).map(([d, n]) => d + ' x' + n).join(', ') : '') + '. The IPs on received mail belong to the sending mail servers, not the account holder, and are excluded from the IP analysis.']];
+    bl.push(['Sent / other', mailOut.length ? mailOut.length + ' non-received mail log entries (these IPs ARE included in the IP analysis): ' + mailOut.slice(0, 5).map(e => ft(e.t) + ' ' + e.src.replace('iCloud ', '') + ' ' + e.detail).join('; ') : 'None in the window.']);
+    B.push(['bul', bl]);
+  }
+
+  // ---- coverage + limitations
+  B.push(['h', 'Sheet coverage (nothing silently dropped)']);
+  B.push(['tbl', ['File', 'Sheet', 'Data rows', 'Status'], D.sheets.map(sh => ['File ' + (sh.fileIdx + 1), sh.name, String(sh.rows.length), sh.status || '-']), [1.6, 7.0, 1.8, 4.0]]);
+  B.push(['h', 'Limitations']);
+  B.push(['bul', [
+    ['Location', "Apple's response contains IP addresses, not device location. IPs show which network the device used and when; they must be attributed by the ISP/mobile operator and may be shared (CGNAT), VPN/Private Relay-masked or Wi-Fi at an address the person visited."],
+    ['Time zones', 'Source sheets use GMT or PST/PDT; all have been converted to UTC here. Check any entry you rely on against the source sheet.'],
+    ['Window', 'Only the period stated in the Apple response is covered; absence of activity is not proof the device was off.'],
+    ['Logs', "iMessage-query and FaceTime logs are not evidence that communication occurred (Apple's own caveat). Log entries tagged [server] (no device type) are usually Apple-side activity."],
+    ['Accuracy', 'Generated by script. Always confirm IMEIs, numbers, IPs and times against the Apple original before use in an application or intelligence log.'],
+  ]]);
+
+  // ---- appendices
+  B.push(['pagebreak']);
+  B.push(['h', 'Appendix A - All public IP addresses (for ISP / CSP requests)']);
+  const aRows = [];
+  for (const [, s] of ipsSorted) for (const [addr, a] of [...s.addrs.entries()].sort((x, y) => y[1].last - x[1].last))
+    aRows.push([addr, ft(a.first), ft(a.last), String(a.n), srcStr(a.src, 99)]);
+  B.push(['tbl', ['IP address', 'First seen (UTC)', 'Last seen (UTC)', 'Entries', 'Sources'], aRows, [5.0, 2.8, 2.8, 1.4, 5.2]]);
+  B.push(['h', 'Appendix B - All iMessage / FaceTime lookups']);
+  B.push(['tbl', cH, cs.map(crow), cW]);
+  if (A.bursts.length) B.push(['note', 'Bulk bursts (>=5 handles within seconds, UTC): ' + A.bursts.map(([a, b, n]) => ft(a) + '-' + ft(b).slice(11) + ' (' + n + ' handles)').join('; ') + '.']);
+  if (apps.size) {
+    B.push(['h', 'Appendix C - App Store updates / downloads']);
+    B.push(['tbl', ['App', 'Entries', 'First (UTC)', 'Last (UTC)'], [...apps].sort((a, b) => Math.max(...b[1]) - Math.max(...a[1])).map(([a, t]) => [a, String(t.length), ft(Math.min(...t)), ft(Math.max(...t))]), [7.0, 1.4, 3.2, 3.2]]);
+  }
+  if (mailEv.length) {
+    B.push(['h', 'Appendix E - iCloud Mail log entries']);
+    B.push(['tbl', ['Time (UTC)', 'Type', 'IP', 'Sender', 'Recipient'], [...mailEv].sort((a, b) => b.t - a.t).map(e => [ft(e.t), e.mailType || '-', e.addr || e.ip || '-', e.sender || '-', e.recip || '-']), [2.8, 1.6, 3.2, 6.4, 3.4]]);
+  }
+  if (relay.length) { B.push(['h', 'Appendix D - Sign in with Apple private relay addresses']); B.push(['bul', relay.map(r => ['', r])]); }
+
+  const unparsed = D.sheets.filter(s => s.status.startsWith('NOT PARSED')).map(s => 'File ' + (s.fileIdx + 1) + ' / ' + s.name);
+  return { blocks: B, unparsed };
+}
+
+/* ---------------------------------------------------------------- text renderer */
+function renderTxt(B) {
+  const L = [], M = OPTS.marking;
+  for (const b of B) {
+    const t = b[0];
+    if (t === 'title') L.push(M, '='.repeat(78), b[1].toUpperCase(), '='.repeat(78));
+    else if (t === 'sub') L.push(b[1]);
+    else if (t === 'warn') L.push('', '!!! ' + b[1]);
+    else if (t === 'h') L.push('', b[1].toUpperCase(), '-'.repeat(Math.min(78, b[1].length)));
+    else if (t === 'note') L.push('  (' + b[1] + ')');
+    else if (t === 'bul') for (const [lab, txt] of b[1]) L.push('  * ' + (lab ? lab + ': ' : '') + txt);
+    else if (t === 'kv') { const w = Math.max(0, ...b[1].map(x => x[0].length)); for (const [k, v] of b[1]) L.push('  ' + k.padEnd(w) + '  ' + v); }
+    else if (t === 'tbl') {
+      const [hdr, rows] = [b[1], b[2]];
+      if (!rows.length) { L.push('  (none)'); continue; }
+      const w = hdr.map((h, i) => Math.max(h.length, ...rows.map(r => String(r[i]).length)));
+      L.push('  ' + hdr.map((h, i) => h.padEnd(w[i])).join(' | '));
+      L.push('  ' + w.map(x => '-'.repeat(x)).join('-+-'));
+      for (const r of rows) L.push('  ' + r.map((c, i) => String(c).padEnd(w[i])).join(' | '));
+    } else if (t === 'pagebreak') L.push('', '='.repeat(78), 'APPENDICES', '='.repeat(78));
+    else if (t === 'banner') L.push('#'.repeat(78), '## ' + b[1], '#'.repeat(78), '');
+    else if (t === 'sep') L.push('', '', '#'.repeat(78), '');
+  }
+  L.push('', M);
+  return L.join('\n');
+}
+
+/* ---------------------------------------------------------------- HTML renderer */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function renderHtml(B) {
+  const o = [];
+  for (const b of B) {
+    const t = b[0];
+    if (t === 'title') o.push('<h1>' + esc(b[1]) + '</h1>');
+    else if (t === 'sub') o.push('<p class="sub">' + esc(b[1]) + '</p>');
+    else if (t === 'warn') o.push('<p class="warn">' + esc(b[1]) + '</p>');
+    else if (t === 'h') o.push('<h2>' + esc(b[1]) + '</h2>');
+    else if (t === 'note') o.push('<p class="note">' + esc(b[1]) + '</p>');
+    else if (t === 'bul') o.push('<ul>' + b[1].map(([l, x]) => '<li>' + (l ? '<b' + (l.startsWith('CHECK') ? ' class="chk"' : '') + '>' + esc(l) + ':</b> ' : '') + esc(x) + '</li>').join('') + '</ul>');
+    else if (t === 'kv') o.push('<table class="kv">' + b[1].map(([k, v]) => '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('') + '</table>');
+    else if (t === 'tbl') {
+      if (!b[2].length) { o.push('<p>None.</p>'); continue; }
+      const tot = b[3].reduce((a, c) => a + c, 0);
+      o.push('<table class="t"><colgroup>' + b[3].map(w => '<col style="width:' + (100 * w / tot).toFixed(1) + '%">').join('') + '</colgroup><thead><tr>' +
+        b[1].map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+        b[2].map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>');
+    } else if (t === 'pagebreak') o.push('<div class="pb"></div>');
+    else if (t === 'sep') o.push('<div class="pb"></div><hr>');
+    else if (t === 'banner') o.push('<p class="banner">' + esc(b[1]) + '</p>');
+  }
+  return o.join('\n');
+}
+
+/* ---------------------------------------------------------------- one-call pipeline */
+function fileDsids(f) {
+  const out = new Set();
+  for (const ws of f.sheets) {
+    const m = /^(\d{8,})_/.exec(ws.title);
+    if (m) out.add(m[1]);
+    for (const r of ws.rows.slice(0, 14)) {
+      const mm = /^DSID:\s*(\d+)/i.exec(r.length ? clean(r[0]) : '');
+      if (mm) out.add(mm[1]);
+    }
+  }
+  return out;
+}
+
+/** Group files that share a DSID (union-find) so different people's responses are never mixed. */
+function groupFiles(files) {
+  const parent = files.map((_, i) => i);
+  const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const ds = files.map(fileDsids), seen = new Map();
+  ds.forEach((set, i) => set.forEach(d => { if (seen.has(d)) parent[find(i)] = find(seen.get(d)); else seen.set(d, i); }));
+  const groups = new Map();
+  files.forEach((f, i) => { const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(f); });
+  return [...groups.values()];
+}
+
+async function summarise(fileBuffers) { // [{name, buf:ArrayBuffer}]
+  const files = [];
+  for (const f of fileBuffers) files.push({ name: f.name, sheets: await readXlsx(f.buf) });
+  const groups = groupFiles(files);
+  const blocks = [], unparsed = [];
+  groups.forEach((grp, gi) => {
+    const D = collect(grp);
+    const A = analyse(D);
+    const r = buildReport(D, A);
+    if (gi > 0) blocks.push(['sep']);
+    if (groups.length > 1) blocks.push(['banner', 'Account ' + (gi + 1) + ' of ' + groups.length + ' - DSID ' + ([...D.dsids].sort().join(', ') || 'unknown') + ' (files: ' + grp.map(f => f.name).join(', ') + ')']);
+    blocks.push(...r.blocks);
+    r.unparsed.forEach(u => unparsed.push((groups.length > 1 ? 'Account ' + (gi + 1) + ': ' : '') + u));
+  });
+  return { blocks, unparsed, groups: groups.length };
+}
+
+if (typeof module !== 'undefined') module.exports = { summarise, renderTxt, renderHtml, readXlsx, OPTS, ipInfo, parseTime, ft };
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  let held=[], result=null;
+  const btns=['b-print','b-word','b-txt','b-copy','b-clear'];
+  const setBtns=on=>btns.forEach(b=>$(b).disabled=!on);
+  function marking(){return ($('marking').value||'').trim();}
+  function applyMarking(){const m=marking();OPTS.marking=m;$('mk-top').textContent=m;$('mk-top').style.display=m?'':'none';const q='"'+m.replace(/[\\"\n\r]/g,' ')+'"';$('pagemark').textContent='@page{@top-center{content:'+q+';font:bold 9pt Calibri,Arial,sans-serif}@bottom-center{content:'+q+';font:bold 9pt Calibri,Arial,sans-serif}}';}
+
+  async function run(){
+    $('msg').textContent='';applyMarking();
+    if(!held.length){$('report').hidden=true;setBtns(false);result=null;$('files').textContent='';return;}
+    $('files').textContent='Loaded: '+held.map(f=>f.name).join('  |  ');
+    try{
+      result=await summarise(held);
+      $('report').innerHTML=renderHtml(result.blocks);
+      $('report').hidden=false;setBtns(true);
+      if(result.unparsed.length)$('msg').textContent='These sheets contain data this tool does not understand - review them manually:\n'+result.unparsed.join('\n');
+    }catch(e){
+      result=null;$('report').hidden=true;setBtns(false);
+      $('msg').textContent='Could not read the files: '+e.message+'\n(Only .xlsx files are supported. Old .xls files must be re-saved as .xlsx.)';
+    }
+  }
+  async function addFiles(list){
+    for(const f of list){
+      if(!/\.(xlsx|xlsm)$/i.test(f.name)){$('msg').textContent='Skipped (not .xlsx): '+f.name;continue;}
+      if(held.some(h=>h.name===f.name))continue;
+      held.push({name:f.name,buf:await f.arrayBuffer()});
+    }
+    held.sort((a,b)=>a.name.localeCompare(b.name));
+    await run();
+  }
+  const drop=$('drop'),pick=$('pick');
+  drop.addEventListener('click',()=>pick.click());
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick.click();}});
+  pick.addEventListener('change',()=>{addFiles([...pick.files]);pick.value='';});
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+  drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+  // stop a mis-dropped file navigating away from the page
+  window.addEventListener('dragover',e=>e.preventDefault());
+  window.addEventListener('drop',e=>e.preventDefault());
+  $('marking').addEventListener('input',()=>{if(result){applyMarking();run();}else applyMarking();});
+
+  const stamp=()=>new Date().toISOString().slice(0,16).replace(/[-:T]/g,'');
+  function save(name,text,mime){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  $('b-print').addEventListener('click',()=>window.print());
+  $('b-txt').addEventListener('click',()=>{if(result)save('APPLE_SUMMARY_'+stamp()+'.txt',renderTxt(result.blocks),'text/plain;charset=utf-8');});
+  $('b-word').addEventListener('click',()=>{
+    if(!result)return;
+    const m=esc(marking());
+    const css='body{font-family:Calibri,Arial,sans-serif;font-size:10pt}h1{font-size:20pt;color:#1f3864}h2{font-size:13pt;color:#1f3864}table{border-collapse:collapse;width:100%}td,th{border:1px solid #888;padding:2px 4px;font-size:8.5pt;vertical-align:top}th{background:#d9e2f3}.sub,.note{color:#555;font-size:8.5pt}.banner{background:#d9e2f3;font-weight:bold;padding:4px}.warn,.chk{color:#b00020}.pb{page-break-after:always}';
+    const doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Apple Disclosure Summary</title><style>'+css+'</style></head><body><p align="center"><b>'+m+'</b></p>'+renderHtml(result.blocks)+'<p align="center"><b>'+m+'</b></p></body></html>';
+    save('APPLE_SUMMARY_'+stamp()+'.doc','\ufeff'+doc,'application/msword');
+  });
+  $('b-copy').addEventListener('click',async()=>{
+    if(!result)return;const t=renderTxt(result.blocks);
+    try{await navigator.clipboard.writeText(t);}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    $('b-copy').textContent='Copied';setTimeout(()=>$('b-copy').textContent='Copy text',1500);
+  });
+  $('b-clear').addEventListener('click',()=>{held=[];run();});
+  applyMarking();
+})();
+</script>
+</body>
+</html>

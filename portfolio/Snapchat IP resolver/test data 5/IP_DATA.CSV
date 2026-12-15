@@ -1,0 +1,197 @@
+"Target username ""dylan2011_67"" is associated with User ID ""f96d42dc-fe3f-45a4-bde2-b63cd618c982"""
+Date range searched: Jan 08 2025 00:00:01 UTC - Feb 01 2025 23:59:59 UTC
+---------------------------
+IP addresses associated with app authentication events that are within the date range searched.
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  asn: An autonomous system number (ASN) is a unique number assigned to an organization's network"
+"  timestamp: Timestamp in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  device_id: an identifier Snapchat generates to identify devices"
+"  source: The endpoint from which the IP was collected"
+"  auth_session_id: An ID that is created upon login that is cleared upon logout"
+"  cloud_account_id: A Snap generated internal identifier that is saved to Apple KeyChain or Google BlockStore. Multiple devices may have the same cloud_account_id if they are logged in with the same Apple or Google account ID."
+"  client_source_port: The Snapchat user's Source Port or 0 if unable to detect"
+===========================
+ip,asn,timestamp,user_agent,device_id,source,auth_session_id,cloud_account_id,client_source_port
+---------------------------
+IP addresses associated with app authentication events that are: (1) within 90 days from when Snap preserved or searched for records; and (2) within the date range searched.
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  first_seen_time: Timestamp of the first app authentication from IP address. May be blank if 'first seen time' was 90 days or more prior to when Snap preserved or searched for records."
+"  last_seen_time: Timestamp of the last app authentication from IP address in the past 90 days"
+===========================
+ip,first_seen_time,last_seen_time
+86.184.223.13,2025-01-26 12:51:41 UTC,2025-01-31 03:12:16 UTC
+---------------------------
+IP addresses associated with login and logout
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  action: Login or logout"
+"  timestamp: Timestamp in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  status: Successful login, failed login, or first factor step"
+"  verification_method: (if any) Two Factor Authentication, On Demand Login Verification (ODLV), or LoginCode"
+===========================
+ip,action,timestamp,user_agent,status,verification_method
+82.132.217.118,APP_LOGIN_USERNAME,2025-02-01 16:40:23 UTC,Snapchat/13.26.0.43 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),failed_login_wrong_password,VERIFICATION_METHOD_UNSET
+82.132.217.118,APP_LOGIN_USERNAME,2025-02-01 16:40:21 UTC,Snapchat/13.26.0.43 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),failed_login_wrong_password,VERIFICATION_METHOD_UNSET
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-31 03:17:00 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-31 03:16:38 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-31 01:22:57 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-31 01:22:00 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 10:38:20 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 10:36:25 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 10:35:05 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 10:33:07 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 10:32:55 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 10:32:16 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 10:31:45 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 10:30:57 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 10:30:27 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 10:27:18 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-27 07:33:27 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-27 07:32:43 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-26 13:00:44 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-26 12:58:54 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-26 12:58:38 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-26 12:58:18 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+86.184.223.13,APP_ONE_TAP_LOGIN,2025-01-26 12:57:58 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+86.184.223.13,LOGOUT,2025-01-26 12:51:42 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+31.54.16.171,APP_ONE_TAP_LOGIN,2025-01-19 20:05:37 UTC,Snapchat/13.24.1.0 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,VERIFICATION_METHOD_UNSET
+31.54.16.171,LOGOUT,2025-01-19 20:05:03 UTC,Snapchat/13.24.1.0 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM,success,
+---------------------------
+IP addresses captured from friend events
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+86.184.223.13,2025-01-30 22:03:52 UTC
+82.132.219.186,2025-01-30 21:49:23 UTC
+82.132.219.186,2025-01-30 21:48:42 UTC
+82.132.219.186,2025-01-30 21:48:13 UTC
+82.132.219.186,2025-01-30 21:47:53 UTC
+82.132.219.186,2025-01-30 21:47:51 UTC
+82.132.219.186,2025-01-30 21:42:31 UTC
+86.184.223.13,2025-01-29 11:40:31 UTC
+86.184.223.13,2025-01-28 17:23:40 UTC
+86.184.223.13,2025-01-28 11:34:31 UTC
+86.184.223.13,2025-01-28 00:37:28 UTC
+86.184.223.13,2025-01-28 00:35:18 UTC
+86.184.223.13,2025-01-27 22:27:53 UTC
+86.184.223.13,2025-01-27 22:27:52 UTC
+86.184.223.13,2025-01-27 22:27:52 UTC
+86.184.223.13,2025-01-27 22:27:51 UTC
+86.184.223.13,2025-01-27 22:27:50 UTC
+86.184.223.13,2025-01-27 22:27:48 UTC
+86.184.223.13,2025-01-27 22:27:48 UTC
+86.184.223.13,2025-01-27 22:27:48 UTC
+86.184.223.13,2025-01-27 22:27:47 UTC
+86.184.223.13,2025-01-27 22:27:46 UTC
+86.184.223.13,2025-01-27 22:27:46 UTC
+86.184.223.13,2025-01-27 22:27:45 UTC
+86.184.223.13,2025-01-27 22:27:38 UTC
+86.184.223.13,2025-01-27 22:27:37 UTC
+86.184.223.13,2025-01-27 22:16:08 UTC
+86.184.223.13,2025-01-27 20:48:45 UTC
+86.184.223.13,2025-01-27 20:29:23 UTC
+86.184.223.13,2025-01-27 20:26:03 UTC
+86.184.223.13,2025-01-27 20:21:08 UTC
+86.184.223.13,2025-01-27 20:19:39 UTC
+86.184.223.13,2025-01-27 19:35:28 UTC
+86.184.223.13,2025-01-27 10:32:08 UTC
+86.184.223.13,2025-01-27 09:22:44 UTC
+86.184.223.13,2025-01-27 09:22:42 UTC
+82.132.186.135,2025-01-26 17:00:50 UTC
+86.184.223.13,2025-01-25 22:12:02 UTC
+86.184.223.13,2025-01-25 22:03:53 UTC
+86.184.223.13,2025-01-25 22:03:20 UTC
+86.184.223.13,2025-01-24 23:20:52 UTC
+86.184.223.13,2025-01-24 23:16:37 UTC
+86.184.223.13,2025-01-24 23:16:36 UTC
+86.184.223.13,2025-01-24 23:16:18 UTC
+86.184.223.13,2025-01-24 23:13:27 UTC
+86.184.223.13,2025-01-24 15:30:59 UTC
+86.184.223.13,2025-01-23 20:45:16 UTC
+82.132.219.78,2025-01-23 10:50:39 UTC
+82.132.219.78,2025-01-23 10:50:33 UTC
+86.184.223.13,2025-01-22 07:48:05 UTC
+86.184.223.13,2025-01-21 08:40:25 UTC
+31.54.16.171,2025-01-19 19:49:22 UTC
+31.54.16.171,2025-01-17 00:08:21 UTC
+31.54.16.171,2025-01-15 18:26:07 UTC
+31.54.16.171,2025-01-15 18:26:06 UTC
+86.141.182.175,2025-01-12 17:56:53 UTC
+86.141.182.175,2025-01-12 17:56:42 UTC
+86.141.182.175,2025-01-12 15:47:50 UTC
+86.141.182.175,2025-01-12 15:47:49 UTC
+86.141.182.175,2025-01-12 15:47:39 UTC
+86.141.182.175,2025-01-12 15:47:35 UTC
+86.141.182.175,2025-01-12 15:47:31 UTC
+86.141.182.175,2025-01-12 15:47:28 UTC
+86.141.182.175,2025-01-12 15:47:26 UTC
+86.141.182.175,2025-01-12 14:53:18 UTC
+86.141.182.175,2025-01-12 14:51:49 UTC
+86.141.182.175,2025-01-12 14:30:24 UTC
+86.141.182.175,2025-01-12 14:17:20 UTC
+86.141.182.175,2025-01-11 21:04:47 UTC
+31.54.16.171,2025-01-10 22:47:27 UTC
+31.54.16.171,2025-01-10 16:04:30 UTC
+31.54.16.171,2025-01-10 15:18:06 UTC
+31.54.16.171,2025-01-10 13:42:27 UTC
+31.54.16.171,2025-01-08 12:30:03 UTC
+---------------------------
+"IP addresses captured from changes made to the account (e.g. display name, phone number)."
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+---------------------------
+IP addresses associated with media upload.
+Data Legend ([Field]: [Description])
+"  ip: IP address associated with the media upload"
+"  timestamp: The timestamp for when the media was uploaded (in UTC)"
+"  source_port_number: The source port number associated with the IP address of the media upload"
+===========================
+ip,timestamp,source_port_number
+---------------------------
+IP addresses captured from Snapchat AI conversations.
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for a Snapchat AI conversation"
+"  timestamp: When the event occurred in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+===========================
+ip,timestamp,user_agent
+31.54.16.171,2025-01-15 02:24:13 UTC,Snapchat/13.23.0.38 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http)
+,2025-01-27 16:57:25 UTC,
+,2025-01-27 16:57:34 UTC,
+,2025-01-27 16:57:24 UTC,
+,2025-01-15 02:24:14 UTC,
+---------------------------
+IP addresses captured from login history
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the server received the login attempt in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  login_status: Whether a user is able to login or not (success, wrong password, too many attempts)"
+"  completed_authentication_challenges: The additional verifications after a user enters a password and username in the login attempt"
+===========================
+ip,timestamp,user_agent,login_status,completed_authentication_challenges
+86.184.223.13,2025-01-31 01:22:57 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+31.54.16.171,2025-01-19 20:05:37 UTC,Snapchat/13.24.1.0 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-27 10:30:27 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-27 10:35:05 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-26 12:57:58 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-31 03:17:00 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-26 13:00:44 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+82.132.217.118,2025-02-01 16:40:21 UTC,Snapchat/13.26.0.43 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),failed_login_wrong_password,
+86.184.223.13,2025-01-27 10:32:55 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-27 10:31:45 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-31 01:22:57 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+82.132.217.118,2025-02-01 16:40:23 UTC,Snapchat/13.26.0.43 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),failed_login_wrong_password,
+86.184.223.13,2025-01-27 07:33:27 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-27 10:38:20 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-26 12:58:38 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,
+86.184.223.13,2025-01-31 03:17:00 UTC,Snapchat/13.25.0.31 (SM-G991B; Android 14#G991BXXS9FXBE#34; gzip) V/MUSHROOM grpc-c++/1.48.0 grpc-c/26.0.0 (android; cronet_http),success,

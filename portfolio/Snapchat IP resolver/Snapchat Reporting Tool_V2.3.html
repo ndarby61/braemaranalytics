@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="author" content="Nick Darby">
+    <meta name="contact" content="Braemar Analytics, Dunblane, Scotland">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapchat Report Tool</title>
+
+    <style>
+        /* ===== Core Page Format (CIU Corporate Style) ===== */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f4; 
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background-color: #292929;
+            border-right: 5px solid #9440b2;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-graphic-container {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #34495e;
+		
+
+        }
+
+        .sidebar-graphic {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .sidebar-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .menu-option {
+            display: block;
+            padding: 12px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-option:hover {
+            background-color: #34495e;
+            border-left: 4px solid #3498db;
+        }
+
+        .fixed-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-button {
+            padding: 14px;
+            background-color: #360c45;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background-color: #9440b2;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* ===== Snapchat Tool Styling (Preserved Functionality) ===== */
+        :root {
+            --primary: #9440b2;
+            --bg: #fcfafc;
+            --text: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--bg);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .upload-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 1px dashed #bbb;
+            background: #fff;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .report-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        .profile-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .profile-item {
+            border-bottom: 1px solid #eee;
+            padding: 6px 0;
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: 0.8em;
+            color: #666;
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+	.snap-graphic {
+	max-width: 400px;
+      	height: auto;
+	 filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5));
+
+    	}
+
+}
+
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-graphic-container">
+            <img src="https://www.scotland.police.uk/secureforms/images/banner_logov4.png" class="sidebar-graphic">
+        </div>
+        <div class="sidebar-header">
+            <h3>Snapchat Report Tool</h3>
+		<h3>V2.2</h3>
+            
+        </div>
+
+        <div class="sidebar-header">
+            
+
+			<h4>Communication Investigations Unit</h4>
+			<h4>Scottish Crime Campus Craignethan Drive Gartcosh</h4>
+			<h4>0300 424 2277</h4>
+			
+        </div>
+
+
+
+
+        
+        <div class="fixed-buttons">
+            <button class="action-button" onclick="location.reload()">Clear</button>
+            <button class="action-button" id="ipSummaryBtn">IP Occurrence Summary</button>
+	    <button class="action-button" id="exportPdfBtn">Export PDF</button>
+
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+
+<img src="https://store-images.s-microsoft.com/image/apps.58252.14208673485779370.88f23073-7e41-4921-aef9-76103983bd31.733f444e-e90d-47f9-b987-76092bc4ebfb?h=170" alt="Graphic" class="snap-graphic">
+
+<br><br>
+<b><ul>
+  <li>This tool creates a report showing the subscriber details and IP data in a more readable format</li>
+  <li>Simply import the relevant data using the two "Choose File" buttons below</li>
+  <li>Use the "IP Occurrence Summary" button in the Sidebar to create a summary table at the end of the report</li>
+  <li>Finally, if you require a PDF version of the report to save into the application, use the "Export PDF" button in the Sidebar</li>
+</ul><br><br></b>
+
+
+            <div class="upload-section">
+                <div class="input-group">
+                    <label>1. Import SUBSCRIBER_INFO.CSV</label>
+                    <input type="file" id="subInput" accept=".csv">
+                </div>
+                <div class="input-group">
+                    <label>2. Import IP_DATA.CSV</label>
+                    <input type="file" id="ipInput" accept=".csv">
+                </div>
+            </div>
+
+            <div id="reportArea">
+                <div class="report-header" id="header">
+                    <h1>Rationalised Data Report</h1>
+                    <p id="targetUser"></p>
+                </div>
+
+                <section id="subSection">
+                    <h2>Subscriber Profile</h2>
+                    <div id="profileOutput" class="profile-list"></div>
+                </section>
+
+                <section id="ipSection">
+                    <h2>IP Data</h2>
+                    <table>
+
+                        <thead>
+    				<tr>
+        			<th>IP Address</th>
+        			<th>Date / Time (UTC)</th>
+        			<th>Source Port</th>
+    				</tr>
+			</thead>
+
+                        <tbody id="ipTableBody"></tbody>
+                    </table>
+                </section>
+
+                <section id="ipSummarySection" style="display:none;">
+                    <h2>IP Occurrence Summary</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IP Address</th>
+                                <th>Occurrences</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ipSummaryBody"></tbody>
+                    </table>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/**
+ * --- UTILITY & PARSING HELPERS ---
+ */
+
+// Safely escapes text to prevent HTML injection/XSS issues when using .innerHTML
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    })[m]);
+}
+
+// Custom CSV parser handling quote-encapsulated strings containing commas
+function parseCSVLine(line) {
+    const result = [];
+    let current = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+
+        if (char === '"') {
+            inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+            result.push(current);
+            current = "";
+        } else {
+            current += char;
+        }
+    }
+    result.push(current);
+    return result.map(v => v.trim());
+}
+
+// Cleans up CSV content, handling both Windows (\r\n) and Unix (\n) line breaks
+function getCleanCsvData(text) {
+    const lines = text.split(/\r?\n/);
+    const startIdx = lines.findIndex(l => l.includes('==='));
+    if (startIdx === -1) return lines;
+    return lines.slice(startIdx + 1).filter(l => l.trim() && !l.includes('---'));
+}
+
+// Converts yyyy-mm-dd timestamps into UK format (dd-mm-yyyy), preserving trailing times
+function formatToUKDate(dateStr) {
+    if (!dateStr) return '';
+    
+    const isoMatch = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+    if (isoMatch) {
+        const [_, year, month, day, rest] = isoMatch;
+        return `${day}-${month}-${year}${rest}`;
+    }
+    return dateStr; 
+}
+
+
+/**
+ * --- CORE EVENT HANDLERS ---
+ */
+
+// 1. Subscriber Profile Input Handler
+document.getElementById('subInput').onchange = function () {
+    if (!this.files.length) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const lines = getCleanCsvData(e.target.result);
+        if (lines.length < 2) return;
+
+        // Using parseCSVLine to protect against commas embedded within data quotes
+        const headers = parseCSVLine(lines[0]);
+        const values = parseCSVLine(lines[1]);
+        const map = {};
+        headers.forEach((h, i) => map[h.toLowerCase()] = values[i] || 'N/A');
+
+        const fields = ['username','email_address','email_status','created','creation_ip','phone_number','phone_status','display_name','status'];
+        
+        document.getElementById('profileOutput').innerHTML = fields.map(f => {
+            const rawValue = map[f] || 'N/A';
+            return `<div class="profile-item"><span class="label">${f.replace('_',' ').toUpperCase()}</span>${escapeHTML(rawValue)}</div>`;
+        }).join('');
+
+        document.getElementById('subSection').style.display = 'block';
+        document.getElementById('header').style.display = 'block';
+        document.getElementById('targetUser').innerText = `Username: ${map.username || 'N/A'}`;
+    };
+    reader.readAsText(this.files[0]);
+};
+
+let parsedIPs = [];
+
+// 2. IP Data Input Handler (Dynamically targets columns & formats UK dates)
+document.getElementById('ipInput').onchange = function () {
+    if (!this.files.length) return;
+    const reader = new FileReader();
+
+    reader.onload = e => {
+        const lines = getCleanCsvData(e.target.result);
+        if (lines.length < 2) return;
+
+        const ipRegex = /^(\d{1,3}\.){3}\d{1,3}$/;
+        const timestampRegex = /\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4}/;
+
+        parsedIPs = [];
+        const tableRows = [];
+
+        // Dynamic Header Mapping for the Port Column
+        const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase().trim());
+        const portIndex = headers.findIndex(h => h.includes('port'));
+
+        for (let i = 1; i < lines.length; i++) {
+            const c = parseCSVLine(lines[i]);
+            if (c.length === 0 || !c[0]) continue; 
+
+            const ip = c[0];
+            const tsB = c[1];
+            const tsC = c[2];
+            
+            // Extracts port dynamically based on header index, falling back gracefully to empty string
+            const sourcePort = (portIndex !== -1 && c[portIndex]) ? c[portIndex].trim() : "";
+
+            if (!ip || !ipRegex.test(ip)) continue;
+
+            let rawTimestamp = null;
+            if (tsB && timestampRegex.test(tsB)) rawTimestamp = tsB;
+            else if (tsC && timestampRegex.test(tsC)) rawTimestamp = tsC;
+
+            if (!rawTimestamp) continue;
+
+            // Normalize timestamp formatting to UK standard
+            const timestamp = formatToUKDate(rawTimestamp);
+
+            parsedIPs.push(ip);
+
+            tableRows.push(`
+                <tr>
+                    <td>${escapeHTML(ip)}</td>
+                    <td>${escapeHTML(timestamp)}</td>
+                    <td>${escapeHTML(sourcePort) || "-"}</td>
+                </tr>
+            `);
+        }
+
+        document.getElementById('ipTableBody').innerHTML = tableRows.join('');
+        document.getElementById('ipSection').style.display = 'block';
+
+        // Build Frequency Summary Table
+        const counts = {};
+        parsedIPs.forEach(ip => counts[ip] = (counts[ip] || 0) + 1);
+
+        const summaryRows = Object.entries(counts)
+            .sort((a, b) => b[1] - a[1])
+            .map(([ip, count]) => `<tr><td>${escapeHTML(ip)}</td><td>${count}</td></tr>`);
+
+        document.getElementById('ipSummaryBody').innerHTML = summaryRows.join('');
+    };
+
+    reader.readAsText(this.files[0]);
+};
+        
+// Toggle Visibility for Summary UI Section
+document.getElementById('ipSummaryBtn').addEventListener('click', () => {
+    const sec = document.getElementById('ipSummarySection');
+    sec.style.display = (sec.style.display === 'none' || sec.style.display === '') ? 'block' : 'none';
+    if(sec.style.display === 'block') {
+        sec.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+// 3. PDF Export Handler with Integrated Custom Watermark Styling
+document.getElementById('exportPdfBtn').addEventListener('click', () => {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    const addWatermark = (pdfDoc) => {
+        pdfDoc.saveGraphicsState();
+        const gState = new pdfDoc.GState({ opacity: 0.15 });
+        pdfDoc.setGState(gState);
+        pdfDoc.setFontSize(55);
+        pdfDoc.setTextColor(160, 160, 160);
+        pdfDoc.setFont("helvetica", "bold");
+        pdfDoc.text('CIU - INTEL ONLY', 105, 150, {
+            align: 'center',
+            angle: 45
+        });
+        pdfDoc.restoreGraphicsState();
+    };
+
+    let y = 15;
+    addWatermark(doc);
+
+    // 1. Report Main Title Header
+    doc.setFontSize(16);
+    doc.text('Snapchat Summary Report', 14, y);
+    y += 8;
+    doc.setFontSize(10);
+    doc.text(`Generated: ${new Date().toLocaleString()}`, 14, y);
+    y += 10;
+
+    // 2. Subscriber Profile Data Presentation Block
+    if (document.getElementById('subSection').style.display !== 'none') {
+        doc.setFontSize(12);
+        doc.text('Subscriber Profile', 14, y);
+        const profileRows = [];
+        document.querySelectorAll('#profileOutput .profile-item').forEach(item => {
+            const label = item.querySelector('.label')?.innerText || '';
+            const value = item.innerText.replace(label, '').trim();
+            profileRows.push([label, value]);
+        });
+
+        doc.autoTable({
+            startY: y + 5,
+            head: [['Field', 'Value']],
+            body: profileRows,
+            didDrawPage: () => addWatermark(doc)
+        });
+        y = doc.lastAutoTable.finalY + 15;
+    }
+
+    // 3. IP Logging Detailed Table
+    const ipRows = [];
+    document.querySelectorAll('#ipTableBody tr').forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length >= 3) {
+            ipRows.push([tds[0].innerText, tds[1].innerText, tds[2].innerText]);
+        }
+    });
+
+    if (ipRows.length > 0) {
+        if (y > 260) { doc.addPage(); y = 20; addWatermark(doc); }
+        doc.setFontSize(12);
+        doc.text('Full IP Data Log', 14, y);
+        doc.autoTable({
+            startY: y + 5,
+            head: [['IP Address', 'Timestamp', 'Source Port']],
+            body: ipRows,
+            styles: { fontSize: 8 },
+            didDrawPage: () => addWatermark(doc)
+        });
+        y = doc.lastAutoTable.finalY + 15;
+    }
+
+    // 4. IP Frequency Metrics Overview
+    const summaryRows = [];
+    document.querySelectorAll('#ipSummaryBody tr').forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length >= 2) {
+            summaryRows.push([tds[0].innerText, tds[1].innerText]);
+        }
+    });
+
+    if (summaryRows.length > 0) {
+        if (y > 250) { doc.addPage(); y = 20; addWatermark(doc); }
+        
+        doc.setFontSize(12);
+        doc.text('IP Occurrence Summary', 14, y);
+        doc.autoTable({
+            startY: y + 5,
+            head: [['IP Address', 'Occurrences']],
+            body: summaryRows,
+            didDrawPage: () => addWatermark(doc)
+        });
+    }
+
+    doc.save('snapchat_intel_report.pdf');
+});
+
+// Initialization: Display Modal Content Upon Target Load
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("sitePurposeModal");
+    const closeBtn = document.getElementById("closeModal");
+    
+    if(modal) {
+        modal.showModal();
+        closeBtn?.addEventListener("click", () => modal.close());
+    }
+});
+</script>
+<dialog id="sitePurposeModal">
+    <h2>SNAPCHAT REPORT TOOL V2.2 from SPoC Assist</h2>
+    <p>This tool will take a Snapchat CSV and re-format it into a downloadable PDF.</p>
+    <p>There is an option to also create a list of all IPs in usage order. </p>
+    <p>Port Numbers now reported in Version 2.2. </p>
+    <button id="closeModal">Close</button>
+</dialog>
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+
+</body>
+</html>

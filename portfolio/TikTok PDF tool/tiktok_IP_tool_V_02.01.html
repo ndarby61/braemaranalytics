@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    
+    <meta name="author" content="Nick Darby">
+    <meta name="contact" content="Braemar Analytics, Dunblane, Scotland">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Braemar Analytics | IP Session History Analyser</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- DataTables -->
+    <link href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+	<div class="sidebar-graphic-container">
+            <img src="https://www.scotland.police.uk/secureforms/images/banner_logov4.png" alt="Graphic" class="sidebar-graphic">
+        </div>
+<br>
+
+        
+<br>
+
+			<h5>Communication Investigations Unit</h5>
+			<h6>Scottish Crime Campus Craignethan Drive Gartcosh</h6>
+			<h6>0300 424 2277</h6><br>
+
+        <div class="menu">
+
+            <button class="menu-btn active">
+                <i class="bi bi-house"></i> Dashboard
+            </button>
+
+            <button class="menu-btn">
+                <i class="bi bi-list-ul"></i> Order of Occurrence
+            </button>
+
+            <button class="menu-btn">
+                <i class="bi bi-table"></i> Session Table
+            </button>
+
+            <button class="menu-btn">
+                <i class="bi bi-bar-chart"></i> Statistics
+            </button>
+
+            <button class="menu-btn">
+                <i class="bi bi-download"></i> Export IPs to CSV
+            </button>
+
+        </div>
+
+    </div>
+
+   <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>IP PDF Result Analyser V_2.0</h1>
+
+        <p class="subtitle">
+            Drag a TikTok PDF into the window or browse to begin analysis.
+        </p>
+
+        <!-- Dashboard / Upload Section -->
+        <section id="section-dashboard">
+
+            <div id="dropZone">
+                <i class="bi bi-file-earmark-pdf display-1"></i>
+                <h4>Drop PDF Here</h4>
+                <p>or</p>
+                <input type="file" id="pdfFile" accept=".pdf" hidden>
+                <button class="btn btn-primary" onclick="document.getElementById('pdfFile').click()">
+                    Browse PDF
+                </button>
+            </div>
+
+            <br>
+
+            <button class="btn btn-success btn-lg" id="parseButton" disabled>
+                Process PDF
+            </button>
+
+            <hr>
+
+            <!-- Dashboard Stats -->
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="totalSessions">0</h2>
+                        <p>Total Sessions</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="uniqueIPs">0</h2>
+                        <p>Unique IPs</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="uniquePorts">0</h2>
+                        <p>Unique Ports</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="duplicates">0</h2>
+                        <p>Duplicates</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <br>
+
+        <!-- Order Table Section -->
+        
+<section id="section-occurrence" class="card">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Order of Occurrence</span>
+        <button type="button" class="btn btn-sm btn-light text-dark fw-semibold" id="copyOccurrenceBtn">
+            <i class="bi bi-clipboard me-1"></i> Copy Table
+        </button>
+    </div>
+
+    <div class="card-body">
+        ...
+
+            <div class="card-body">
+                <table id="occurrenceTable" class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>IP Address</th>
+                            <th>First Seen</th>
+                            <th>Last Seen</th>
+                            <th>Occurrences</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <br>
+
+        <!-- Session Table Section -->
+        <section id="section-sessions" class="card">
+
+            <div class="card-header">
+                Session History
+            </div>
+
+            <div class="card-body">
+                <table id="sessionTable" class="table table-bordered table-sm table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>UTC</th>
+                            <th>IP Address</th>
+                            <th>Port</th>
+                            <th>Country</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+<!-- Libraries -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+<!-- PDF.js -->
+
+
+
+<!-- PDF.js Library (v3.11.174) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+  // Configure the background worker correctly before app scripts run
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("sitePurposeModal");
+    const closeBtn = document.getElementById("closeModal");
+
+    // Show the modal
+    modal.showModal();
+
+    // Close on button click
+    closeBtn.addEventListener("click", () => {
+        modal.close();
+    });
+});
+</script>
+
+
+
+<!-- Our Scripts -->
+
+<script src="parser.js"></script>
+<script src="statistics.js"></script>
+<!-- html2pdf Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="app.js"></script>
+
+<!-- Statistics Modal -->
+<div class="modal fade" id="statisticsModal" tabindex="-1" aria-labelledby="statisticsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color: var(--purple);">
+                <div>
+                    <h5 class="modal-title fw-bold" id="statisticsModalLabel">
+                        TikTok IP Summary by SPoC Assist - Intel ONLY
+                    </h5>
+                    <small class="text-light opacity-75">Braemar Analytics &bull; IP Session History Analyser</small>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Banner inside exported area -->
+                <div class="alert alert-danger text-center fw-bold py-1 mb-3" style="font-size: 0.85rem;">
+                    RESTRICTED &bull; FOR INTEL PURPOSES ONLY &bull; SPoC ASSIST GENERATED REPORT
+                </div>
+
+                <!-- Overview Metrics Table -->
+                <div class="table-responsive mb-3">
+                    <table class="table table-bordered table-sm align-middle mb-0">
+                        <tbody>
+                            <tr>
+                                <th class="w-40 bg-light">First Recorded Session</th>
+                                <td id="statFirstSession">-</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Last Recorded Session</th>
+                                <td id="statLastSession">-</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Most Frequent IP</th>
+                                <td id="statMostIP">-</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Most Frequent Port</th>
+                                <td id="statMostPort">-</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Average Sessions / Day</th>
+                                <td id="statAvgSessions">-</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Longest Gap Between Sessions</th>
+                                <td id="statLongestGap">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Order of Occurrence Table inside Modal -->
+                <h6 class="fw-bold text-white px-2 py-1 rounded-top mb-0" style="background-color: var(--purple); font-size: 0.9rem;">
+                    Order of Occurrence Summary
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-sm align-middle mb-0" style="font-size: 0.85rem;">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order</th>
+                                <th>IP Address</th>
+                                <th>First Seen</th>
+                                <th>Last Seen</th>
+                                <th>Occurrences</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalOccurrenceBody">
+                            <!-- Populated dynamically by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" id="exportPdfBtn">
+                    <i class="bi bi-file-earmark-pdf"></i> Export PDF
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" id="exportPdfBtn">
+                    <i class="bi bi-file-earmark-pdf"></i> Export PDF
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<dialog id="sitePurposeModal">
+    <h2>TikTok PDF Analyser from SPoC Assist</h2>
+    <p>This tool will ingest and parse TikTok IP history PDFs and create a brief summary.</p>
+    <p>Drop PDF file into area above (or import PDF) - click the "Process PDF" button. </p>
+    <p>There is a "Export to CSV" button in the sidebar if you need all the IPs in a CSV file. You can also export the Stats onto a PDF to save into the application</p>
+    <button id="closeModal">Close</button>
+</dialog>
+
+
+
+</body>
+
+</html>

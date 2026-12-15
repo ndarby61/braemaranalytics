@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!--script src="https://cdn.jsdelivr.net/npm/tone@15/build/Tone.js"></script>
+<script type="module" src="https://unpkg.com/christmas-lights?module"></script>
+<christmas-lights>15</christmas-lights-->
+
+
+<meta name="author" content="Nick Darby">
+<meta name="contact" content="Braemar Analytics, Dunblane, Scotland">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPoC Assist JSON Viewer</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+}
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background-color: #292929;
+  border-right: 5px solid #9440b2;
+  color: white;
+}
+
+.sidebar-header {
+  padding: 15px 40px;
+}
+
+.fixed-buttons {
+  position: fixed;
+  bottom: 50px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-button {
+  padding: 18px;
+  background-color: #360c45;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background-color: #9440b2;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 30px;
+  color: #f4f4f4;
+}
+
+#upload-area {
+  border: 2px dashed #aaa;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+  background: #292929;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  display: none;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #666;
+}
+
+.section-header {
+  background-color: #360c45;
+  color: white;
+  font-weight: bold;
+}
+
+.email-highlight {
+  color: #4fc3f7;
+  font-style: italic;
+}
+
+#exportBtn {
+  margin-top: 20px;
+  display: none;
+}
+
+.sidebar-graphic-container {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #34495e;
+    }
+
+    .sidebar-graphic {
+      max-width: 100%;
+      height: auto;
+    }
+
+dialog {
+    padding: 20px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 24px 10px rgba(0,0,0,0.2);
+    width: 450px;
+    text-align: center;
+}
+
+/* Dim the background */
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="page-container">
+
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <img src="https://www.scotland.police.uk/secureforms/images/banner_logov4.png" alt="Graphic" class="sidebar-graphic">
+    </div>
+    <div class="sidebar-header">
+      <h2>Microsoft JSON Converter</h2><br>
+      <h4>Communication Investigations Unit</h4>
+      <h4>Scottish Crime Campus</h4>
+      <h4>0300 424 2277</h4>
+  </div>
+
+  <div class="fixed-buttons">
+    <button class="action-button" id="importBtn">IMPORT JSON</button>
+    <button class="action-button" id="clearBtn">CLEAR</button>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="container">
+
+    <div id="upload-area">
+      Drag & Drop JSON file or click "IMPORT JSON" button in sidebar
+    </div>
+
+    <input type="file" id="fileInput" accept=".json" hidden>
+
+    <table id="jsonTable"></table>
+
+    <button class="action-button" id="exportBtn">Download PDF</button>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const uploadArea = document.getElementById('upload-area');
+const jsonTable = document.getElementById('jsonTable');
+const importBtn = document.getElementById('importBtn');
+const clearBtn = document.getElementById('clearBtn');
+const exportBtn = document.getElementById('exportBtn');
+
+let lastParsedJSON = null;
+
+/* ---------------- EVENT BINDINGS ---------------- */
+
+importBtn.onclick = () => fileInput.click();
+
+uploadArea.addEventListener('dragover', e => {
+  e.preventDefault();
+  uploadArea.style.background = '#333';
+});
+
+uploadArea.addEventListener('dragleave', () => {
+  uploadArea.style.background = '#292929';
+});
+
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.style.background = '#292929';
+  if (e.dataTransfer.files.length) {
+    handleFile(e.dataTransfer.files[0]);
+  }
+});
+
+fileInput.onchange = () => {
+  if (fileInput.files.length) {
+    handleFile(fileInput.files[0]);
+  }
+};
+
+clearBtn.onclick = () => {
+  jsonTable.innerHTML = '';
+  jsonTable.style.display = 'none';
+  exportBtn.style.display = 'none';
+  lastParsedJSON = null;
+};
+
+/* ---------------- FORMATTERS ---------------- */
+
+function isValidEmail(str) {
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(str);
+}
+
+function formatValue(key, value) {
+  if (typeof value === 'string') {
+    const k = key.toLowerCase();
+    const d = new Date(value);
+
+    if (!isNaN(d) && (k.includes('date') || k.includes('time'))) {
+      return `${String(d.getUTCDate()).padStart(2,'0')}/` +
+             `${String(d.getUTCMonth()+1).padStart(2,'0')}/` +
+             `${d.getUTCFullYear()} ` +
+             `${String(d.getUTCHours()).padStart(2,'0')}:` +
+             `${String(d.getUTCMinutes()).padStart(2,'0')}:` +
+             `${String(d.getUTCSeconds()).padStart(2,'0')} UTC`;
+    }
+
+    if (isValidEmail(value)) {
+      return `<span class="email-highlight">${value}</span>`;
+    }
+  }
+
+  return value;
+}
+
+/* ---------------- TABLE RENDERING ---------------- */
+
+function addSectionHeader(title) {
+  const row = jsonTable.insertRow();
+  row.className = 'section-header';
+  const cell = row.insertCell();
+  cell.colSpan = 2;
+  cell.textContent = title;
+}
+
+function addRow(key, value) {
+  const row = jsonTable.insertRow();
+  row.insertCell().textContent = key;
+  row.insertCell().innerHTML = formatValue(key, value);
+}
+
+function parseAndDisplayJSON(json) {
+  jsonTable.innerHTML = '';
+  addSectionHeader('REQUEST METADATA');
+
+  for (const key in json) {
+    if (Array.isArray(json[key])) {
+      addSectionHeader(key.toUpperCase());
+
+
+
+
+  json[key].forEach((item, i) => {
+  if (typeof item === 'object' && item !== null) {
+    addSectionHeader(`${key} ENTRY ${i + 1}`);
+    for (const subKey in item) {
+      addRow(subKey, item[subKey]);
+    }
+  } else {
+    addRow(`${key}[${i + 1}]`, item);
+  }
+});
+
+
+
+
+
+    } else {
+      addRow(key, json[key]);
+    }
+  }
+
+  jsonTable.style.display = 'table';
+  exportBtn.style.display = 'inline-block';
+  lastParsedJSON = json;
+}
+
+/* ---------------- FILE HANDLING ---------------- */
+
+function handleFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      parseAndDisplayJSON(JSON.parse(e.target.result));
+    } catch {
+      alert('Invalid JSON file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------------- PDF EXPORT ---------------- */
+
+/* ---------------- FIXED PDF EXPORT ---------------- 26/12/25 - BraemarAnalytics.co.uk */
+
+/* ---------------- UPDATED PDF EXPORT WITH FOOTER ---------------- */
+
+/* ---------------- FINAL PDF EXPORT WITH LOGO, FOOTER, & ARRAY FIX ---------------- */
+
+/* ---------------- FINAL PDF EXPORT WITH LOGO, CONTACT INFO, & FOOTER ---------------- */
+
+/* ---------------- FINAL PDF EXPORT WITH LOGO, CONTACT INFO, FOOTER & WATERMARK ---------------- */
+
+/* ---------------- FINAL PDF EXPORT WITH TRANSPARENT WATERMARK ---------------- */
+
+exportBtn.onclick = () => {
+  if (!lastParsedJSON) return;
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+  let y = 15; 
+  const margin = 20;
+  const pageHeight = doc.internal.pageSize.height;
+  const pageWidth = doc.internal.pageSize.width;
+  const purpleColor = [52, 9, 82]; 
+  
+  // 1. Prepare Timestamp for Footer
+  const now = new Date();
+  const timestamp = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+
+
+
+
+
+  // Helper function to draw Footer & Transparent Watermark
+  const addPageOverlays = (pdfInstance, pageNum, totalPages) => {
+    // --- Transparent Watermark ---
+    pdfInstance.saveGraphicsState(); // Save current state (opaque)
+    
+    // Set opacity to 0.1 (10% visibility)
+    	pdfInstance.setFontSize(20);
+	pdfInstance.setTextColor(210); // very light grey
+	pdfInstance.setFont(undefined, 'bold');
+
+	for (let x = -40; x < pageWidth + 40; x += 80) {
+  	for (let yPos = 40; yPos < pageHeight; yPos += 60) {
+    	pdfInstance.text('CIU-INTEL ONLY', x, yPos, {
+      	angle: 45
+    		});
+  		}
+	}
+    
+    pdfInstance.restoreGraphicsState(); // Restore state (back to 100% opacity)
+
+    // --- Footer ---
+    pdfInstance.setFontSize(8);
+    pdfInstance.setTextColor(150);
+    pdfInstance.setFont(undefined, 'normal');
+    const footerText = `Exported on: ${timestamp} | Page ${pageNum} of ${totalPages}`;
+    pdfInstance.text(footerText, margin, pageHeight - 10);
+  };
+
+
+
+
+
+
+  // 2. Add Logo from Sidebar
+  const logoImg = document.querySelector('.sidebar-graphic');
+  if (logoImg) {
+    try {
+      doc.addImage(logoImg, 'PNG', margin, y, 40, 12); 
+      y += 18; 
+    } catch (e) {
+      y += 5; 
+    }
+  }
+
+  // 3. Header Text & Contact Details
+  doc.setFontSize(16);
+  doc.setTextColor(purpleColor[0], purpleColor[1], purpleColor[2]);
+  doc.setFont(undefined, 'bold');
+  doc.text('SPoC Assist JSON Export', margin, y);
+  y += 7;
+
+  doc.setFontSize(11);
+  doc.setFont(undefined, 'normal');
+  doc.text('Communication Investigations Unit', margin, y);
+  y += 5;
+  doc.text('Scottish Crime Campus', margin, y);
+  y += 5;
+  doc.text('0300 424 2277', margin, y);
+  y += 12;
+
+  doc.setFontSize(10);
+  doc.setTextColor(100);
+
+  // 4. Process JSON Data
+  for (const key in lastParsedJSON) {
+    if (Array.isArray(lastParsedJSON[key])) {
+      doc.setFont(undefined, 'bold');
+      doc.setTextColor(purpleColor[0], purpleColor[1], purpleColor[2]);
+      if (y > pageHeight - 25) { doc.addPage(); y = 20; }
+      doc.text(key.toUpperCase(), margin, y);
+      y += 8;
+      doc.setTextColor(100);
+
+      lastParsedJSON[key].forEach((item, idx) => {
+        if (typeof item === 'object' && item !== null) {
+          doc.setFont(undefined, 'italic');
+          doc.text(`Entry ${idx + 1}`, margin, y);
+          y += 6;
+          doc.setFont(undefined, 'normal');
+          for (const subKey in item) {
+            const line = `${subKey}: ${item[subKey]}`;
+            if (y > pageHeight - 25) { doc.addPage(); y = 20; }
+            doc.text(line, margin + 5, y);
+            y += 6;
+          }
+        } else {
+          doc.setFont(undefined, 'normal');
+          const line = `- ${item}`;
+          if (y > pageHeight - 25) { doc.addPage(); y = 20; }
+          doc.text(line, margin + 5, y);
+          y += 6;
+        }
+        y += 2;
+      });
+      y += 4;
+    } else {
+      doc.setFont(undefined, 'normal');
+      const cleanVal = String(formatValue(key, lastParsedJSON[key])).replace(/<[^>]+>/g, '');
+      const line = `${key}: ${cleanVal}`;
+      if (y > pageHeight - 25) { doc.addPage(); y = 20; }
+      doc.text(line, margin, y);
+      y += 6;
+    }
+  }
+
+  // 5. Final Pass: Add Watermark and Footer
+  const totalPages = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    addPageOverlays(doc, i, totalPages);
+  }
+
+  doc.save('spoc-json-export.pdf');
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("sitePurposeModal");
+    const closeBtn = document.getElementById("closeModal");
+
+    // Show the modal
+    modal.showModal();
+
+    // Close on button click
+    closeBtn.addEventListener("click", () => {
+        modal.close();
+    });
+});
+
+</script>
+
+<dialog id="sitePurposeModal">
+    <h2>MSOFT JSON CONVERTER from SPoC Assist</h2>
+    <p>This tool will ingest and resolve MSoft JSON files (subs and IP) into readable reports.</p>
+    <p>Drop JSON file into area above (or import JSON in the Sidebar) - report will self-generate. </p>
+    <p>There is a "Download PDF" button at bottom of report to export data into your application</p>
+    <button id="closeModal">Close</button>
+</dialog>
+
+
+</body>
+</html>

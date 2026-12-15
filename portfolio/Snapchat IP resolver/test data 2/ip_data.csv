@@ -1,0 +1,127 @@
+"Target username ""marcusloggie30"" is associated with User ID ""3ab4672d-37a4-4ea7-994c-4bb18a87a4cd"""
+Date range searched: Nov 30 2024 00:00:01 UTC - Dec 29 2024 23:59:59 UTC
+---------------------------
+IP addresses associated with app authentication events that are: (1) within 90 days from when Snap preserved or searched for records; and (2) within the date range searched.
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  first seen time: Timestamp of the first app authentication from IP address. Timestamps are at most 90 days prior to when Snap preserved or searched for records. Timestamps more than 90 days prior to that time will display as blank or as the 90th day."
+"  last seen time: Timestamp of the last app authentication from IP address in the past 90 days"
+===========================
+ip,first seen time,last seen time
+92.11.229.157,2024-12-11 21:34:55 UTC,2024-12-29 19:51:18 UTC
+---------------------------
+IP addresses associated with login and logout
+Data Legend ([Field]: [Description])
+"  ip: IP address"
+"  action: Login or logout "
+"  timestamp: Timestamp in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  status: Successful login, failed login, or first factor step"
+"  verification_method: (if any) Two Factor Authentication, On Demand Login Verification (ODLV), or LoginCode"
+===========================
+ip,action,timestamp,user_agent,status,verification_method
+92.11.229.157,LOGOUT,2024-12-29 20:30:07 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-29 19:59:28 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-29 19:56:22 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-29 19:51:17 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-29 00:03:37 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-28 23:52:12 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-28 23:51:32 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-28 23:49:56 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-12 22:05:15 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-12 21:57:05 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-11 22:39:56 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-11 22:19:38 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-11 22:11:52 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,APP_ONE_TAP_LOGIN,2024-12-11 21:50:23 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET
+92.11.229.157,LOGOUT,2024-12-11 21:34:55 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip)",success,
+92.11.229.157,LOGIN_TYPE_UNKNOWN,2024-12-11 21:30:07 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+---------------------------
+IP addresses captured from friend events
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+92.11.229.157,2024-12-29 20:22:32 UTC
+92.11.229.157,2024-12-11 22:26:18 UTC
+92.11.229.157,2024-12-11 22:26:14 UTC
+92.11.229.157,2024-12-11 22:23:37 UTC
+92.11.229.157,2024-12-11 22:23:33 UTC
+92.11.229.157,2024-12-11 22:23:33 UTC
+92.11.229.157,2024-12-11 22:23:31 UTC
+92.11.229.157,2024-12-11 22:23:20 UTC
+92.11.229.157,2024-12-11 22:23:11 UTC
+92.11.229.157,2024-12-11 22:23:06 UTC
+92.11.229.157,2024-12-11 22:22:59 UTC
+92.11.229.157,2024-12-11 22:22:56 UTC
+92.11.229.157,2024-12-11 22:22:46 UTC
+92.11.229.157,2024-12-11 22:22:41 UTC
+92.11.229.157,2024-12-11 22:22:36 UTC
+92.11.229.157,2024-12-11 22:22:25 UTC
+92.11.229.157,2024-12-11 22:22:21 UTC
+92.11.229.157,2024-12-11 22:22:18 UTC
+92.11.229.157,2024-12-11 22:22:14 UTC
+92.11.229.157,2024-12-11 22:22:06 UTC
+92.11.229.157,2024-12-11 22:22:06 UTC
+92.11.229.157,2024-12-11 22:10:42 UTC
+92.11.229.157,2024-12-11 22:04:18 UTC
+92.11.229.157,2024-12-11 22:04:10 UTC
+92.11.229.157,2024-12-11 21:59:17 UTC
+92.11.229.157,2024-12-11 21:57:53 UTC
+92.11.229.157,2024-12-11 21:57:48 UTC
+92.11.229.157,2024-12-11 21:50:31 UTC
+92.11.229.157,2024-12-11 21:30:51 UTC
+92.11.229.157,2024-12-11 21:30:50 UTC
+92.11.229.157,2024-12-11 21:30:50 UTC
+92.11.229.157,2024-12-11 21:30:50 UTC
+92.11.229.157,2024-12-11 21:30:49 UTC
+92.11.229.157,2024-12-11 21:30:49 UTC
+92.11.229.157,2024-12-11 21:30:49 UTC
+92.11.229.157,2024-12-11 21:30:48 UTC
+92.11.229.157,2024-12-11 21:30:48 UTC
+92.11.229.157,2024-12-11 21:30:48 UTC
+92.11.229.157,2024-12-11 21:30:47 UTC
+92.11.229.157,2024-12-11 21:30:47 UTC
+92.11.229.157,2024-12-11 21:30:46 UTC
+92.11.229.157,2024-12-11 21:30:46 UTC
+92.11.229.157,2024-12-11 21:30:46 UTC
+92.11.229.157,2024-12-11 21:30:45 UTC
+92.11.229.157,2024-12-11 21:30:45 UTC
+92.11.229.157,2024-12-11 21:30:45 UTC
+92.11.229.157,2024-12-11 21:30:44 UTC
+92.11.229.157,2024-12-11 21:30:44 UTC
+92.11.229.157,2024-12-11 21:30:44 UTC
+92.11.229.157,2024-12-11 21:30:43 UTC
+92.11.229.157,2024-12-11 21:30:43 UTC
+92.11.229.157,2024-12-11 21:30:42 UTC
+92.11.229.157,2024-12-11 21:30:42 UTC
+92.11.229.157,2024-12-11 21:30:42 UTC
+92.11.229.157,2024-12-11 21:30:41 UTC
+92.11.229.157,2024-12-11 21:30:41 UTC
+---------------------------
+"IP addresses captured from changes made to the account (e.g. display name, phone number)"
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the event occurred in UTC"
+===========================
+ip,timestamp
+92.11.229.157,2024-12-11 21:30:16 UTC
+---------------------------
+IP addresses captured from login history
+Data Legend ([Field]: [Description])
+"  ip: The IP address captured for the associated event"
+"  timestamp: When the server received the login attempt in UTC"
+"  user_agent: Version of Snapchat app, web browser, and/or device information"
+"  login_status: Whether a user is able to login or not (success, wrong password, too many attempts)"
+"  completed_authentication_challenges: The additional verifications after a user enters a password and username in the login attempt"
+===========================
+ip,timestamp,user_agent,login_status,completed_authentication_challenges
+92.11.229.157,2024-12-11 21:50:23 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-28 23:52:12 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-28 23:49:56 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-29 19:51:17 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-11 22:19:38 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-12 21:57:05 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-11 21:30:07 UTC,"Snapchat/13.19.0.42 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,
+92.11.229.157,2024-12-29 19:59:28 UTC,"Snapchat/13.21.0.44 (iPad12,1; iOS 18.1.1; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,

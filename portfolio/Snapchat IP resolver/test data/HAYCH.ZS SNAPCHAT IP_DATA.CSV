@@ -1,0 +1,182 @@
+"Target username ""haych.zs"" is associated with User ID ""f2f8db4f-68e1-4117-bdec-7df7bbe7ed9d""",,,,,,,,
+Date range searched: Jun 14 2026 23:00:01 UTC - Jul 01 2026 06:00:00 UTC,,,,,,,,
+---------------------------,,,,,,,,
+IP addresses associated with app authentication events that are within the date range searched.,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: IP address,,,,,,,,
+  asn: An autonomous system number (ASN) is a unique number assigned to an organization's network,,,,,,,,
+  timestamp: Timestamp in UTC,,,,,,,,
+"  user_agent: Version of Snapchat app, web browser, and/or device information",,,,,,,,
+  device_id: an identifier Snapchat generates to identify devices,,,,,,,,
+  source: The endpoint from which the IP was collected,,,,,,,,
+  auth_session_id: An ID that is created upon login that is cleared upon logout,,,,,,,,
+  cloud_account_id: A Snap generated internal identifier that is saved to Apple KeyChain or Google BlockStore. Multiple devices may have the same cloud_account_id if they are logged in with the same Apple or Google account ID.,,,,,,,,
+  client_source_port: The Snapchat user's Source Port or 0 if unable to detect,,,,,,,,
+===========================,,,,,,,,
+ip,asn,timestamp,user_agent,device_id,source,auth_session_id,cloud_account_id,client_source_port
+46.101.208.62,14061,2026-06-20 09:53:25 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,64004
+148.252.133.179,25135,2026-06-20 02:49:21 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,31633
+193.108.117.200,63023,2026-06-20 18:08:32 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,55472
+46.101.208.62,14061,2026-06-21 14:59:56 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,65293
+193.108.117.200,63023,2026-06-21 12:39:23 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+57.129.73.210,16276,2026-06-21 22:06:03 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,54992
+57.129.73.210,16276,2026-06-21 07:59:06 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52601
+31.94.14.225,2856,2026-06-19 19:10:43 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,56578
+148.252.146.42,25135,2026-06-19 10:21:31 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,5117
+193.108.119.149,63023,2026-06-15 21:07:30 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/scauth/ios/logout,,,58789
+193.108.117.237,63023,2026-06-15 18:05:27 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,63757
+193.108.119.149,63023,2026-06-15 21:08:01 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,GenerateAuthLoginDataHandler,,,
+193.108.119.149,63023,2026-06-15 07:53:27 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,7d9a70e9-2656-489a-b0dd-31b667288ebf,,
+193.108.119.149,63023,2026-06-15 08:49:48 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,GenerateAuthLoginDataHandler,,,
+193.108.119.149,63023,2026-06-15 08:47:21 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/scauth/ios/logout,,,60664
+193.108.119.149,63023,2026-06-15 08:13:32 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,62151
+193.108.119.208,63023,2026-06-15 01:12:10 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,61252
+193.108.119.86,63023,2026-06-15 15:39:45 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,63675da5-c51a-4974-a801-15d1d185560a,,
+148.252.144.44,25135,2026-06-18 22:55:55 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,13456
+193.108.119.127,63023,2026-06-18 18:29:43 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:30:09 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:12 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:32 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:41 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:56 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:39 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:30:29 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.127,63023,2026-06-18 18:29:42 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.119.212,63023,2026-06-18 14:29:30 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,61969
+216.106.187.163,63023,2026-06-18 19:20:02 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+193.108.117.200,63023,2026-06-18 07:26:04 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,62877
+193.108.117.200,63023,2026-06-22 07:13:49 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,51557
+193.108.117.200,63023,2026-06-22 22:14:50 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,49307
+57.129.73.210,16276,2026-06-22 14:27:53 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,56041
+148.252.146.244,25135,2026-06-17 07:57:09 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,21975
+148.252.146.244,25135,2026-06-17 15:07:02 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,16350
+85.255.236.123,25135,2026-06-17 22:19:42 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,59871
+193.108.117.200,63023,2026-06-26 01:59:07 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,53740
+57.129.73.210,16276,2026-06-26 09:54:57 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,60054
+57.129.73.210,16276,2026-06-26 09:54:57 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,60054
+57.129.73.210,16276,2026-06-26 17:01:06 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,54747
+193.108.117.200,63023,2026-06-23 20:29:59 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52103
+193.108.117.200,63023,2026-06-23 20:30:00 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,54543
+193.108.117.200,63023,2026-06-23 10:57:22 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,60049
+46.101.208.62,14061,2026-06-27 12:29:59 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,51547
+46.101.208.62,14061,2026-06-27 04:44:33 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,51973
+57.129.73.210,16276,2026-06-27 22:16:44 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,63924
+193.108.117.200,63023,2026-06-28 18:12:30 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,56802
+193.108.117.200,63023,2026-06-28 10:03:02 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,61200
+193.108.117.200,63023,2026-06-25 01:51:32 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52524
+193.108.117.200,63023,2026-06-25 01:51:26 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52524
+193.108.117.200,63023,2026-06-25 13:00:43 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,53363
+193.108.116.107,63023,2026-06-30 15:46:52 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,56259
+193.108.117.200,63023,2026-06-30 08:42:32 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,62359
+86.185.47.95,2856,2026-06-30 22:49:54 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,59025
+86.185.47.95,2856,2026-06-30 22:49:54 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,59025
+148.252.147.179,25135,2026-06-16 23:54:19 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,10646
+148.252.147.179,25135,2026-06-16 21:14:24 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,FRIEND:ADD,ae44e401-a42a-4055-b00d-68514cdd027b,,
+148.252.147.179,25135,2026-06-16 16:39:40 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,23806
+193.108.119.208,63023,2026-06-16 01:11:16 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/scauth/ios/logout,,,65082
+193.108.119.208,63023,2026-06-16 01:53:35 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",-9.13848E+18,GenerateAuthLoginDataHandler,,,
+193.108.117.237,63023,2026-06-16 09:10:32 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52565
+57.129.73.210,16276,2026-06-29 19:56:51 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52587
+46.101.208.62,14061,2026-06-29 02:24:08 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52794
+46.101.208.62,14061,2026-06-29 02:24:08 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,52794
+46.101.208.62,14061,2026-06-29 09:25:47 UTC,"Snapchat/14.12.0.48 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,54812
+193.108.117.200,63023,2026-06-24 13:14:22 UTC,"Snapchat/14.11.0.47 (iPhone12,1; iOS 18.7.8; gzip)",-9.13848E+18,/snap_token/pb/snap_access_tokens,,,62126
+---------------------------,,,,,,,,
+IP addresses associated with app authentication events that are: (1) within 90 days from when Snap preserved or searched for records; and (2) within the date range searched.,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: IP address,,,,,,,,
+  first_seen_time: Timestamp of the first app authentication from IP address. May be blank if 'first seen time' was 90 days or more prior to when Snap preserved or searched for records.,,,,,,,,
+  last_seen_time: Timestamp of the last app authentication from IP address in the past 90 days,,,,,,,,
+===========================,,,,,,,,
+ip,first_seen_time,last_seen_time,,,,,,
+148.252.144.44,2026-06-18 22:55:55 UTC,2026-06-18 22:55:55 UTC,,,,,,
+148.252.146.42,2026-06-19 10:21:31 UTC,2026-06-19 10:21:31 UTC,,,,,,
+148.252.146.244,2026-06-17 07:57:09 UTC,2026-06-17 15:07:02 UTC,,,,,,
+148.252.147.179,2026-06-16 16:39:40 UTC,2026-06-16 23:54:19 UTC,,,,,,
+31.94.14.225,2026-06-19 19:10:43 UTC,2026-06-19 19:10:43 UTC,,,,,,
+46.101.208.62,2026-06-20 09:53:25 UTC,2026-06-29 09:25:47 UTC,,,,,,
+57.129.73.210,2026-06-21 07:59:06 UTC,2026-06-29 19:56:51 UTC,,,,,,
+85.255.236.123,2026-06-17 22:19:42 UTC,2026-06-17 22:19:42 UTC,,,,,,
+86.185.47.95,2026-06-30 22:49:54 UTC,2026-06-30 22:49:54 UTC,,,,,,
+148.252.133.179,2026-06-20 02:49:21 UTC,2026-06-20 02:49:21 UTC,,,,,,
+193.108.116.107,2026-06-30 15:46:52 UTC,2026-06-30 15:46:52 UTC,,,,,,
+193.108.117.200,2026-06-18 07:26:04 UTC,2026-06-30 08:42:32 UTC,,,,,,
+193.108.119.149,2026-06-15 08:13:32 UTC,2026-06-15 21:07:30 UTC,,,,,,
+193.108.119.212,2026-06-18 14:29:30 UTC,2026-06-18 14:29:30 UTC,,,,,,
+---------------------------,,,,,,,,
+IP addresses associated with login and logout,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: IP address,,,,,,,,
+  action: Login or logout,,,,,,,,
+  timestamp: Timestamp in UTC,,,,,,,,
+"  user_agent: Version of Snapchat app, web browser, and/or device information",,,,,,,,
+"  status: Successful login, failed login, or first factor step",,,,,,,,
+"  verification_method: (if any) Two Factor Authentication, On Demand Login Verification (ODLV), or LoginCode",,,,,,,,
+===========================,,,,,,,,
+ip,action,timestamp,user_agent,status,verification_method,,,
+193.108.119.208,APP_ONE_TAP_LOGIN,2026-06-16 01:53:35 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET,,,
+193.108.119.208,LOGOUT,2026-06-16 01:11:16 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",success,,,,
+193.108.119.149,APP_ONE_TAP_LOGIN,2026-06-15 21:08:01 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET,,,
+193.108.119.149,LOGOUT,2026-06-15 21:07:30 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",success,,,,
+193.108.119.149,APP_ONE_TAP_LOGIN,2026-06-15 08:49:48 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,VERIFICATION_METHOD_UNSET,,,
+193.108.119.149,LOGOUT,2026-06-15 08:47:21 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip)",success,,,,
+---------------------------,,,,,,,,
+IP addresses captured from friend events,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: The IP address captured for the associated event,,,,,,,,
+  timestamp: When the event occurred in UTC,,,,,,,,
+===========================,,,,,,,,
+ip,timestamp,,,,,,,
+193.108.117.200,2026-06-21 12:39:23 UTC,,,,,,,
+216.106.187.163,2026-06-18 19:20:02 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:30:29 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:30:09 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:56 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:43 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:42 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:41 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:39 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:32 UTC,,,,,,,
+193.108.119.127,2026-06-18 18:29:12 UTC,,,,,,,
+148.252.147.179,2026-06-16 21:14:24 UTC,,,,,,,
+193.108.119.86,2026-06-15 15:39:45 UTC,,,,,,,
+193.108.119.149,2026-06-15 07:53:27 UTC,,,,,,,
+---------------------------,,,,,,,,
+"IP addresses captured from changes made to the account (e.g. display name, phone number).",,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: The IP address captured for the associated event,,,,,,,,
+  timestamp: When the event occurred in UTC,,,,,,,,
+===========================,,,,,,,,
+ip,timestamp,,,,,,,
+NO RESPONSIVE DATA FOUND,,,,,,,,
+---------------------------,,,,,,,,
+IP addresses associated with media upload.,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: IP address associated with the media upload,,,,,,,,
+  timestamp: The timestamp for when the media was uploaded (in UTC),,,,,,,,
+  source_port_number: The source port number associated with the IP address of the media upload,,,,,,,,
+===========================,,,,,,,,
+ip,timestamp,source_port_number,,,,,,
+NO RESPONSIVE DATA FOUND,,,,,,,,
+---------------------------,,,,,,,,
+IP addresses captured from Snapchat AI conversations.,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: The IP address captured for a Snapchat AI conversation,,,,,,,,
+  timestamp: When the event occurred in UTC,,,,,,,,
+"  user_agent: Version of Snapchat app, web browser, and/or device information",,,,,,,,
+===========================,,,,,,,,
+ip,timestamp,user_agent,,,,,,
+NO RESPONSIVE DATA FOUND,,,,,,,,
+---------------------------,,,,,,,,
+IP addresses captured from login history,,,,,,,,
+Data Legend ([Field]: [Description]),,,,,,,,
+  ip: The IP address captured for the associated event,,,,,,,,
+  timestamp: When the server received the login attempt in UTC,,,,,,,,
+"  user_agent: Version of Snapchat app, web browser, and/or device information",,,,,,,,
+"  login_status: Whether a user is able to login or not (success, wrong password, too many attempts)",,,,,,,,
+  completed_authentication_challenges: The additional verifications after a user enters a password and username in the login attempt,,,,,,,,
+===========================,,,,,,,,
+ip,timestamp,user_agent,login_status,completed_authentication_challenges,,,,
+193.108.119.149,2026-06-15 21:08:01 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,,,,,
+193.108.119.208,2026-06-16 01:53:35 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,,,,,
+193.108.119.149,2026-06-15 08:49:48 UTC,"Snapchat/14.10.0.51 (iPhone12,1; iOS 18.7.8; gzip) grpc-c++/1.48.0 grpc-c/26.0.0 (ios; cronet_http)",success,,,,,

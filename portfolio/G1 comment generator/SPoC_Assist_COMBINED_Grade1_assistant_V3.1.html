@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>SPoC Assist – Grade 1 Assistant V3.1</title>
+        <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f4f4;
+                margin: 0;
+            }
+            .page-container {
+                display: flex;
+                min-height: 100vh;
+            }
+            .sidebar {
+                width: 250px;
+                background: #292929;
+                border-right: 5px solid #9440b2;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+            }
+            .sidebar-header {
+                padding: 15px 20px;
+                border-bottom: 1px solid #34495e;
+            }
+            .sidebar-graphic-container {
+                padding: 10px;
+                text-align: center;
+                border-bottom: 1px solid #34495e;
+            }
+            .sidebar-graphic {
+                max-width: 100%;
+            }
+            .menu {
+                list-style: none;
+                padding: 12px;
+                flex-grow: 1;
+            }
+            .menu-option {
+                display: block;
+                padding: 12px 20px;
+                color: #d5dadb;
+                background: #331d2a;
+                margin-bottom: 6px;
+                cursor: pointer;
+            }
+            .menu-option.active,
+            .menu-option:hover {
+                background: #34495e;
+                border-left: 4px solid #9440b2;
+            }
+            .action-buttons {
+    position: fixed;
+    bottom: 20px; /* Locks it to the bottom of the screen */
+    left: 20px;  /* Locks it to the right side (adjust based on your sidebar alignment) */
+    z-index: 999;
+    background-color: #292929;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Adds depth so it looks detached */
+}
+            .action-button {
+                display: block;
+                width: calc(100% - 40px);
+                margin: 10px 20px;
+                padding: 16px;
+                background: #450c26;
+                color: #fff;
+                border: 0;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .action-button.clear {
+                background: #360c45;
+            }
+            .action-button:hover {
+                background: #9440b2;
+            }
+            .main-content {
+                flex: 1;
+                padding: 20px;
+            }
+            .container {
+                max-width: 1200px;
+                margin: auto;
+                background: #cac2d1;
+                padding: 20px;
+                border-radius: 50px;
+            }
+            .selector {
+                background: #f0eaf7;
+                border-left: 5px solid #9440b2;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+            }
+            .selector select {
+                width: 100%;
+                padding: 12px;
+                border-radius: 10px;
+                border: 1px solid #f67878;
+            }
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .form-group {
+                margin-bottom: 12px;
+            }
+            label,
+            input,
+            textarea {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+                font-size: 15px;
+                box-sizing: border-box;
+            }
+            input,
+            textarea {
+                padding: 8px;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+            }
+            textarea {
+                height: 80px;
+            }
+            .report-wrapper {
+                display: none;
+                max-width: 900px;
+                margin: auto;
+                background: #fff;
+                border-radius: 10px;
+                padding: 20px;
+            }
+            .report-official {
+                text-align: center;
+            }
+            .report-official h1 {
+                color: red;
+            }
+            .letterText p,
+            .letterText h2,
+            .letterText h3,
+            .letterText footer {
+                font-size: 15px;
+                line-height: 1.5;
+                color: #111;
+            }
+            .placeholder {
+                color: red;
+                font-weight: bold;
+            }
+            .provisional-note {
+                background: #fff3cd;
+                border-left: 5px solid #d39e00;
+                padding: 12px;
+                margin-bottom: 20px;
+            }
+            .toast {
+                position: fixed;
+                bottom: 50px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #444;
+                color: #fff;
+                padding: 12px 18px;
+                border-radius: 12px;
+                opacity: 0;
+                transition: 0.2s;
+            }
+            .toast.show {
+                opacity: 1;
+            }
+            .splash {
+    position: fixed;
+    inset: 0;
+    background: #292929;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    /* Move transition here so it animates smoothly both ways */
+    transition: opacity 0.5s ease-in-out, visibility 0.5s;
+    opacity: 1;
+    visibility: visible;
+}
+
+.splash.hidden {
+    opacity: 0;
+    /* Combines with pointer-events to completely hide it from screen readers and mouse clicks */
+    visibility: hidden; 
+    pointer-events: none;
+}
+            .loader {
+                border: 4px solid #777;
+                border-top: 4px solid #9440b2;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 20px auto;
+            }
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            #warningModal {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: #000b;
+                z-index: 20000;
+                align-items: center;
+                justify-content: center;
+            }
+            #warningModal.show {
+                display: flex;
+            }
+            @media (max-width: 900px) {
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+                .sidebar {
+                    display: none;
+                }
+            }
+
+/* Festive Reindeer */
+.reindeer {
+    position: fixed;
+    top: 20%;
+    left: -200px;
+    width: 180px;
+    z-index: 10001;
+    animation: flyReindeer 12s linear infinite;
+    pointer-events: none;
+}
+
+.reindeer.delay1 { top: 35%; animation-delay: 3s; }
+.reindeer.delay2 { top: 50%; animation-delay: 6s; }
+.reindeer.delay3 { top: 65%; animation-delay: 9s; }
+
+@keyframes flyReindeer {
+    0% {
+        transform: translateX(0) scale(0.9);
+    }
+    100% {
+        transform: translateX(calc(100vw + 400px)) scale(1);
+    }
+}
+
+#warningModal {
+    display: none !important; /* Controlled by JS */
+}
+
+#warningModal.show {
+    display: flex !important;
+}
+
+
+        </style>
+    </head>
+    <body>
+        <div id="splash" class="splash">
+            <div style="text-align: center">
+                <img src="https://www.scotland.police.uk/secureforms/images/banner_logov4.png" />
+                <h1>SPoC Assist – Combined Grade 1 Assistant V3.1 - <br>NOW Misper, IP & Telematics combined!</h1>
+                <p>Loading essential resources...</p>
+                <div class="loader"></div>
+            </div>
+        </div>
+        <div id="warningModal">
+            <div style="background: #fff; padding: 30px; border-radius: 15px; max-width: 500px; text-align: center">
+                <h2 style="color: #e74c3c">⚠️ SECURITY WARNING</h2>
+                <p>Please ensure <b>ALL</b> generated content relates to the enquiry you are working on.</p>
+                <button id="closeModalBtn" class="action-button clear">I Understand</button>
+            </div>
+        </div>
+        <div class="page-container">
+            <aside class="sidebar">
+                <div class="sidebar-graphic-container">
+                    <img src="https://www.scotland.police.uk/secureforms/images/banner_logov4.png" 
+                        class="sidebar-graphic" />
+                    
+                </div>
+                <div class="sidebar-header">
+                    <h3>Combined Grade 1 Assistant V3.1</h3>
+                    <h4>Communication Investigations Unit</h4>
+                    <h4>Scottish Crime Campus Craignethan Drive Gartcosh</h4>
+                    <h4>0300 424 2277</h4>
+                </div>
+                <ul class="menu">
+                    <li class="menu-option active">Application Form</li>
+                    <li id="helpBtn" class="menu-option">Help / Guidance</li>
+                </ul>
+                <div class="action-buttons">
+                    <button id="generateReportBtn" class="action-button">Generate Report</button>
+		    <button id="clearContentBtn" class="action-button clear">Clear Content</button>
+                    <button id="helpBtn2" class="action-button clear">Help / Guidance</button>
+                    <button id="backToFormBtn" class="action-button clear" style="display: none">Back to Form</button>
+                    <button id="copyAllBtn" class="action-button clear" style="display: none">Copy Report</button>
+                    <button id="downloadDocBtn" class="action-button clear" style="display: none">Download as Word</button>
+                </div>
+            </aside>
+            <main class="main-content">
+                <div class="container">
+                    <div id="formContainer">
+                        <div class="selector">
+    				<h2>Select Enquiry Type from Dropdown below...</h2>
+    				<select id="enquiryType">
+        				<option value="standard">🚨 Grade 1 Missing Person</option>
+        				<option value="ip">🌐 IP Address / Online Enquiry</option>
+        				<option value="telematics">🚗 Emergency Telematics</option>
+    				</select>
+			</div>
+                        <form>
+                            <h2 id="formHeading"></h2>
+                            <div class="form-grid">
+                                <div id="col1"></div>
+                                <div id="col2"></div>
+                            </div>
+                        </form>
+                    </div>
+                    <section id="helpSection">
+                        <h2>Grade 1 Assistant – Help & Guidance</h2>
+                        <ul id="helpList" style="line-height: 1.6"></ul>
+                    </section>
+                    <div id="reportContainer" class="report-wrapper">
+                        <div class="report-official"><h1>OFFICIAL</h1></div>
+                        <div id="letterText" class="letterText"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <div id="copyToast" class="toast"></div>
+
+        <script>
+            const CONFIGS = {
+
+                standard: {
+                    title: "SPoC Assist \u2013 Standard / Missing Person",
+                    fields: [
+                        ["Applicant_Rank", "Applicant Rank (e.g. Insp, Sgt, ACR Supv)", "text", 1],
+                        ["Applicant_Name", "Applicant Name (e.g. Carole Milligan)", "text", 1],
+                        ["Applicant_Division", "Applicant Division", "text", 1],
+                        ["Todays_Date", "Today's Date", "datetime-local", 1],
+                        ["Storm_Incident_Number", "Storm / Incident Number", "text", 1],
+                        ["Misper_First_Name", "Misper First Name", "text", 1],
+                        ["Misper_Surname", "Misper Surname", "text", 1],
+                        ["Misper_DoB", "Misper DoB (format - dd/mm/yyyy)", "text", 1],
+                        ["Misper_Address", "Misper Address", "text", 1],
+                        ["Misper_Mobile_Number", "Misper Mobile Number", "text", 1],
+                        ["Last_Seen_Date_and_Time", "Last Seen Date and Time", "datetime-local", 1],
+                        ["Last_Seen_by_Whom", "Last Seen by Whom?", "text", 1],
+                        ["Call_Data_Start_Time", "Call Data Start Time", "datetime-local", 1],
+                        ["Summary_of_Incident", "Summary of Incident", "textarea", 1],
+                        ["Rank", "Rank", "text", 2],
+                        ["Name", "Authorising Officer Name (surname only)", "text", 2],
+                        ["Auth_Date", "Auth Date/Time", "datetime-local", 2],
+                        ["SPOC_Name", "SPOC Name", "text", 2],
+                    ],
+                    guides: [
+                        "Applicant Rank: E.G. Insp / Sgt / PC / MoP.",
+                        "Applicant Name: First and surname.",
+                        "Applicant Div: E.G. G, V, P, C3 etc.",
+                        "Misper DoB: dd/mm/yyyy.",
+                        "Last Seen Time: provide the most accurate timestamp possible.",
+                        "Summary: Be concise but specific. Focus on threat, risk, and necessity.",
+                        "Authorising Officer Rank: E.G. Supt, Ch Supt etc.",
+                        "Authorising Officer Name: Surname only.",
+                    ],
+                },
+
+                ip: {
+                    title: "SPoC Assist \u2013 IP Address / Online Self-Harm",
+                    fields: [
+                        ["Applicant_Rank", "Applicant Rank (e.g. Insp, Sgt, ACR Supv)", "text", 1],
+                        ["Applicant_Name", "Applicant Name (e.g. Carole Milligan)", "text", 1],
+                        ["Applicant_Division", "Applicant Division", "text", 1],
+                        ["Todays_Date", "Today's Date", "datetime-local", 1],
+                        ["Storm_Incident_Number", "Storm / Incident Number", "text", 1],
+                        ["IP_address", "IP Address", "text", 1],
+                        ["service", "Chat Service (E.G. BS, NHS etc)", "text", 1],
+                        ["method", "Method of Self-Harm (E.G, taking pills, cutting etc)", "text", 1],
+                        ["chat_start", "Chat Start Time", "datetime-local", 1],
+                        ["chat_end", "Chat End Time", "datetime-local", 1],
+                        ["time_zone", "Time Zone (E.G. GMT, BST)", "text", 1],
+                        ["Rank", "Rank", "text", 2],
+                        ["Name", "Authorising Officer Name (surname only)", "text", 2],
+                        ["Auth_Date", "Auth Date/Time", "datetime-local", 2],
+                        ["SPOC_Name", "SPOC Name", "text", 2],
+                    ],
+                    guides: [
+                        "Applicant Rank: E.G. Insp / Sgt / PC / MoP.",
+                        "Applicant Name: First and surname.",
+                        "Applicant Div: E.G. G, V, P, C3 etc.",
+                        "IP Address: copy/paste from source for accuracy (V4 or V6).",
+                        "Chat Service: Breathing Space, NHS 24, Childline etc.",
+                        "Method of Self-Harm: adds context to necessity and proportionality.",
+                        "Chat Start/End: important for the relevant subscription time frame.",
+                        "Time Zone: confirm GMT/BST or relevant time zone.",
+                        "Authorising Officer Rank: E.G. Supt, Ch Supt etc.",
+                        "Authorising Officer Name: Surname only.",
+                    ],
+                },
+
+                telematics: {
+                    title: "SPoC Assist \u2013 Emergency Telematics",
+                    fields: [
+                        ["Applicant_Rank", "Applicant Rank (e.g. Insp, Sgt, ACR Supv)", "text", 1],
+                        ["Applicant_Name", "Applicant Name (e.g. Carole Milligan)", "text", 1],
+                        ["Applicant_Division", "Applicant Division", "text", 1],
+                        ["Todays_Date", "Today's Date", "datetime-local", 1],
+                        ["Storm_Incident_Number", "Storm / Incident Number", "text", 1],
+                        ["Vehicle_Identifier", "Vehicle Identifier / Description (E.G. VRM/Make/Colour/or Not known)", "text", 1],
+                        ["VIN", "VIN (if known)", "text", 1],
+                        ["Telematics_Number", "Telematics Number (E.G. MSISDN / IMSI)", "text", 1],
+                        ["Last_Activity_Date_and_Time", "Vehicle Last Activity Date and Time", "datetime-local", 1],
+                        ["Activation_Method", "Activation Method (E.G. collision detection, manual SOS)", "text", 1],
+                        ["Call_Data_Start_Time", "CD / MDE Data Start Time", "datetime-local", 1],
+                        ["Summary_of_Incident", "Summary of Incident", "textarea", 1],
+                        ["Rank", "Authorising Officer Rank (e.g. Supt, Ch Supt)", "text", 2],
+                        ["Name", "Authorising Officer Name (surname only)", "text", 2],
+                        ["Auth_Date", "Auth Date/Time", "datetime-local", 2],
+                        ["SPOC_Name", "SPOC Name", "text", 2],
+                    ],
+                    guides: [
+                        "Applicant Rank: E.G. Insp / Sgt / PC / MoP.",
+                        "Applicant Name: First and surname.",
+                        "Applicant Division: E.G. G, V, P, C3 etc.",
+                        "Vehicle Identifier: vehicle description and/or registration; use \u201cUnknown Vehicle\u201d if not known.",
+                        "VIN: vehicle identification number where available.",
+                        "Telematics Number / MSISDN: emergency-call telematics number where known.",
+                        "Last Activity: most accurate date/time associated with activation.",
+                        "Activation Method: collision detection, manual SOS, or other known method.",
+                        "Call / MDE Start Time: start time from which communications / MDE data is required.",
+                        "Summary: concise but specific; focus on threat to life, activation and steps taken to locate vehicle/occupants.",
+                        "Authorising Officer Rank: E.G. Supt, Ch Supt etc.",
+                        "Authorising Officer Name: Surname only.",
+                    ],
+                },
+            };
+            
+
+const STD =
+                '\n<h2>Missing Person - {Misper_First_Name} {Misper_Surname}</h2><br><br>\n\n<div class="section" data-section="NECESSITY">\n<h3>NECESSITY</h3><br><br>\n<p><strong>*** This is an urgent oral application ***</strong></p><br><br>\n<p>The CIU have been contacted by <b><span class="placeholder">{Applicant_Rank} {Applicant_Name}</span></b>, from <b><span class="placeholder">{Applicant_Division}</span></b> Div on <b><span class="placeholder">{Todays_Date}</span></b> with regard to incident number <b><span class="placeholder">{Storm_Incident_Number}</span></b>. This concerns the high-risk missing person <b><span class="placeholder">{Misper_First_Name} {Misper_Surname}, b {Misper_DoB}, {Misper_Address}</span></b>.</p>                <br>\n<p><b><span class="placeholder">{Misper_First_Name}</span></b> has telephone number <b><span class="placeholder">{Misper_Mobile_Number}</span></b> as confirmed by storm incident.</p><br>\n<p><b><span class="placeholder">{Misper_First_Name}</span></b> was last seen at <b><span class="placeholder">{Last_Seen_Date_and_Time}</span></b> by <b><span class="placeholder">{Last_Seen_by_Whom}</span></b>.</p><br><br>\n<p>Summary:<br> <b><span class="placeholder">{Summary_of_Incident}</span></b></p><br>\nBased on the above, it is now deemed necessary to obtain urgent Comms data on <b><span class="placeholder">{Misper_First_Name}</span></b>\u2019s telephone number in order to attempt to assist police in tracing the subject to ensure their well-being. Specifically required are a live trace and CDRs from <b><span class="placeholder">{Call_Data_Start_Time}</span></b>, on a <b>forward facing basis until either the subject is traced or the authorisation expires</b>, with Call data and Mobile Data Events with Cell-site. IMEI and IMSI data. Consequential entity and event data may be required to resolve certain data. Social Media data is also requested if user account IDs are known at this stage. If required, any IPs from social media and/or financial logins may be required to be resolved.\nConventional enquiries have either been completed or are in progress \u2013 these include Home Address check, transport hubs, CCTV and Hospital admissions.\n</div>\n***************************************************************************\n<div class="section" data-section="PROPORTIONALITY">\n<h3>PROPORTIONALITY</h3><br>\n<p>Live cell site is proportionate in order to attempt to trace the MP as quickly as possible in order to ensure their safety and wellbeing. Incoming and Outgoing Call data (including Device Data Records if applicable), cell site analysis and MDE (GPRS) data are proportionate in order to identify persons the MP may be in contact with, and who may have knowledge of their present whereabouts, and also detail their movements. Consequential subscribers have been requested to this effect should police be unable to identify the contacts.<br><br>\n\nTimescales for call data have been requested from <b><span class="placeholder">{Call_Data_Start_Time}</span></b> to the current time, <b><u>on a forward-facing basis until the expiry of the authorisation or the subject is traced</u></b>, which will ensure an adequate data capture for analysis to build up a picture of the MP\'s communications/movements in the lead up to the circumstances of them going missing.<br><br>\n\nIMEI and IMSI data is also requested should it be required to allow for further lines of enquiry in relation to other numbers the subject may be using at this time to show what type of handset is being used to ascertain the capabilities. If deemed relevant an IMEI cross check is also authorised to ascertain if the missing person is utilising a further mobile number within the handset as this will further assist in tracing them.<br><br>\n\nWi-Fi location information, Device and Social Media data (Subscriber, IP Login information, GPS Location) are also requested should they be required to identify any locations from where the accounts are being accessed from that may further help to identify their current whereabouts.\n</p><br>\n</div>\n***************************************************************************\n<div class="section">\n<h3>CONSEQUENTIAL DATA</h3><br>\n<p>Numbers of interest that are identified from the resultant Call Data will be researched thoroughly through Police systems and open sources. However, should it be required, Consequential Subscribers are requested in order to identify the people that the Missing Person has been in contact with. This will further assist with enquiries in tracing them. An IMEI cross check may be considered if it\u2019s assessed the subject is utilising alternative communication equipment.<br>\n\nIP Subscriber checks will also require to be requested as this will assist in locating the Missing Person through their internet usage.<br>\n\nTime scales for consequential data will mirror the original event data requests.\n</p><br>\n</div>\n***************************************************************************\n<div class="section">\n<h3>COLLATERAL INTRUSION</h3><br>\n<p>It is considered that there may be a meaningful degree of collateral intrusion into the private lives of third parties not relevant to the investigation; however, any person who has been in contact with the missing person may hold vital information that will be able to assist the enquiry.\nIt is therefore considered that the level of intrusion is justified due to the potential threat to life of the missing person. <br><br>\n\nThere is the potential for collateral intrusion with the request for IP Login History, as there is a possibility that the Missing Person has utilised public Wi-Fi or that of an third party to access their account. This will be considered when researching any results that are returned and no direct action will be taken until the result is confirmed as linked to the enquiry under investigation.\n</p>\n</div>\n<br>\n***************************************************************************\n<div class="section">\n<h3>AUTHORISING OFFICER COMMENTS</h3><br>\n<p><b><span class="placeholder">{Rank} {Name}</span></b></p><br>\nPlease find below your considerations for authorising the urgent oral process which I noted from you verbally. If you agree with this, please note your agreement or make any comment/amendment as you see fit when you confirm your comments or leave any remarks in Designated Persons Comments Box.  \n<br><p>Incident number <b><span class="placeholder">{Storm_Incident_Number}</span></b> relates to this enquiry.</p><br><br>\n***************************************************************************<br><br>\nThe Grade 1 urgent oral process was initiated as there is currently a genuine and immediate threat to the life of <b><span class="placeholder">{Misper_First_Name} {Misper_Surname}, {Misper_DoB}, {Misper_Address}</span></b>.\n\n<p>Summary:<br><b><span class="placeholder">{Summary_of_Incident}</span></b></p><br>\n\nWe agreed that the circumstances met the grade 1 life at risk criteria and communications data should be acquired to assist in locating the subject. Specifically, the circumstances outlined in the summary above are of concern and make <b><span class="placeholder">{Misper_First_Name}</span></b> a vulnerable missing person.<br><br>\n<p>At <b><span class="placeholder">{Auth_Date}</span></b> hrs you authorised Subscriber check, Live Trace, In and Out call data with IMEI, IMSI, Cell Site and GPRS, Data Device Records, for the period from <b><span class="placeholder">{Call_Data_Start_Time}</span></b> hrs and to include <b><u>forward facing data until the subject is traced or the application expires</b></u>,<br><br>\n\nWi-Fi location information, Social Media data (Subscriber, IP Login information) is also requested to cover the same period. <br>\n\nYou also authorised consequential data including IMEI cross checks to be obtained on any telephone numbers obtained on the call data deemed to be relevant to the enquiry and also on any IP addresses obtained in relation to this enquiry. \n\nThe mobile number <b><span class="placeholder">{Misper_Mobile_Number}</span></b> is attributed to the missing person by police storm incident.    </p>\n<p>Collateral intrusion was considered and expected, although data may be obtained in relation to unknown third parties it was justified due to the risk presented to the missing person. </p>\n<p>Where relevant a notice and cancellation will be sent to the relevant service provider(s).</p><br><br>\n</div>\n\n<footer>\n<p>Many thanks for your assistance,</p>\n<p><b><span class="placeholder">{SPOC_Name}</span></b><br>0300 424 2277</p>\n</footer>';
+            
+
+const IPT =
+                '<h2>IP Address / Online Self-Harm Enquiry - {IP_address}</h2><div class="provisional-note"><b>PROVISIONAL IP REPORT TEMPLATE:</b> The supplied IP source contains the application form and guidance, but its separate report-page HTML was not included in the supplied source. This working V3.0 template should therefore be reviewed before operational use.</div><div class="section"><h3>NECESSITY</h3><p><b>*** This is an urgent oral application ***</b></p><p>The CIU have been contacted by <b><span class="placeholder">{Applicant_Rank} {Applicant_Name}</span></b>, from <b><span class="placeholder">{Applicant_Division}</span></b> Div on <b><span class="placeholder">{Todays_Date}</span></b> with regard to incident number <b><span class="placeholder">{Storm_Incident_Number}</span></b>. This concerns an enquiry involving an online self-harm concern.</p><p>The IP address <b><span class="placeholder">{IP_address}</span></b> is associated with activity on <b><span class="placeholder">{service}</span></b>. The reported method of self-harm is <b><span class="placeholder">{method}</span></b>.</p><p>The relevant chat activity is recorded from <b><span class="placeholder">{chat_start}</span></b> to <b><span class="placeholder">{chat_end}</span></b>, with the stated time zone being <b><span class="placeholder">{time_zone}</span></b>.</p><p>It is deemed necessary to obtain urgent communications/subscriber data associated with the identified IP address to assist police in identifying the person using the service and assessing their location/circumstances. Consequential data may be required to resolve identifiers returned.</p></div><div class="section"><h3>PROPORTIONALITY</h3><p>The requested IP subscriber/login information is proportionate to the investigative requirement because it relates to the specific IP address and time period identified. The chat start and end times limit the request to the circumstances under investigation.</p><p>The method of self-harm and nature of the online contact provide context to necessity and proportionality. Consequential data should be restricted to identifiers returned from the original enquiry where necessary.</p></div><div class="section"><h3>COLLATERAL INTRUSION</h3><p>There is potential for collateral intrusion because an IP address may have been used by a third party, including public/shared Wi-Fi or another person\'s internet connection. Returned information should be assessed against the relevant date, time, service and circumstances.</p></div><div class="section"><h3>CONSEQUENTIAL DATA</h3><p>Consequential data may be required where subscriber, account, IP or other identifiers returned from the initial request require further resolution. Any consequential request should be limited to information necessary to progress the enquiry.</p></div><div class="section"><h3>AUTHORISING OFFICER COMMENTS</h3><p><b><span class="placeholder">{Rank} {Name}</span></b></p><p>Please find below your considerations for authorising the urgent oral process which I noted from you verbally. If you agree with this, please note your agreement or make any comment/amendment as you see fit when you confirm your comments or leave any remarks in the Designated Persons Comments Box.</p><p>Incident number <b><span class="placeholder">{Storm_Incident_Number}</span></b> relates to this enquiry.</p><p>The request relates to IP address <b><span class="placeholder">{IP_address}</span></b> and activity on <b><span class="placeholder">{service}</span></b> between <b><span class="placeholder">{chat_start}</span></b> and <b><span class="placeholder">{chat_end}</span></b>.</p><p>The reported method of self-harm is <b><span class="placeholder">{method}</span></b>. Collateral intrusion was considered, including the possibility of a third-party or shared/public Wi-Fi connection.</p><p>At <b><span class="placeholder">{Auth_Date}</span></b> you authorised the requested data to assist with the ongoing enquiry.</p></div><footer><p>Many thanks for your assistance,</p><p><b><span class="placeholder">{SPOC_Name}</span></b><br>0300 424 2277</p></footer>';
+            
+const TEL = (v) => `
+            <h2>Emergency Telematics - ${v.Vehicle_Identifier}</h2><br><br>
+
+            <div class="section" data-section="NECESSITY">
+                <h3>NECESSITY</h3>
+                <p><strong>*** This is an urgent oral application ***</strong></p><br>
+
+                <p>The CIU have been contacted by <b><span class="placeholder">${v.Applicant_Rank} ${v.Applicant_Name}</span></b>, from <b><span class="placeholder">${v.Applicant_Division}</span></b> Div on <b><span class="placeholder">${v.Todays_Date}</span></b> with regard to incident number <b><span class="placeholder">${v.Storm_Incident_Number}</span></b>. This concerns the immediate threat to life investigation of an emergency telematics call.</p>
+                <br>
+
+                <p>Vehicle telematics call from <b><span class="placeholder">${v.Vehicle_Identifier}</span></b>${v.Telematics_Number ? `, telematics number <b><span class="placeholder">${v.Telematics_Number}</span></b>` : ""}${v.VIN ? ` and VIN <b><span class="placeholder">${v.VIN}</span></b>` : ""}, as confirmed by the storm incident.</p><br>
+
+                <p>Vehicle last activity is recorded at <b><span class="placeholder">${v.Last_Activity_Date_and_Time}</span></b> by <b><span class="placeholder">${v.Activation_Method}</span></b>.</p><br>
+
+                <p>Summary:<br> <b><span class="placeholder">${v.Summary_of_Incident}</span></b></p><br>
+
+                <p>Based on the above, it is now deemed necessary to obtain urgent Comms data on <b><span class="placeholder">${v.Vehicle_Identifier}</span></b>'s MSISDN/IMSI number in order to attempt to assist police in tracing the vehicle and ensuring the occupant's well-being. Specifically required are MDE data records from <b><span class="placeholder">${v.Call_Data_Start_Time}</span></b>, on a <b>forward facing basis until either the vehicle and driver are traced or the authorisation expires</b>.  Consequential entity and event data may be required to resolve certain data.</p>
+
+                <p>Conventional enquiries have either been completed or are in progress – these include checks of any location data that has been received from the initial communication.</p>
+            </div>
+
+            ****************************************************************************************************************************************************
+
+            <div class="section" data-section="PROPORTIONALITY">
+                <h3>PROPORTIONALITY</h3>
+
+                <p>MDE data with cell site analysis are proportionate in order to identify the vehicle's location and the occupants and also detail the vehicle movements.</p><br>
+
+                <p>Timescales for MDE data have been requested from <b><span class="placeholder">${v.Call_Data_Start_Time}</span></b> to the current time, <b><u>on a forward-facing basis until the expiry of the authorisation or the vehicle is traced</u></b>, which will ensure an adequate data capture for analysis to build up a picture of the vehicle movements in the lead up to the circumstances of the <b><span class="placeholder">${v.Activation_Method}</span></b> being activated.</p><br>
+
+                <p>The subscriber details associated with the VIN are requested to identify an active embedded SIM and the IMSI for that SIM, if required. A consequential request for In/Out call data with international events and roaming may be requested across the four main networks in order to ascertain what network was supporting the communications of the vehicle at the relevant time. This may provide communications with mast locations or geographic identifiers to assist in tracing the vehicle.</p><br>
+
+                <p>Consequential data may be required and acquired if available and necessary to resolve relevant identifiers returned during the enquiry.</p>
+            </div>
+
+            ****************************************************************************************************************************************************
+
+            <div class="section">
+                <h3>COLLATERAL INTRUSION</h3>
+                <p>As MDE data is primaraly requested, intrusion is assessed as being low.</p><br>
+
+                <p>It is therefore considered that the level of intrusion is justified due to the potential threat to life arising from the emergency telematics activation.</p><br>
+
+                
+            </div>
+
+            <br>
+
+            ****************************************************************************************************************************************************
+
+            <div class="section">
+                <h3>CONSEQUENTIAL DATA</h3>
+                <p>Consequential data may be required and acquired if available and necessary. Where only a VIN number is initially available, a consequential event data request for In/Out/MDE call data with international events and roaming may be requested across the four main networks to ascertain what network was supporting the communications of the vehicle at the relevant time. This may provide communications with mast locations or geographic identifiers which may assist in tracing the vehicle.</p><br>
+
+                <p>The subscriber details associated with the VIN will hopefully identify an active embedded SIM and the IMSI for this SIM. Further consequential entity and event data may be requested where required to resolve identifiers returned during the enquiry.</p><br> Where the the vehicle identifier is a MSISDN or IMSI this setp will not be necessary.
+
+                <p>Timescales for consequential data will mirror the relevant original event data requests unless a different period is required to progress the enquiry.</p>
+            </div>
+
+            ****************************************************************************************************************************************************
+
+            <div class="section">
+                <h3>AUTHORISING OFFICER COMMENTS</h3>
+
+                <p><b><span class="placeholder">${v.Rank} ${v.Name}</span></b></p><br>
+
+                Please find below your considerations for authorising the urgent oral process which I noted from you verbally. If you agree with this, please note your agreement or make any comment/amendment as you see fit when you confirm your comments or leave any remarks in Designated Persons Comments Box.
+
+                <br><p>Incident number <b><span class="placeholder">${v.Storm_Incident_Number}</span></b> relates to this enquiry.</p><br>
+
+                ****************************************************************************************************************************************************<br>
+
+                <p>The Grade 1 urgent oral process was initiated as there is currently a genuine and immediate threat to life arising from an unknown vehicle having been involved in a possible collision or other emergency telematics activation.</p>
+
+                <p>Summary:<br><b><span class="placeholder">${v.Summary_of_Incident}</span></b></p><br>
+
+                <p>We agreed that the circumstances met the Grade 1 life at risk criteria and communications data should be acquired to assist in locating the vehicle. Specifically, the circumstances outlined in the summary above are of concern.</p><br>
+
+                <p>At <b><span class="placeholder">${v.Auth_Date}</span></b> you authorised data on the associated identifiers of the VIN number of the vehicle to assist with the ongoing enquiry. The subscriber details for the VIN will hopefully return an active embedded SIM and the IMSI for this SIM.</p><br>
+
+                <p>IF REQUIRED a consequential request for In/Out call data with international events and roaming will be requested across the four main networks in order to ascertain what network was supporting the communications of the vehicle at the relevant time. This may provide a list of communications with mast locations or geographic identifiers in order to trace the vehicle. The request is from <b><span class="placeholder">${v.Call_Data_Start_Time}</span></b> to the relevant time period until the vehicle and person are traced.</p><br>
+
+                <p>Collateral intrusion is considered and expected, although data may be obtained in relation to unknown third parties; it was justified due to the risk presented by the emergency telematics activation.</p>
+
+                <p>Where relevant a notice and cancellation will be sent to the relevant service provider(s).</p><br>
+            </div>
+
+            <footer>
+                <p>Many thanks for your assistance,</p>
+                <p><b><span class="placeholder">${v.SPOC_Name}</span></b><br>0300 424 2277</p>
+            </footer>
+        `;
+            let type = "standard",
+                cfg = CONFIGS.standard,
+                lastVals = {};
+            function date(v) {
+                if (!v) return "";
+                const d = new Date(v);
+                return isNaN(d)
+                    ? v
+                    : `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+            }
+            function esc(s) {
+                return String(s ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+            function templ(t, v) {
+                return Object.keys(v).reduce((x, k) => x.replace(new RegExp("\\{" + k + "\\}", "g"), esc(v[k])), t);
+            }
+            function build(v) {
+                return type === "standard" ? templ(STD, v) : type === "ip" ? templ(IPT, v) : TEL(v);
+            }
+            function render() {
+                cfg = CONFIGS[type];
+                col1.innerHTML = "";
+                col2.innerHTML = "";
+                helpList.innerHTML = "";
+                formHeading.textContent = cfg.title;
+                const h1 = document.createElement("h3");
+                h1.textContent = "Incident Descriptors";
+                h1.style.color = "#360c45";
+                col1.append(h1);
+                const h2 = document.createElement("h3");
+                h2.textContent = "Auth Officer Details";
+                h2.style.color = "#360c45";
+                col2.append(h2);
+                cfg.fields.forEach((f) => {
+                    let w = document.createElement("div");
+                    w.className = "form-group";
+                    let l = document.createElement("label");
+                    l.setAttribute("for", f[0]);
+                    l.textContent = f[1];
+                    l.style.fontWeight = "600";
+                    l.style.color = "#333";
+                    let i = f[2] === "textarea" ? document.createElement("textarea") : document.createElement("input");
+                    i.id = f[0];
+                    i.name = f[0];
+                    if (f[2] !== "textarea") i.type = f[2];
+                    w.append(l, i);
+                    (f[3] === 2 ? col2 : col1).append(w);
+                });
+                cfg.guides.forEach((g) => {
+                    let li = document.createElement("li");
+                    li.textContent = g;
+                    helpList.append(li);
+                });
+            }
+            function vals() {
+                let v = {};
+                cfg.fields.forEach((f) => {
+                    let x = document.getElementById(f[0]).value || "";
+                    v[f[0]] = f[2] === "datetime-local" ? date(x) : x.trim();
+                });
+                return v;
+            }
+            function report() {
+                lastVals = vals();
+                letterText.innerHTML = build(lastVals);
+                formContainer.style.display = "none";
+                reportContainer.style.display = "block";
+                copyAllBtn.style.display = downloadDocBtn.style.display = backToFormBtn.style.display = "block";
+            }
+            function toast(x) {
+                copyToast.textContent = x;
+                copyToast.classList.add("show");
+                setTimeout(() => copyToast.classList.remove("show"), 2500);
+            }
+            async function docx() {
+                try {
+                    let p = [];
+                    let body = new DOMParser().parseFromString(build(lastVals), "text/html").body;
+                    body.querySelectorAll("h1,h2,h3,p,footer").forEach((n) =>
+                        p.push(
+                            new docx.Paragraph({
+                                children: [new docx.TextRun({ text: n.textContent, bold: /h[123]/.test(n.tagName) })],
+                            })
+                        )
+                    );
+                    let b = await docx.Packer.toBlob(new docx.Document({ sections: [{ children: p }] }));
+                    let a = document.createElement("a");
+                    a.href = URL.createObjectURL(b);
+                    a.download = `Grade1_${type}_${new Date().toISOString().slice(0, 10)}.docx`;
+                    a.click();
+                } catch (e) {
+                    toast(e.message);
+                }
+            }
+            document.addEventListener("DOMContentLoaded", () => {
+                render();
+                setTimeout(() => splash.classList.add("hidden"), 3000);
+                enquiryType.onchange = (e) => {
+                    type = e.target.value;
+                    render();
+                };
+                generateReportBtn.onclick = () => warningModal.classList.add("show");
+                closeModalBtn.onclick = () => {
+                    warningModal.classList.remove("show");
+                    report();
+                };
+                backToFormBtn.onclick = () => {
+                    reportContainer.style.display = "none";
+                    formContainer.style.display = "block";
+                    copyAllBtn.style.display = downloadDocBtn.style.display = backToFormBtn.style.display = "none";
+                };
+                clearContentBtn.onclick = () => {
+                    if (confirm("Are you sure you want to clear all fields?")) render();
+                };
+                helpBtn.onclick = () => helpSection.scrollIntoView({ behavior: "smooth" });
+                copyAllBtn.onclick = () => {
+                    let r = document.createRange();
+                    r.selectNodeContents(letterText);
+                    let s = getSelection();
+                    s.removeAllRanges();
+                    s.addRange(r);
+                    document.execCommand("copy");
+                    s.removeAllRanges();
+                    toast("Report copied to clipboard");
+                };
+                downloadDocBtn.onclick = docx;
+            });
+            helpBtn2.onclick = () => helpSection.scrollIntoView({ behavior: "smooth" });
+        </script>
+    </body>
+</html>

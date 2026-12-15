@@ -1,0 +1,51 @@
+"Target username ""dylan2011_67"" is associated with User ID ""f96d42dc-fe3f-45a4-bde2-b63cd618c982"""
+Date range searched: Jan 08 2025 00:00:00 UTC - Feb 01 2025 23:59:59 UTC
+---------------------------
+Snapchat Account Information
+Data Legend ([Field: Description])
+"  username: Current Snapchat username"
+"  email_address: Email address (if any) provided for the account"
+"  email_status: Verified = True; Not verified = False. Will display ""True"" if a previous email address was verified at one point in time even if current is not verified"
+"  pending_email_address: Current unverified email address provided for the account"
+"  created: Account creation timestamp in UTC"
+"  creation_ip: IP address logged at account creation"
+"  phone_number: Phone number (if any) provided for the account"
+"  phone_status: Verified = True; Not verified = False. Will display ""True"" if a previous phone was verified at one point in time even if current is not verified"
+"  pending_phone_number: Current unverified phone number provided for the account"
+"  former_phone_number: Phone number that was formerly verified on the account.  Will display only if the phone number has since been verified on a different account."
+"  display_name: Current vanity name"
+"  status: Account status"
+"  username_history: Previous username(s) (if any). Associated timestamp(s) will be included if the username change occurred in the date range searched"
+===========================
+username,email_address,email_status,pending_email_address,created,creation_ip,phone_number,phone_status,pending_phone_number,former_phone_number,display_name,status
+dylan2011_67,,false,,2022-03-27 16:21:46 UTC,2a00:23c8:1e91:fc01:98c0:ac67:c19d:a984,,true,,,Ďƴłªň🐊💥💯,Active
+---------------------------
+username_history
+===========================
+old_value,new_value,timestamp
+dylan_cfc11,dylan2011_67,
+---------------------------
+Snapchat Account Information
+Data Legend ([Field: Description])
+"  is_bitmoji_user: A bitmoji is linked to the account = True; No bitmoji linked = False"
+"  bitmoji_gender: The gender selection chosen for the bitmoji (if applicable)"
+===========================
+is_bitmoji_user,bitmoji_gender
+true,male
+---------------------------
+Account Change History
+Data Legend ([Field: Description])
+"  date: Timestamp in UTC"
+"  action: Data field that was changed"
+"  old_value: Value prior to the change"
+"  new_value: New value for the data field"
+"  reason: Nature of the change. Note: For changes to a username or display name, 'user_active_change' prior to January 2025 may indicate changes made by the user or by Snap."
+===========================
+date,action,old_value,new_value,reason
+2025-02-01 16:37:06 UTC,LOCKED,OK,LOCKED,[LOCKED]
+---------------------------
+Snapchat Account Information
+Data Legend ([Field]: [Description])
+"  email_address: Verified email address provided for the account to join an existing community"
+===========================
+email_address

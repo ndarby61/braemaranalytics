@@ -1,0 +1,366 @@
+/* ==========================================
+   Braemar Analytics
+   IP Session History Analyser
+   Version 1.0
+========================================== */
+
+:root {
+  --background: #111212;
+  --sidebar: #1b1f24;
+  --card: #ffffff;
+  --purple: #9440b2;
+  --purple-dark: #7b3495;
+  --border: #d7d7d7;
+  --text: #2c2c2c;
+  --light: #f4f5f7;
+  --success: #198754;
+
+  --radius: 12px;
+}
+
+/* ==========================================
+   GENERAL
+========================================== */
+
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+
+  font-family:
+    Segoe UI,
+    Arial,
+    sans-serif;
+
+  overflow-x: hidden;
+
+  color: var(--text);
+}
+
+.wrapper {
+  display: flex;
+
+  min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+  width: 260px;
+
+  background: var(--sidebar);
+
+  color: white;
+
+  padding: 30px 20px;
+
+  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.35);
+
+  /* Keeps the sidebar and buttons pinned while scrolling */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  text-align: center;
+
+  margin-bottom: 40px;
+
+  font-weight: 600;
+
+  color: white;
+
+  letter-spacing: 1px;
+}
+
+.sidebar-header {
+  padding: 15px 40px;
+  border-bottom: 1px solid #34495e;
+  text-align: left; /* left the header text */
+}
+
+.menu {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.menu-btn {
+  background: transparent;
+
+  color: white;
+
+  border: none;
+
+  text-align: left;
+
+  padding: 14px 18px;
+
+  border-radius: 8px;
+
+  transition: 0.25s;
+
+  font-size: 15px;
+}
+
+.menu-btn i {
+  margin-right: 10px;
+}
+
+.menu-btn:hover {
+  background: var(--purple);
+
+  cursor: pointer;
+}
+
+.menu-btn.active {
+  background: var(--purple);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+
+  padding: 35px;
+}
+
+.content h1 {
+  color: white;
+
+  font-weight: 600;
+
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #d9d9d9;
+
+  margin-bottom: 30px;
+}
+
+/* ==========================================
+   DROP ZONE
+========================================== */
+
+#dropZone {
+  border: 3px dashed var(--purple);
+
+  border-radius: 16px;
+
+  background: white;
+
+  padding: 5px;
+
+  text-align: center;
+
+  transition: 0.3s;
+}
+
+#dropZone:hover {
+  background: #faf6fd;
+}
+
+#dropZone.dragover {
+  background: #efe3f5;
+
+  transform: scale(1.01);
+}
+
+#dropZone h4 {
+  margin-top: 15px;
+}
+
+#dropZone i {
+  color: var(--purple);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn-primary {
+  background: var(--purple);
+
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--purple-dark);
+}
+
+.btn-success {
+  padding: 12px 40px;
+
+  font-size: 18px;
+}
+
+/* ==========================================
+   DASHBOARD CARDS
+========================================== */
+
+.stat-card {
+  background: white;
+
+  border-radius: var(--radius);
+
+  padding: 25px;
+
+  text-align: center;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+  transition: 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h2 {
+  font-size: 42px;
+
+  color: var(--purple);
+
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  margin: 0;
+
+  color: #666;
+
+  font-size: 15px;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card {
+  border: none;
+
+  border-radius: var(--radius);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background: var(--purple);
+
+  color: white;
+
+  font-weight: 600;
+
+  font-size: 17px;
+
+  border-top-left-radius: var(--radius) !important;
+
+  border-top-right-radius: var(--radius) !important;
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+table {
+  width: 100% !important;
+}
+
+thead {
+  background: var(--light);
+}
+
+table.dataTable tbody tr:hover {
+  background: #f8f0fb;
+}
+
+/* ==========================================
+   DATATABLES SEARCH
+========================================== */
+
+.dataTables_filter input {
+  border-radius: 8px !important;
+
+  border: 1px solid #cccccc !important;
+
+  padding: 6px 10px !important;
+}
+
+.dataTables_length select {
+  border-radius: 8px !important;
+}
+
+/* ==========================================
+   FOOTER (future)
+========================================== */
+
+footer {
+  margin-top: 30px;
+
+  color: white;
+
+  text-align: center;
+
+  opacity: 0.7;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 80px;
+
+    padding: 20px 10px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .menu-btn {
+    text-align: center;
+
+    padding: 15px;
+  }
+
+  .menu-btn i {
+    margin: 0;
+
+    font-size: 20px;
+  }
+
+  .menu-btn {
+    font-size: 0;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    margin-bottom: 20px;
+  }
+
+  #dropZone {
+    padding: 35px;
+  }
+
+  .content h1 {
+    font-size: 28px;
+  }
+}

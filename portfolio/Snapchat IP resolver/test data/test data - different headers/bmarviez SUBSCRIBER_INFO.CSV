@@ -1,0 +1,43 @@
+"Target username ""bmarviez"" is associated with User ID ""87c6b399-a8f8-4624-baa4-4f35df738070"""
+Date range searched: Apr 30 2026 23:00:01 UTC - May 31 2026 22:59:59 UTC
+---------------------------
+Snapchat Account Information
+Data Legend ([Field: Description])
+"  username: Current Snapchat username"
+"  email_address: Email address (if any) provided for the account"
+"  email_status: Verified = True; Not verified = False. Will display ""True"" if a previous email address was verified at one point in time even if current is not verified"
+"  pending_email_address: Current unverified email address provided for the account"
+"  created: Account creation timestamp in UTC"
+"  creation_ip: IP address logged at account creation"
+"  phone_number: Phone number (if any) provided for the account"
+"  phone_status: Verified = True; Not verified = False. Will display ""True"" if a previous phone was verified at one point in time even if current is not verified"
+"  pending_phone_number: Current unverified phone number provided for the account"
+"  former_phone_number: Phone number that was formerly verified on the account.  Will display only if the phone number has since been verified on a different account."
+"  display_name: Current vanity name"
+"  status: Account status"
+"  username_history: Previous username(s) (if any). Associated timestamp(s) will be included if the username change occurred in the date range searched"
+===========================
+username,email_address,email_status,pending_email_address,created,creation_ip,phone_number,phone_status,pending_phone_number,former_phone_number,display_name,status
+bmarviez,marvellouslaujo319@gmail.com,false,,2023-10-13 20:54:40 UTC,102.38.144.69,+2348105293558,true,,,Marviez,Active
+---------------------------
+Snapchat Account Information
+Data Legend ([Field: Description])
+"  last_active: Timestamp in PDT or PST when the user was last recorded opening the Snapchat mobile or web app. This populates with 0 if the last active date is unknown."
+"  2FA_status: The second factor authentication method required for logging into the account"
+===========================
+last_active,2FA_status
+5/13/2026 03:33:25 PM PDT,SMS
+---------------------------
+Snapchat Account Information
+Data Legend ([Field: Description])
+"  is_bitmoji_user: A bitmoji is linked to the account = True; No bitmoji linked = False"
+"  bitmoji_gender: The gender selection chosen for the bitmoji (if applicable)"
+===========================
+is_bitmoji_user,bitmoji_gender
+true,male
+---------------------------
+Snapchat Account Information
+Data Legend ([Field]: [Description])
+"  email_address: Verified email address provided for the account to join an existing community"
+===========================
+email_address
