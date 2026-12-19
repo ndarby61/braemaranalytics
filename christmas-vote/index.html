@@ -1,194 +1,580 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Favourite Christmas Song Vote</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-:root{--bg:#fbf6ef;--card:#fff;--ink:#2a2220;--mute:#7a6c66;--red:#b3261e;--green:#1f6b45;--line:#eadfd3;--gold:#c98a1b}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1514;--card:#271e1c;--ink:#f3e9e4;--mute:#b0a099;--red:#e0574d;--green:#4fb583;--line:#3a2d2a;--gold:#e3b04b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:1.7rem;margin:0 0 4px;color:var(--red)}
-.sub{color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-form{display:flex;gap:8px}
-input[type=text]{flex:1;min-width:0;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 16px;background:var(--green);color:#fff;font-weight:600}
-button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.5;cursor:default}
-#suggest{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px dashed var(--gold)}
-#suggest p{margin:0 0 10px}
-#suggest .row{display:flex;gap:8px;flex-wrap:wrap}
-#msg{margin:10px 0 0;color:var(--mute);min-height:1.2em;font-size:.92rem}
-ol{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
-li:last-child{border-bottom:0}
-.rank{width:28px;text-align:center;font-weight:700;color:var(--mute)}
-li:nth-child(1) .rank{color:var(--gold)}
-.t{flex:1;min-width:0;overflow-wrap:anywhere}
-.n{font-weight:700;color:var(--red);min-width:64px;text-align:right}
-li button{padding:6px 10px;font-size:.9rem;background:transparent;color:var(--green);border:1px solid var(--green)}
-li button.done{color:var(--mute);border-color:var(--line);cursor:default}
-.empty{color:var(--mute);text-align:center;padding:16px}
-</style>
-</head>
-<body>
-<main>
-<h1>🎄 Favourite Christmas Song</h1>
-<p class="sub">Add your pick, or give a song on the list a vote. The leaderboard updates live for everyone.</p>
+  <head>
+    <meta charset="utf-8" />
+    <title>Favourite Christmas Song Vote</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #fbf6ef;
+        --card: #fff;
+        --ink: #2a2220;
+        --mute: #7a6c66;
+        --red: #b3261e;
+        --green: #1f6b45;
+        --line: #eadfd3;
+        --gold: #c98a1b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1514;
+          --card: #271e1c;
+          --ink: #f3e9e4;
+          --mute: #b0a099;
+          --red: #e0574d;
+          --green: #4fb583;
+          --line: #3a2d2a;
+          --gold: #e3b04b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.4;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 {
+        font-size: 1.7rem;
+        margin: 0 0 4px;
+        color: var(--red);
+      }
+      .sub {
+        color: var(--mute);
+        margin: 0 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+      }
+      input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 0;
+        padding: 12px 16px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 600;
+      }
+      button.alt {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #suggest {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px dashed var(--gold);
+      }
+      #suggest p {
+        margin: 0 0 10px;
+      }
+      #suggest .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #msg {
+        margin: 10px 0 0;
+        color: var(--mute);
+        min-height: 1.2em;
+        font-size: 0.92rem;
+      }
+      ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      li:last-child {
+        border-bottom: 0;
+      }
+      .rank {
+        width: 28px;
+        text-align: center;
+        font-weight: 700;
+        color: var(--mute);
+      }
+      li:nth-child(1) .rank {
+        color: var(--gold);
+      }
+      .t {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .n {
+        font-weight: 700;
+        color: var(--red);
+        min-width: 64px;
+        text-align: right;
+      }
+      li button {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+        background: transparent;
+        color: var(--green);
+        border: 1px solid var(--green);
+      }
+      li button.done {
+        color: var(--mute);
+        border-color: var(--line);
+        cursor: default;
+      }
+      .empty {
+        color: var(--mute);
+        text-align: center;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🎄 Favourite Christmas Song</h1>
+      <p class="sub">
+        Add your pick, or give a song on the list a vote. The leaderboard
+        updates live for everyone.
+      </p>
 
-<div class="card">
-<form id="f" autocomplete="off">
-<input type="text" id="song" placeholder="Type your favourite Christmas song…" maxlength="100" aria-label="Song title">
-<button type="submit" id="go">Vote</button>
-</form>
-<div id="suggest" hidden></div>
-<p id="msg" role="status"></p>
-</div>
+      <div class="card">
+        <form id="f" autocomplete="off">
+          <input
+            type="text"
+            id="song"
+            placeholder="Type your favourite Christmas song…"
+            maxlength="100"
+            aria-label="Song title"
+          />
+          <button type="submit" id="go">Vote</button>
+        </form>
+        <div id="suggest" hidden></div>
+        <p id="msg" role="status"></p>
+      </div>
 
-<div class="card">
-<ol id="list"><li class="empty">Loading the votes…</li></ol>
-</div>
-</main>
+      <div class="card">
+        <ol id="list">
+          <li class="empty">Loading the votes…</li>
+        </ol>
+      </div>
+    </main>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        onSnapshot,
+      } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/* ===== 1. PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web) ===== */
-const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_AUTH_DOMAIN",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_STORAGE_BUCKET",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
-};
-/* ================================================================================================== */
+      /* ===== 1. PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web) ===== */
+      const firebaseConfig = {
+        apiKey: "AIzaSyDQWiAFFCaDkc38uf8OAMNksVS87VSvaqM",
+        authDomain: "christmas-pole.firebaseapp.com",
+        projectId: "christmas-pole",
+        storageBucket: "christmas-pole.firebasestorage.app",
+        messagingSenderId: "1014658837103",
+        appId: "1:1014658837103:web:71a81f32a69d68bf753b9a",
+      };
+      /* ================================================================================================== */
 
-const SONGS=["All I Want for Christmas Is You","Last Christmas","Fairytale of New York","Merry Christmas Everyone","Do They Know It's Christmas?","Driving Home for Christmas","Stay Another Day","Mistletoe and Wine","Wonderful Christmastime","I Wish It Could Be Christmas Everyday","Step Into Christmas","Lonely This Christmas","Merry Xmas Everybody","Happy Xmas (War Is Over)","A Spaceman Came Travelling","Stop the Cavalry","Christmas Wrapping","Santa Tell Me","Underneath the Tree","Mistletoe","It's Beginning to Look a Lot Like Christmas","Rockin' Around the Christmas Tree","Jingle Bell Rock","Jingle Bells","White Christmas","Let It Snow! Let It Snow! Let It Snow!","Winter Wonderland","Santa Claus Is Comin' to Town","Have Yourself a Merry Little Christmas","The Christmas Song (Chestnuts Roasting on an Open Fire)","Sleigh Ride","Blue Christmas","Santa Baby","Frosty the Snowman","Rudolph the Red-Nosed Reindeer","Silent Night","O Holy Night","Hark! The Herald Angels Sing","Joy to the World","O Come All Ye Faithful","Little Drummer Boy","Do You Hear What I Hear?","God Rest Ye Merry Gentlemen","Away in a Manger","The First Noel","Deck the Halls","We Wish You a Merry Christmas","The Twelve Days of Christmas","Carol of the Bells","O Christmas Tree","Good King Wenceslas","I Saw Mommy Kissing Santa Claus","Feliz Navidad","Run Rudolph Run","Please Come Home for Christmas","Christmas (Baby Please Come Home)","It's the Most Wonderful Time of the Year","A Holly Jolly Christmas","Home for the Holidays","Christmas Time Is Here","Linus and Lucy","Mary, Did You Know?","Christmas Lights","Little Saint Nick","Same Old Lang Syne","Thank God It's Christmas","Walking in the Air","Winter Song","One More Sleep","Christmas Eve (Sarajevo 12/24)","Wrap Me Up","Merry Christmas Mr Lawrence"];
+      const SONGS = [
+        "All I Want for Christmas Is You",
+        "Last Christmas",
+        "Fairytale of New York",
+        "Merry Christmas Everyone",
+        "Do They Know It's Christmas?",
+        "Driving Home for Christmas",
+        "Stay Another Day",
+        "Mistletoe and Wine",
+        "Wonderful Christmastime",
+        "I Wish It Could Be Christmas Everyday",
+        "Step Into Christmas",
+        "Lonely This Christmas",
+        "Merry Xmas Everybody",
+        "Happy Xmas (War Is Over)",
+        "A Spaceman Came Travelling",
+        "Stop the Cavalry",
+        "Christmas Wrapping",
+        "Santa Tell Me",
+        "Underneath the Tree",
+        "Mistletoe",
+        "It's Beginning to Look a Lot Like Christmas",
+        "Rockin' Around the Christmas Tree",
+        "Jingle Bell Rock",
+        "Jingle Bells",
+        "White Christmas",
+        "Let It Snow! Let It Snow! Let It Snow!",
+        "Winter Wonderland",
+        "Santa Claus Is Comin' to Town",
+        "Have Yourself a Merry Little Christmas",
+        "The Christmas Song (Chestnuts Roasting on an Open Fire)",
+        "Sleigh Ride",
+        "Blue Christmas",
+        "Santa Baby",
+        "Frosty the Snowman",
+        "Rudolph the Red-Nosed Reindeer",
+        "Silent Night",
+        "O Holy Night",
+        "Hark! The Herald Angels Sing",
+        "Joy to the World",
+        "O Come All Ye Faithful",
+        "Little Drummer Boy",
+        "Do You Hear What I Hear?",
+        "God Rest Ye Merry Gentlemen",
+        "Away in a Manger",
+        "The First Noel",
+        "Deck the Halls",
+        "We Wish You a Merry Christmas",
+        "The Twelve Days of Christmas",
+        "Carol of the Bells",
+        "O Christmas Tree",
+        "Good King Wenceslas",
+        "I Saw Mommy Kissing Santa Claus",
+        "Feliz Navidad",
+        "Run Rudolph Run",
+        "Please Come Home for Christmas",
+        "Christmas (Baby Please Come Home)",
+        "It's the Most Wonderful Time of the Year",
+        "A Holly Jolly Christmas",
+        "Home for the Holidays",
+        "Christmas Time Is Here",
+        "Linus and Lucy",
+        "Mary, Did You Know?",
+        "Christmas Lights",
+        "Little Saint Nick",
+        "Same Old Lang Syne",
+        "Thank God It's Christmas",
+        "Walking in the Air",
+        "Winter Song",
+        "One More Sleep",
+        "Christmas Eve (Sarajevo 12/24)",
+        "Wrap Me Up",
+        "Merry Christmas Mr Lawrence",
+      ];
 
-const $=id=>document.getElementById(id);
-let db=null,votes=[],voter=null;
+      const $ = (id) => document.getElementById(id);
+      let db = null,
+        votes = [],
+        voter = null;
 
-function norm(s){
-  return String(s).toLowerCase().replace(/[’']/g,"").replace(/\bx-?mas\b/g,"christmas").replace(/&/g," and ")
-    .replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
-}
-function slug(s){return norm(s).replace(/ /g,"-").slice(0,100)||"song"}
-function lev(a,b){
-  const m=a.length,n=b.length;
-  if(!m)return n; if(!n)return m;
-  const p=[];for(let j=0;j<=n;j++)p[j]=j;
-  for(let i=1;i<=m;i++){let prev=p[0];p[0]=i;
-    for(let j=1;j<=n;j++){const c=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=c}}
-  return p[n];
-}
-const ratio=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
-function score(inp,cand){
-  const a=norm(inp),b=norm(cand);
-  if(a===b)return 1;
-  const full=ratio(a,b),ta=a.split(" "),tb=b.split(" "),hit={};
-  let sum=0;
-  ta.forEach(x=>{
-    let best=0,bi=-1;
-    tb.forEach((y,i)=>{const r=ratio(x,y);if(r>best){best=r;bi=i}});
-    if(best>=0.6){sum+=best;hit[bi]=1}
-  });
-  const cov=Object.keys(hit).length/tb.length;
-  return Math.max(full,(sum/ta.length)*(0.55+0.45*cov));
-}
-function candidates(){
-  const seen={},out=[];
-  votes.concat(SONGS.map(t=>({title:t,key:slug(t)}))).forEach(v=>{
-    if(!seen[v.key]){seen[v.key]=1;out.push(v.title)}
-  });
-  return out;
-}
-function best(inp){
-  let top=null,ts=0;
-  candidates().forEach(c=>{const s=score(inp,c);if(s>ts){ts=s;top=c}});
-  return {title:top,score:ts};
-}
+      function norm(s) {
+        return String(s)
+          .toLowerCase()
+          .replace(/[’']/g, "")
+          .replace(/\bx-?mas\b/g, "christmas")
+          .replace(/&/g, " and ")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim()
+          .replace(/\s+/g, " ");
+      }
+      function slug(s) {
+        return norm(s).replace(/ /g, "-").slice(0, 100) || "song";
+      }
+      function lev(a, b) {
+        const m = a.length,
+          n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const p = [];
+        for (let j = 0; j <= n; j++) p[j] = j;
+        for (let i = 1; i <= m; i++) {
+          let prev = p[0];
+          p[0] = i;
+          for (let j = 1; j <= n; j++) {
+            const c = p[j];
+            p[j] = Math.min(
+              p[j] + 1,
+              p[j - 1] + 1,
+              prev + (a[i - 1] === b[j - 1] ? 0 : 1),
+            );
+            prev = c;
+          }
+        }
+        return p[n];
+      }
+      const ratio = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+      function score(inp, cand) {
+        const a = norm(inp),
+          b = norm(cand);
+        if (a === b) return 1;
+        const full = ratio(a, b),
+          ta = a.split(" "),
+          tb = b.split(" "),
+          hit = {};
+        let sum = 0;
+        ta.forEach((x) => {
+          let best = 0,
+            bi = -1;
+          tb.forEach((y, i) => {
+            const r = ratio(x, y);
+            if (r > best) {
+              best = r;
+              bi = i;
+            }
+          });
+          if (best >= 0.6) {
+            sum += best;
+            hit[bi] = 1;
+          }
+        });
+        const cov = Object.keys(hit).length / tb.length;
+        return Math.max(full, (sum / ta.length) * (0.55 + 0.45 * cov));
+      }
+      function candidates() {
+        const seen = {},
+          out = [];
+        votes
+          .concat(SONGS.map((t) => ({ title: t, key: slug(t) })))
+          .forEach((v) => {
+            if (!seen[v.key]) {
+              seen[v.key] = 1;
+              out.push(v.title);
+            }
+          });
+        return out;
+      }
+      function best(inp) {
+        let top = null,
+          ts = 0;
+        candidates().forEach((c) => {
+          const s = score(inp, c);
+          if (s > ts) {
+            ts = s;
+            top = c;
+          }
+        });
+        return { title: top, score: ts };
+      }
 
-function tally(){
-  const map={};
-  votes.forEach(v=>{
-    const e=map[v.key]||(map[v.key]={key:v.key,title:v.title,n:0,first:v.ts,voters:{}});
-    e.n++;e.voters[v.voter]=1;
-    if(v.ts<e.first){e.first=v.ts;e.title=v.title}
-  });
-  return Object.values(map).sort((a,b)=>b.n-a.n||a.first-b.first);
-}
-function render(){
-  const rows=tally(),ol=$("list");
-  ol.textContent="";
-  if(!rows.length){const li=document.createElement("li");li.className="empty";li.textContent="No votes yet. Be the first!";ol.appendChild(li);return}
-  rows.forEach((r,i)=>{
-    const li=document.createElement("li");
-    const rk=document.createElement("span");rk.className="rank";rk.textContent=i+1;
-    const t=document.createElement("span");t.className="t";t.textContent=r.title;
-    const n=document.createElement("span");n.className="n";n.textContent=r.n+(r.n===1?" vote":" votes");
-    const b=document.createElement("button");
-    if(r.voters[voter]){b.textContent="Voted ✓";b.className="done";b.disabled=true}
-    else{b.textContent="+1";b.onclick=()=>castVote(r.title,b)}
-    li.append(rk,t,n,b);ol.appendChild(li);
-  });
-}
-const say=t=>{$("msg").textContent=t||""};
+      function tally() {
+        const map = {};
+        votes.forEach((v) => {
+          const e =
+            map[v.key] ||
+            (map[v.key] = {
+              key: v.key,
+              title: v.title,
+              n: 0,
+              first: v.ts,
+              voters: {},
+            });
+          e.n++;
+          e.voters[v.voter] = 1;
+          if (v.ts < e.first) {
+            e.first = v.ts;
+            e.title = v.title;
+          }
+        });
+        return Object.values(map).sort(
+          (a, b) => b.n - a.n || a.first - b.first,
+        );
+      }
+      function render() {
+        const rows = tally(),
+          ol = $("list");
+        ol.textContent = "";
+        if (!rows.length) {
+          const li = document.createElement("li");
+          li.className = "empty";
+          li.textContent = "No votes yet. Be the first!";
+          ol.appendChild(li);
+          return;
+        }
+        rows.forEach((r, i) => {
+          const li = document.createElement("li");
+          const rk = document.createElement("span");
+          rk.className = "rank";
+          rk.textContent = i + 1;
+          const t = document.createElement("span");
+          t.className = "t";
+          t.textContent = r.title;
+          const n = document.createElement("span");
+          n.className = "n";
+          n.textContent = r.n + (r.n === 1 ? " vote" : " votes");
+          const b = document.createElement("button");
+          if (r.voters[voter]) {
+            b.textContent = "Voted ✓";
+            b.className = "done";
+            b.disabled = true;
+          } else {
+            b.textContent = "+1";
+            b.onclick = () => castVote(r.title, b);
+          }
+          li.append(rk, t, n, b);
+          ol.appendChild(li);
+        });
+      }
+      const say = (t) => {
+        $("msg").textContent = t || "";
+      };
 
-async function castVote(title,btn){
-  if(!db){say("Voting isn't set up yet. Add your Firebase config to the page.");return}
-  if(btn)btn.disabled=true;
-  const key=slug(title);
-  say("Saving…");
-  try{
-    await setDoc(doc(db,"votes",key+"~"+voter),{key,title,voter,ts:Date.now()});
-    say("Thanks! Your vote for “"+title+"” is in. 🎅");
-  }catch(e){
-    say(e&&e.code==="permission-denied"?"You've already voted for that one.":"Couldn't save that vote. Please try again.");
-    if(btn)btn.disabled=false;
-  }
-}
-function hideSuggest(){$("suggest").hidden=true;$("suggest").textContent=""}
-function showSuggest(typed,sugg){
-  const box=$("suggest");box.textContent="";
-  const p=document.createElement("p");
-  p.append("Do you mean “");
-  const s=document.createElement("strong");s.textContent=sugg;p.append(s,"”?");
-  const row=document.createElement("div");row.className="row";
-  const y=document.createElement("button");y.type="button";y.textContent="Yes, vote for that";
-  const no=document.createElement("button");no.type="button";no.className="alt";no.textContent="No, use what I typed";
-  y.onclick=()=>{hideSuggest();$("song").value="";castVote(sugg)};
-  no.onclick=()=>{hideSuggest();$("song").value="";castVote(typed)};
-  row.append(y,no);box.append(p,row);box.hidden=false;
-}
-$("f").addEventListener("submit",ev=>{
-  ev.preventDefault();
-  const typed=$("song").value.trim().replace(/\s+/g," ");
-  hideSuggest();say("");
-  if(typed.length<2){say("Type a song title first.");return}
-  const b=best(typed);
-  if(b.title&&norm(b.title)===norm(typed)){$("song").value="";castVote(b.title);return}
-  if(b.title&&b.score>=0.55){showSuggest(typed,b.title);return}
-  $("song").value="";castVote(typed);
-});
-$("song").addEventListener("input",()=>{hideSuggest();say("")});
+      async function castVote(title, btn) {
+        if (!db) {
+          say("Voting isn't set up yet. Add your Firebase config to the page.");
+          return;
+        }
+        if (btn) btn.disabled = true;
+        const key = slug(title);
+        say("Saving…");
+        try {
+          await setDoc(doc(db, "votes", key + "~" + voter), {
+            key,
+            title,
+            voter,
+            ts: Date.now(),
+          });
+          say("Thanks! Your vote for “" + title + "” is in. 🎅");
+        } catch (e) {
+          say(
+            e && e.code === "permission-denied"
+              ? "You've already voted for that one."
+              : "Couldn't save that vote. Please try again.",
+          );
+          if (btn) btn.disabled = false;
+        }
+      }
+      function hideSuggest() {
+        $("suggest").hidden = true;
+        $("suggest").textContent = "";
+      }
+      function showSuggest(typed, sugg) {
+        const box = $("suggest");
+        box.textContent = "";
+        const p = document.createElement("p");
+        p.append("Do you mean “");
+        const s = document.createElement("strong");
+        s.textContent = sugg;
+        p.append(s, "”?");
+        const row = document.createElement("div");
+        row.className = "row";
+        const y = document.createElement("button");
+        y.type = "button";
+        y.textContent = "Yes, vote for that";
+        const no = document.createElement("button");
+        no.type = "button";
+        no.className = "alt";
+        no.textContent = "No, use what I typed";
+        y.onclick = () => {
+          hideSuggest();
+          $("song").value = "";
+          castVote(sugg);
+        };
+        no.onclick = () => {
+          hideSuggest();
+          $("song").value = "";
+          castVote(typed);
+        };
+        row.append(y, no);
+        box.append(p, row);
+        box.hidden = false;
+      }
+      $("f").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const typed = $("song").value.trim().replace(/\s+/g, " ");
+        hideSuggest();
+        say("");
+        if (typed.length < 2) {
+          say("Type a song title first.");
+          return;
+        }
+        const b = best(typed);
+        if (b.title && norm(b.title) === norm(typed)) {
+          $("song").value = "";
+          castVote(b.title);
+          return;
+        }
+        if (b.title && b.score >= 0.55) {
+          showSuggest(typed, b.title);
+          return;
+        }
+        $("song").value = "";
+        castVote(typed);
+      });
+      $("song").addEventListener("input", () => {
+        hideSuggest();
+        say("");
+      });
 
-try{voter=localStorage.getItem("xmasVoter");if(!voter){voter="v"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("xmasVoter",voter)}}
-catch(e){voter="v"+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
+      try {
+        voter = localStorage.getItem("xmasVoter");
+        if (!voter) {
+          voter =
+            "v" +
+            Math.random().toString(36).slice(2, 12) +
+            Date.now().toString(36);
+          localStorage.setItem("xmasVoter", voter);
+        }
+      } catch (e) {
+        voter =
+          "v" +
+          Math.random().toString(36).slice(2, 12) +
+          Date.now().toString(36);
+      }
 
-if(firebaseConfig.apiKey.startsWith("PASTE")){
-  $("list").innerHTML='<li class="empty">Almost there! Paste your Firebase config into index.html.</li>';
-}else{
-  db=getFirestore(initializeApp(firebaseConfig));
-  onSnapshot(collection(db,"votes"),snap=>{
-    votes=snap.docs.map(d=>d.data()).filter(v=>v&&v.key&&v.title);
-    render();
-  },()=>{$("list").innerHTML='<li class="empty">Couldn\'t load the votes. Check your Firebase rules and config.</li>'});
-}
-</script>
-</body>
+      if (firebaseConfig.apiKey.startsWith("PASTE")) {
+        $("list").innerHTML =
+          '<li class="empty">Almost there! Paste your Firebase config into index.html.</li>';
+      } else {
+        db = getFirestore(initializeApp(firebaseConfig));
+        onSnapshot(
+          collection(db, "votes"),
+          (snap) => {
+            votes = snap.docs
+              .map((d) => d.data())
+              .filter((v) => v && v.key && v.title);
+            render();
+          },
+          () => {
+            $("list").innerHTML =
+              '<li class="empty">Couldn\'t load the votes. Check your Firebase rules and config.</li>';
+          },
+        );
+      }
+    </script>
+  </body>
 </html>
